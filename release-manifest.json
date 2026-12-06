@@ -119,7 +119,18 @@
       "Development/tests/test_comparison_batch.py"
     ]
   ],
-  "ci_dependencies": [],
+  "ci_dependencies": [
+    {
+      "repository": "mortoize/InspectData-WOTLK",
+      "directory": "ElvUI_InspectData",
+      "commit": "3c2f1fc8c2232a3199173c6ed9791a9546fb5ae2"
+    },
+    {
+      "repository": "mortoize/GuildDKP-WOTLK",
+      "directory": "ElvUI_GuildDKP",
+      "commit": "51f36511299e04d4ce639d985a2d61b373fab189"
+    }
+  ],
   "dependency_addons": [
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
