@@ -1,0 +1,21 @@
+{
+  "advice_model": 1,
+  "date": "2026-11-26",
+  "scope": "cap constraints and reference fill; not a DPS simulator",
+  "rating_input_sha256": "dc930b93bd81049b08bfa38e7d1cb6746df90614d531e298f6ca4e0c694fb6f2",
+  "dbc_commit": "ef28c4205b329e11cc1327e8d817dbfa967a6797",
+  "dbc_repository": "https://github.com/Kaev/AzerothcoreDBCToSQL",
+  "mechanics_commit": "563e4a08cb15729f1fdcbcf68e6d68224553bfef",
+  "mechanics_repository": "https://github.com/wowsims/wotlk",
+  "research": "Development/CapResearch_20261126/RESEARCH_HU.txt",
+  "equipment_database": false,
+  "rating_order": [
+    "meleeHit",
+    "spellHit",
+    "exp",
+    "arp",
+    "haste",
+    "def",
+    "res"
+  ]
+}

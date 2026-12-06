@@ -1,0 +1,74 @@
+Mortoize's GearLens 0.9.0 / Mortoize's InspectData 0.4.0 - közös ellenőrzés
+
+A közös, UI nélküli ElvUI_InspectData kezeli az egyetlen natív inspect-sort,
+a guild-archívumot és az átmeneti party/raid rekordokat. A GearLens fogyasztó.
+A GRM-nek és későbbi moduloknak nincs szükség saját scannerre vagy saját másolatra.
+A jelenlegi GRM kiadás érintetlen; áttérése külön későbbi változtatás.
+
+Csak az aktuális party/raid és az elérhető guildtag célzás/mouseover vagy
+kifejezett inspect-kérés ad háttércélpontot. A karakter-tooltip ezen felül
+az éppen megtekintett idegenhez egyetlen átmeneti lekérést enged.
+Nincs közeli idegenek keresése,
+fix 30 yardos szűrő vagy instance-korlát. A CanInspect dönt az elérhetőségről.
+Minimum 3 másodperc a kérések között, időtúllépés után későbbi újrapróbálás.
+A natív kézi inspector elsőbbséget kap. Harcban a háttérlekérés vár.
+Csoporttagonként az első sikeres idegen pillanatkép marad meg, folyamatos
+gearfigyelés nincs. Új tag automatikusan bekerül, elkészült sor esetén a worker leáll.
+
+A GRM működő olvasója alapján az aktív talentcsoportot ellenőrzi, explicit
+isPet=false paraméterrel olvas, és minden fa összes rangját egyezteti a natív
+pontösszeggel. Félkész / más classból maradt adat nem lesz U. Nem feltételezi,
+hogy minden NotifyInspect-kéréshez külön esemény érkezik.
+
+U: sikeres sessionbeli inspect. C: régi cache. M: nincs teljes ellenőrzött adat.
+U pillanatképet jelent, időbélyeggel; nem folyamatos naprakészséget.
+Több fogyasztó ugyanazt az olvasható rekordot kapja; a rangokból minden modul
+saját értelmezést készíthet. Nincs közös statpont vagy gemoptimalizálási terv.
+API, mezők, callbackek és olvashatósági szerződés: ElvUI_InspectData/API.txt.
+
+A /gl egyetlen listát mutat: név | talent/spec | U/C/M. Csoport nélkül csak
+saját karakter. Kattintásra a karakter ALATT nyílik a konkrét cserejegyzék,
+socketenként külön gemmel és külön enchanttal. Zöld OK, sárga hiba / csere,
+piros hiány. Szakmai ismerethiány nem jelenik meg külön figyelmeztetésként. Nincs Saját / Guild / Loot külön lap.
+
+Alt alatt ugyanabban a tooltipben két külön blokk: általános class/spec
+értékelés és a jelenlegi tagok becsült upgrade-sorrendje. A nagyobb pozitív
+slot-statpont százalék elöl. Már viselt item ID, nem használható vagy nem
+upgrade kizárva. Top 10, további tagok egérgörgővel. Alt felengedésekor vagy
+bezáráskor az item-rangsor és a kapcsolódó számítási cache törlődik.
+Más játékos táskáját nem ismerjük. Proc / szett / rejtett szakma / glyph miatt
+becslés marad, nem szimulált DPS/HPS vagy lootjog.
+
+MEMÓRIA ÉS MENTÉS
+A guildtagok utolsó sikeres adata egy tömör string / GUID. Nincs 100-as,
+256 KiB-os vagy időalapú törlési korlát. A natív SavedVariables végig RAM-ban
+van, logout / reload idején kerül lemezre; nincs addonból közvetlen fájlkezelés.
+Csak aktuális csoport és egy foreground karakter marad kibontva. Nincs teljes
+guild-UI, mentett stat/gemterv, karakterenként 33 profil vagy lootelőzmény.
+Csoport elhagyásakor a vendégek és átmeneti adatok elengedődnek; nincs kényszer-GC.
+A memória a mentett guildtagok számával nő. 40 raidtag + 1000 archív bejegyzés,
+Alt felengedése és öt csoportváltás vizsgálva: MEMORY-RESULTS.json, MEMORIA.txt.
+
+Béta: eredeti Lua 5.1 és a nyilvános 3.3.5a API szerint tesztelve.
+Élő Warmane-kliensben még ellenőrizendő.
+
+SZAKMÁK / 0.7.1
+Alapvizsgálat különleges szakmai perk nélkül. Valódi viselői szakmára utaló
+meglévő gem/enchant/BS socket engedhet indikátort; generikus crafted enchant nem.
+SetProfessions / GetProfessions API: provider-rangok, forrás, idő; guild mentve,
+vendég átmeneti. A riport előnyt élvez; nem frissíti a gear időbélyegét.
+Inspect pontok a talent teljes betöltése előtt is látszanak, a célpont classára,
+felszerelésére és referencia-talentekre alapozva. Ez nem bizonyított aktív build.
+
+GEARLENSSCORE / 0.8.0
+A GearLens számol, az InspectData v3 tárolja az általános scalar eredményt.
+Guildtag eredménye tartós, vendégé csak csoport / aktuális megtekintés idejére.
+Spec, modellverzió és gear/talent/szakma fingerprint köti az adatot a forráshoz.
+Az újraszámítás önmagában nem frissít inspect-időt, C-ből nem csinál U-t.
+Karakter-tooltipben egy sor; saját karakterlap és inspect alatt is megjelenik.
+Nem az optimalizált itempontok összege. A skála most a referencia hagyományos GS-éhez igazodik;
+nem hagyományos GS vagy BiS-százalék. Részletek: GEARLENS-SCORE.txt.
+
+0.9.0 / 0.4.0: InspectData minimális ElvUI statisztika / törlés oldal,
+LibElvUIPlugin-regisztráció, színezett Mortoize's név mindkét modulban.
+GearScore Lite publikus API bridge: KIADAS-0.9.txt. Natív scanner változatlan.

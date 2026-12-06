@@ -1,0 +1,5 @@
+ElvUI_GearLens 0.18.3-RC1 – 2026-12-06
+
+Új csak olvasó ObservedProfile(record) API. Validált snapshot metrikája vagy már kiértékelt record/profil, majd olcsó talentprojekció adja a szerepprofilt; nincs item/gem/enchant/effect olvasás. DK gearfüggő hibrid metrika nélkül ismeretlen marad. Feral és DK tank/DPS megkülönböztetés megmarad. GS/GLS képlet változatlan.
+
+Csak forrás és javítócsomag. Nincs élő telepítés vagy külső WTF-írás. Offline Lua5.1/widget ellenőrzés; natív Dalaran/ICC/egér/kurzor elfogadás külön szükséges. Teljes kliensrestart az új TOC-modulokhoz.

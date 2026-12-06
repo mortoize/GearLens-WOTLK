@@ -1,0 +1,21 @@
+{
+  "description": "Local-only inputs excluded from Git; hashes identify existing fixtures, not download permissions. Existing research scripts and provenance documents describe origins.",
+  "files": [
+    {
+      "path": "Development/EnchantSourceResearch_20261127/ItemExtendedCost.dbc",
+      "bytes": 62229,
+      "sha256": "606622955569b472e9c9de13b352242f5f0ec8d8bda6c0c3667b9d07feffac8a",
+      "source": "<external-local-fixture>/v20.0",
+      "archive_entry": "dbc/ItemExtendedCost.dbc",
+      "purpose": "Optional original-client acquisition research input; generated facts ship separately."
+    },
+    {
+      "path": "Development/RuntimeRepair_20261127/SpellItemEnchantment.dbc",
+      "bytes": 451214,
+      "sha256": "6c8e8c7d6bc2030500a0687a2975e7f81eb1dc2a1da6939f7ddc64e55ce964de",
+      "source": "<external-local-fixture>/v20.0",
+      "archive_entry": "dbc/SpellItemEnchantment.dbc",
+      "purpose": "Optional original socket-bonus research: record 2367 has +2 mana every 5 sec., effect arg 43, amount 2. Not shipped; runtime test uses a small native fixture."
+    }
+  ]
+}

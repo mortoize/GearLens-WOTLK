@@ -1,0 +1,1945 @@
+{
+  "date": "2026-11-27",
+  "scope": "Existing enhancement catalog only; direct application items with honor or other PvP currency requirements. Learned crafting recipes, reputation and non-PvP exchanges are not currency-gated enchant applications.",
+  "enchant_rule_items": 139,
+  "vendor_items": 68,
+  "honor_required_items": {
+    "44957": 10000
+  },
+  "other_pvp_required_items": [
+    44067,
+    44068,
+    44069,
+    44075
+  ],
+  "pvp_token_ids": [
+    43228,
+    43589
+  ],
+  "vendor_audit": [
+    {
+      "item": 11223,
+      "rules": [
+        {
+          "effect": 923,
+          "spell": 13931,
+          "name": "Bracer - Deflection"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 0,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 989,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        },
+        {
+          "vendor": 4229,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 19445,
+      "rules": [
+        {
+          "effect": 2564,
+          "spell": 23800,
+          "name": "Agility"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 11557,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 22535,
+      "rules": [
+        {
+          "effect": 2929,
+          "spell": 27920,
+          "name": "Striking"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 17518,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 22536,
+      "rules": [
+        {
+          "effect": 2928,
+          "spell": 27924,
+          "name": "Spellpower"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21643,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 22538,
+      "rules": [
+        {
+          "effect": 2931,
+          "spell": 27927,
+          "name": "Stats"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21655,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 22539,
+      "rules": [
+        {
+          "effect": 2654,
+          "spell": 27945,
+          "name": "Intellect"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 0,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 18664,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 22552,
+      "rules": [
+        {
+          "effect": 963,
+          "spell": 27967,
+          "name": "Major Striking"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20242,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        },
+        {
+          "vendor": 23007,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 24003,
+      "rules": [
+        {
+          "effect": 2661,
+          "spell": 27960,
+          "name": "Chest - Exceptional Stats"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 17585,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 28271,
+      "rules": [
+        {
+          "effect": 2935,
+          "spell": 33994,
+          "name": "Gloves - Spell Strike"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 17904,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 28272,
+      "rules": [
+        {
+          "effect": 2937,
+          "spell": 33997,
+          "name": "Gloves - Major Spellpower"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21643,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 28274,
+      "rules": [
+        {
+          "effect": 2938,
+          "spell": 34003,
+          "name": "Enchant Cloak - Spell Penetration"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20242,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        },
+        {
+          "vendor": 23007,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 28282,
+      "rules": [
+        {
+          "effect": 1071,
+          "spell": 34009,
+          "name": "Major Stamina"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 0,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 19663,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 28886,
+      "rules": [
+        {
+          "effect": 2982,
+          "spell": 35406,
+          "name": "Greater Inscription of Discipline"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20807,
+          "extendedCost": 1188,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              29735,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 28888,
+      "rules": [
+        {
+          "effect": 2986,
+          "spell": 35417,
+          "name": "Greater Inscription of Vengeance"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20807,
+          "extendedCost": 1188,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              29735,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 28889,
+      "rules": [
+        {
+          "effect": 2978,
+          "spell": 35402,
+          "name": "Greater Inscription of Warding"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20807,
+          "extendedCost": 1188,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              29735,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 28909,
+      "rules": [
+        {
+          "effect": 2995,
+          "spell": 35437,
+          "name": "Greater Inscription of the Orb"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20808,
+          "extendedCost": 1196,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              29736,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 28910,
+      "rules": [
+        {
+          "effect": 2997,
+          "spell": 35437,
+          "name": "Greater Inscription of the Blade"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20808,
+          "extendedCost": 1196,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              29736,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 28911,
+      "rules": [
+        {
+          "effect": 2991,
+          "spell": 35439,
+          "name": "Greater Inscription of the Knight"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 20808,
+          "extendedCost": 1196,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              29736,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 29186,
+      "rules": [
+        {
+          "effect": 2999,
+          "spell": 35443,
+          "name": "Arcanum of the Defender"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21643,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 29187,
+      "rules": [
+        {
+          "effect": 2998,
+          "spell": 35441,
+          "name": "Inscription of Endurance"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 18255,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 29191,
+      "rules": [
+        {
+          "effect": 3002,
+          "spell": 35447,
+          "name": "Arcanum of Power"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21432,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 29192,
+      "rules": [
+        {
+          "effect": 3003,
+          "spell": 35452,
+          "name": "Arcanum of Ferocity"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 17904,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 29193,
+      "rules": [
+        {
+          "effect": 3004,
+          "spell": 35453,
+          "name": "Arcanum of the Gladiator"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 25032,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 30846,
+      "rules": [
+        {
+          "effect": 3096,
+          "spell": 37891,
+          "name": "Arcanum of the Outcast"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21655,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 33148,
+      "rules": [
+        {
+          "effect": 2622,
+          "spell": 25086,
+          "name": "Enchant Cloak - Dodge"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21655,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 33150,
+      "rules": [
+        {
+          "effect": 2621,
+          "spell": 25084,
+          "name": "Enchant Cloak - Subtlety"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 17657,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 33152,
+      "rules": [
+        {
+          "effect": 2564,
+          "spell": 25080,
+          "name": "Gloves - Major Agility"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21643,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 33153,
+      "rules": [
+        {
+          "effect": 2613,
+          "spell": 25072,
+          "name": "Gloves - Threat"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 21432,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 33165,
+      "rules": [
+        {
+          "effect": 3222,
+          "spell": 42620,
+          "name": "Greater Agility"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 18255,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 35500,
+      "rules": [
+        {
+          "effect": 1950,
+          "spell": 46594,
+          "name": "Chest - Defense"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 25032,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 37339,
+      "rules": [
+        {
+          "effect": 3251,
+          "spell": 44621,
+          "name": "Giant Slayer"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 37340,
+      "rules": [
+        {
+          "effect": 3245,
+          "spell": 44588,
+          "name": "Exceptional Resilience"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 37344,
+      "rules": [
+        {
+          "effect": 3239,
+          "spell": 44524,
+          "name": "Icebreaker"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 37347,
+      "rules": [
+        {
+          "effect": 1951,
+          "spell": 44591,
+          "name": "Titanweave"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 37349,
+      "rules": [
+        {
+          "effect": 3256,
+          "spell": 44631,
+          "name": "Shadow Armor"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44067,
+      "rules": [
+        {
+          "effect": 3793,
+          "spell": 59771,
+          "name": "Inscription of Triumph"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": true,
+      "offers": [
+        {
+          "vendor": 31051,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        },
+        {
+          "vendor": 31101,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        },
+        {
+          "vendor": 32294,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        },
+        {
+          "vendor": 32296,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44068,
+      "rules": [
+        {
+          "effect": 3794,
+          "spell": 59773,
+          "name": "Inscription of Dominance"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": true,
+      "offers": [
+        {
+          "vendor": 31051,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        },
+        {
+          "vendor": 31101,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        },
+        {
+          "vendor": 32294,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        },
+        {
+          "vendor": 32296,
+          "extendedCost": 2546,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44069,
+      "rules": [
+        {
+          "effect": 3795,
+          "spell": 59777,
+          "name": "Arcanum of Triumph"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": true,
+      "offers": [
+        {
+          "vendor": 31051,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        },
+        {
+          "vendor": 31101,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        },
+        {
+          "vendor": 32294,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        },
+        {
+          "vendor": 32296,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44075,
+      "rules": [
+        {
+          "effect": 3796,
+          "spell": 59784,
+          "name": "Arcanum of Dominance"
+        },
+        {
+          "effect": 3797,
+          "spell": 59784,
+          "name": "Arcanum of Dominance"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": true,
+      "offers": [
+        {
+          "vendor": 31051,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        },
+        {
+          "vendor": 31101,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        },
+        {
+          "vendor": 32294,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        },
+        {
+          "vendor": 32296,
+          "extendedCost": 2549,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              43228,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44129,
+      "rules": [
+        {
+          "effect": 3806,
+          "spell": 59927,
+          "name": "Lesser Inscription of the Storm"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32540,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44130,
+      "rules": [
+        {
+          "effect": 3807,
+          "spell": 59928,
+          "name": "Lesser Inscription of the Crag"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32540,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44131,
+      "rules": [
+        {
+          "effect": 3875,
+          "spell": 59929,
+          "name": "Lesser Inscription of the Axe"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32540,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44132,
+      "rules": [
+        {
+          "effect": 3876,
+          "spell": 59932,
+          "name": "Lesser Inscription of the Pinnacle"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32540,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44137,
+      "rules": [
+        {
+          "effect": 3812,
+          "spell": 59944,
+          "name": "Arcanum of the Frosty Soul"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32540,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44138,
+      "rules": [
+        {
+          "effect": 3813,
+          "spell": 59945,
+          "name": "Arcanum of Toxic Warding"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32538,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44139,
+      "rules": [
+        {
+          "effect": 3814,
+          "spell": 59946,
+          "name": "Arcanum of the Fleeing Shadow"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 30431,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44140,
+      "rules": [
+        {
+          "effect": 3815,
+          "spell": 59947,
+          "name": "Arcanum of the Eclipsed Moon"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32533,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44141,
+      "rules": [
+        {
+          "effect": 3816,
+          "spell": 59948,
+          "name": "Arcanum of the Flame's Soul"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32287,
+          "extendedCost": 0,
+          "honor": 0,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 44471,
+      "rules": [
+        {
+          "effect": 3294,
+          "spell": 47672,
+          "name": "Mighty Armor"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44472,
+      "rules": [
+        {
+          "effect": 3831,
+          "spell": 47898,
+          "name": "Greater Speed"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44473,
+      "rules": [
+        {
+          "effect": 3247,
+          "spell": 44595,
+          "name": "Scourgebane"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44483,
+      "rules": [
+        {
+          "effect": 3827,
+          "spell": 60691,
+          "name": "Massacre"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44484,
+      "rules": [
+        {
+          "effect": 3845,
+          "spell": 44575,
+          "name": "Greater Assault"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44485,
+      "rules": [
+        {
+          "effect": 3253,
+          "spell": 44625,
+          "name": "Armsman"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44486,
+      "rules": [
+        {
+          "effect": 3833,
+          "spell": 60707,
+          "name": "Superior Potency"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44487,
+      "rules": [
+        {
+          "effect": 3834,
+          "spell": 60714,
+          "name": "Mighty Spellpower"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44488,
+      "rules": [
+        {
+          "effect": 3296,
+          "spell": 47899,
+          "name": "Wisdom"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44489,
+      "rules": [
+        {
+          "effect": 3832,
+          "spell": 60692,
+          "name": "Powerful Stats"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44490,
+      "rules": [
+        {
+          "effect": 1597,
+          "spell": 60763,
+          "name": "Greater Assault"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44491,
+      "rules": [
+        {
+          "effect": 3232,
+          "spell": 47901,
+          "name": "Tuskarr's Vitality"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44492,
+      "rules": [
+        {
+          "effect": 3789,
+          "spell": 59621,
+          "name": "Berserking"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44494,
+      "rules": [
+        {
+          "effect": 3241,
+          "spell": 44576,
+          "name": "Lifeward"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44495,
+      "rules": [
+        {
+          "effect": 3790,
+          "spell": 59625,
+          "name": "Black Magic"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44496,
+      "rules": [
+        {
+          "effect": 3788,
+          "spell": 59619,
+          "name": "Accuracy"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44498,
+      "rules": [
+        {
+          "effect": 2332,
+          "spell": 60767,
+          "name": "Superior Spellpower"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2553,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44944,
+      "rules": [
+        {
+          "effect": 3850,
+          "spell": 62256,
+          "name": "Major Stamina"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2584,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34057,
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "item": 44957,
+      "rules": [
+        {
+          "effect": 3852,
+          "spell": 62384,
+          "name": "Greater Inscription of the Gladiator"
+        }
+      ],
+      "direct_application": true,
+      "bonding": 1,
+      "honor_required": true,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 12781,
+          "extendedCost": 2588,
+          "honor": 10000,
+          "arena": 0,
+          "items": []
+        },
+        {
+          "vendor": 12793,
+          "extendedCost": 2588,
+          "honor": 10000,
+          "arena": 0,
+          "items": []
+        }
+      ]
+    },
+    {
+      "item": 45059,
+      "rules": [
+        {
+          "effect": 3854,
+          "spell": 62948,
+          "name": "Staff - Greater Spellpower"
+        }
+      ],
+      "direct_application": false,
+      "bonding": 1,
+      "honor_required": false,
+      "other_pvp_required": false,
+      "offers": [
+        {
+          "vendor": 32514,
+          "extendedCost": 2554,
+          "honor": 0,
+          "arena": 0,
+          "items": [
+            [
+              34052,
+              10
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "sql_source": "https://github.com/azerothcore/azerothcore-wotlk/tree/a4b1f8a040fa82782b34578bc37293f215d0e908/data/sql/base/db_world",
+  "dbc_source": "https://github.com/wowgaming/client-data/releases/tag/v20.0",
+  "dbc_entry": "dbc/ItemExtendedCost.dbc",
+  "dbc_layout": "WDBC build 12340: honor field 1, arena field 2; original 16-field records",
+  "input_sha256": {
+    "D:\\WotLK\\Addons\\Development\\Mortoizes_Auctions\\Development\\VendorImport\\npc_vendor.sql": "75299694cb741ebc7b76f8f84c418236cc9d11b968ed028f9c6f49c9be0ebc80",
+    "D:\\WotLK\\Addons\\Development\\Mortoizes_Auctions\\Development\\VendorImport\\item_template.sql": "bd4859be01946ca1521f7896f558f665e1e1d98890757a3df30e717b62768cc6",
+    "D:\\WotLK\\Addons\\Development\\Mortoizes_Auctions\\Development\\VendorImport\\DBCStructure.h": "77294144cb34a2660ae8769c067334498db5170d838fbefa4892c78a38dc3f70",
+    "D:\\WotLK\\Addons\\Development\\ElvUI_GearLens\\Development\\EnchantSourceResearch_20261127\\ItemExtendedCost.dbc": "606622955569b472e9c9de13b352242f5f0ec8d8bda6c0c3667b9d07feffac8a",
+    "D:\\WotLK\\Addons\\Development\\ElvUI_GearLens\\Source\\ElvUI_GearLens\\SupportData.lua": "f04b583caa045d804efa64407fd3bafd200d3ba2b5b60922c2537701dd8fcb80"
+  },
+  "runtime_sha256": "ab99ead729cdf479bf7e2c73ed1a41884fff3dd6736186b1b9456e07d71d25ab",
+  "limits": "Pinned original-client/core acquisition reference, not a live Warmane vendor inventory query."
+}

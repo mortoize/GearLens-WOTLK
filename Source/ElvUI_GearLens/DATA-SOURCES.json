@@ -1,0 +1,23 @@
+{
+  "current_model": 4,
+  "current_version": "0.11.0-beta1",
+  "historical_report": {
+    "version": "0.10.0-RC1",
+    "item_count": 12118,
+    "gem_count": 198,
+    "enchant_effect_count": 222,
+    "item_storage": "Packed immutable item rows, cache of 24 decoded records. No item/loot history. InspectData separately owns shared current-group records and one packed guild record per GUID without artificial count/age eviction. GearLens has no character SavedVariables.",
+    "source_claim_pairs": 542,
+    "source_claim_meaning": "Historical Warmane-guide baseline. Extended BiS / Alt-BiS / Pre-BiS classifications are in Rankings.lua; provenance is in RANK-SOURCES.json.",
+    "weights": "Own reference priorities with level-80 cap handling; separate tank survival model. See MODEL-SOURCES.json / MODEL-AUDIT.txt.",
+    "inputs": {
+      "reference_data\\item-tooltip-research\\bp-db.json": "85bf8d725624afa68838a7f64340d6bf7e65b66eca0578b34bcc13f6eaadc76a",
+      "reference_data\\item-tooltip-research\\item-model-audit\\itemcache-items.json": "6915bbe7bbac0523652ed768dde2dc108d23ab2a6f99d96334d88d79ec2177b0",
+      "reference_data\\item-tooltip-research\\item-model-audit\\modern\\SOURCES.json": "9f68f546ef1a97c98c5ade532f59ba37e0ecc93059544ddda5a9d96e3bd08522",
+      "reference_data\\item-tooltip-research\\rules-audit\\ItemLimitCategory.sql": "c7d072d3ba10e86849cc99008325c0fd0864240f0e410221adcf8db8e080bf66",
+      "reference_data\\item-tooltip-research\\sim_schemas\\common.proto": "649319c3419f16192234a475b7eca3135146be9029fc0a425dbfb845d2c26d9f"
+    }
+  },
+  "current_report": "NATIVE-MODEL-REPAIR.md",
+  "equipment_catalog_shipped": false
+}

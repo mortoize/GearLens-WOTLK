@@ -1,0 +1,143 @@
+GearLens 0.17.1-beta1 — Kézikönyv
+
+/glhelp > /ec > GearLens > Súgó
+
+Első lépések
+
+A GearLens felszerelést hasonlít össze, valamint gemeket és enchantokat ellenőriz az eredeti WoW 3.3.5a kliensben. A modell a Warmane Icecrown PvE környezetéhez készült. Az ElvUI, az ElvUI_InspectData és az ElvUI_GearLens külön mappába kerüljön az Interface/AddOns alatt. A GearLens ZIP csak az ElvUI_GearLens mappát tartalmazza. A karakterválasztó AddOns listájában engedélyezd mindhármat.
+
+Első próbához vigyél egeret egy viselt tárgyra, majd Shiftet nyomva nézz meg egy ugyanoda felszerelhető jelöltet. Alttal több specsort és csoportban upgrade-listát kapsz. A /gl vagy /glraid megnyitja a felszerelés-ellenőrzőt. Ugyanez elérhető a karakterlap GearLens-összesítőjéből és az /ec > Mortoize’s GearLens alatt.
+
+A /glhelp vagy az /ec > GearLens > Súgó az ElvUI-ba épített kézikönyvet nyitja. A fejezetek a navigációs fában látszanak. A nyelv, szöveges kereső és tartalom minden olvasóoldalon együtt marad. A modul beállításai karakterhelyiek; az ElvUI-profil váltása nem másolja át másik karakter döntéseit.
+
+Talentek és glyphek
+
+A /glt vagy /gltalents nyitja a kompakt háromfás szerkesztőt, mindkét talentcsoporttal és hunter petekkel. BE előnézetnél a kattintás tervez, a Megtanulom rögzít, az elvetés csak meg nem tanult pontot töröl. KI előnézetnél a valós nézet érvényes bal kattintása azonnal tanul. Sablon szerkesztése mindig csak a tervet módosítja. A Megtanulom teljes, illeszkedő sablont is alkalmaz üres fára; ütköző valós rangokhoz normál talentreset szükséges.
+
+Új üres sablon vagy valós pillanatkép után szerkesztheted a nevet, a kötelező célleírást, a rangokat és a glypheket. A Mentés saját másolatot tart meg, amit az addonfrissítés nem ír felül. A teljes export a leírást, rangokat és mind a hat glyphfoglalatot hordozza. A Link chatbe csak a chatszerkesztőbe illeszt, te küldöd el; az online, GearLenssel rendelkező címzett lekérheti a tartalmát. A teljes export offline küldő mellett is használható.
+
+A 144 kiosztás között 31 korábbi guide-ból átemelt, 63 referencia (ebből hat pet) és 50 külön kapcsolható történeti kutatási minta szerepel. Mind a 33 pontozási profilhoz van referencia, de ebben a bétában még nincs igazolt, aktuális Warmane BiS sablon. Olvasd el a forrást, a státuszt és a célt. Ismeretlen glyph ismeretlen marad. A glyphterv nem készít és nem alkalmaz tárgyat: használd a táska glyphjét, majd kattints az aktív, nyitott foglalatra. A csere és a Shift+jobb gombos eltávolítás megerősítést kér.
+
+A pontozás a megfigyelt talent/glyph állapotot használja. A sablon és a preview nem írja át a valós buildet vagy a mentett felszerelési tervet. Valós változás elavulttá teheti a tervet; az Új terv továbbra is kézi művelet. Részletek és a játékbeli próba korlátai: TALENTS-HU.md.
+
+Tárgytooltip és jelölések
+
+A normál tárgytooltip az érintett kaszt használható specjeit sorolja fel. Ha ismert az aktív profil, az kerül előre. A Stat a spec súlyaival értékelt pont, amely a modell szerinti előkészítést is figyelembe veszi. Az item-GLS a linkelt tárgy tényleges gemjeinek és enchantjának hatásával becsüli, mennyit ad hozzá az adott slothoz és szetthez. A környező felszerelés és a capek is számítanak, ezért a karakterpontszám nem az item-GLS sorok összege.
+
+Alt alatt az /ec-ben kiválasztott további használható kasztok és specek látszanak. A Hasznosság az előkészített tárgyértéket a spec adott slothoz tartozó referenciájához viszonyítja, legfeljebb 100%-ig. Így a sorok közös skálán rendezhetők. A kasztonkénti legjobb mód külön sorban hagyhatja a forráslistás jelöléssel rendelkező speceket.
+
+A BiS és az Alternatív BiS forráslistából származik. A Pre-BiS és az Alternatív Pre-BiS az adott felszerelési út támogatott korábbi változatait jelöli. A jelölés az adott lista feltételei szerint érvényes. Egy konkrét karakternek jelöletlen tárgy is lehet jobb upgrade. A csomag FORRASOK.txt és RANK-SOURCES.json fájlja dokumentálja a forrásokat.
+
+Az Alt class/spec panel az automatikus összehasonlító ablakot Shift nélkül is figyeli. A látható ablakok mérete és UI-skálája alapján szabad helyre igazodik, és követi a későbbi méretváltozást. Az eredeti összehasonlító ablakok helyét és láthatóságát a kliens kezeli.
+
+Shift és tárgycsere
+
+Tartsd lenyomva a Shiftet a jelölt tárgy fölött. A GearLens azzal a felszereléssel hasonlítja össze, amelyet a jelölt kiváltana, és mindkét változatnál számol a szett többi részével. Kétkezes fegyver a főkezet és a mellékkezet is kiválthatja. Gyűrűnél és trinketnél a használható helyeket és a támogatott egyediségkorlátokat veszi figyelembe.
+
+A +8,2% például azt jelenti, hogy a jelölt ebben a modellben magasabb összehasonlítási pontot ér el. Ebből nem következik 8,2%-kal több sebzés vagy gyógyítás. Üres slothoz nincs százalékos viszonyítási alap. A defense-figyelmeztetés a bosskrit elleni védelem elvesztését jelezheti. A kérdőjel szett-, proc-, meta- vagy adatfüggő bizonytalanságra utalhat.
+
+Az inspectablak alatti GearLens Shift-panel a megtekintett karakter felszerelésével és aktív specével számol. A tárgytooltip melletti szokásos összehasonlító ablakok a saját felszerelésedet mutatják. Hiányos adatból becslés készülhet, vagy elmaradhat az összevetés. A jelöltnek át kell mennie a beállított tárgyminőség-szűrőn. A viselt összehasonlítási alap más minőségű is lehet.
+
+A GearLensScore számítása
+
+A GearLensScore az adott spechez ténylegesen viselt szettet értékeli. 80-as szinten a modell kiszámolja a szett hasznosságát az üres szetthez képest. Ezt elosztja a spec rögzített referenciaszettjének hasznosságával, és megszorozza annak hagyományos GearScore-jával. Például 80% referenciahasznosság és 6500 referencia-GS mellett a GLS 5200. Ez a skálázást szemlélteti, a referencia specenként eltér.
+
+A számítás a tényleges tárgystatokat, gemeket, enchantokat, teljesülő socketbónuszokat és aktív metákat használja, a támogatott capekkel és szakmafeltételekkel. Tanknál a túlélés, avoidance és bosskrit-kockázat is számít. A karakterpontszám buffmentes. Procokat, szettbónuszokat, glypheket és más nem statikus hatásokat a modell nem szimulál teljesen. 80 alatt egyszerűbb, súlyozott becslést használ. Az eredeti GS a GLS mellett látszik, például GS 6100 / GLS ~5900.
+
+A GLS a karakterlapon, Inspectben és a karakter tooltipjében jelenhet meg. Kompatibilis ElvUI Enhanced mellett elfoglalhatja az Item Level sort. A GearLens felületén a hullámjel modellbecslést, a kérdőjel részleges eredményt jelöl. Hiányos adatnál a pontszám el is maradhat. Az érték a gear és a spec párosát jellemzi, játékosteljesítményt nem mér.
+
+Inspect és adatállapot
+
+Inspectben a GearLens a másik karakter kasztját, gearjét és aktív talentjeit használja. Egy Marksmanship hunter értékelése MM alapján fut, amint ismert a spec. Amíg töltődik a talent, a célpont kasztjának használható profiljai becslést mutathatnak az elérhető gearrel és referenciatalentekkel. A személyes capekre épülő gemtanács ellenőrzött adatokra vár.
+
+Az U a munkamenetben ellenőrzött pillanatkép, a C a mentett pillanatkép az eredeti időpontjával, az M a használható pillanatkép hiánya. Az U az inspect pillanatát írja le. A karakter utána válthat geart. A mentett eredmény a tooltip megnyitásától nem frissül.
+
+A kérések sorát az InspectData kezeli. A kézi Inspect elsőbbséget élvez. A karaktertooltip kérhet adatot a megjelenített játékosról, ha inspectelhető. Távolság, harc, hiányzó tárgyadat és hiányos talent késleltetheti az eredményt. Várd meg a kézi Inspect betöltését, majd ellenőrizd az új pontot.
+
+Gear-ellenőrzés és tanácsok
+
+A /gl vagy /glraid, illetve a saját karakterlap és inspectlap felső külső szélén lévő Ellenőrzés gomb nyitja a felszerelési tervet. Az inspectgomb az inspectelt, a saját gomb a saját karaktert választja. Csoportban a felső karakterválasztóval válthatsz. Mind a 17 felszereléshely egy oldalon látszik, külön gem- és enchantoszlopokkal. A rövid gemstatok fölé vitt egér megmutatja a pontos gem/enchant nevét. Zöld: kész; sárga: hátralévő.
+
+Az első elkészült terv automatikusan rögzül, karakterenként és talentcsoportonként külön; /reload és kilépés után is megmarad. Egy gem vagy enchant cseréje csak a teljesítést frissíti. Új célokat az Új terv gomb számol. Másik tárgy, talent, szint, szakma vagy célbeállítás esetén a régi terv elavult jelzést kap, és nem változik meg csendben. Hiányzó nyers adatnál betöltési/tiltási ok jelenik meg.
+
+A saját és az inspect itemtooltip ugyanazt a mentett tervet mutatja, mint az ellenőrzőablak. A teljes capek a teljes kapcsolt terv alkalmazására vonatkoznak: tankkrit-védelem, aktív meta és kiválasztott célértékek előzik meg a fillert. ArP AUTO/HARD/OFF és kapcsolható Discipline/Resto druida/Holy paladin/Balance rotációs haste cél marad; raid/proc/glyph/szakma feltételek ellenőrizendők. A keresés és a filler referenciamodell, nem globális DPS/HPS-optimalitási bizonyíték.
+
+A saját szakmarangot a kliens adja. Inspectben az InspectData jelentése az irányadó, enélkül a viselt személyes gem/enchant igazolja a minimális feltételezett rangot. A terv a gem-, meta-, egyedi-, JC-, BS- és enchantkorlátokat együtt figyeli. Nem módosít tárgyakat automatikusan. A GS/GLS továbbra is a tényleges felszerelést követi.
+Az /ec -> GearLens -> Saját karakter alatt alapból kizárjuk az új honoros és Wintergrasp/arena valutás enchantokat. A két forrás külön kapcsolható. Már viselt enchant statjai megmaradnak. A korábbi, most kizárt cél elavultként és kizártként látszik; új ajánlást az Új terv készít. A resilience vagy egy PvP-s név önmagában nem kizáró ok. A kézműves receptek ára nem válik automatikusan az elkészült enchant beszerzési követelményévé.
+
+Csoportos upgrade-lista
+
+Partyban vagy raidben Alt alatt a kaszt- és speclista mellett külön csoportos upgrade-rész látható. A GearLens tagonként a saját aktív profilhoz és rögzített felszereléshez hasonlítja a tárgyat. Pozitív upgrade-eket listáz. Kihagyja, aki már viseli ugyanezt a tárgyazonosítót, aki nem használhatja, vagy akiről nincs használható bemenet. Üres slotnál nincs százalék.
+
+Egy ranged fegyver például előre kerülhet egy régebbi fegyvert használó hunternél, miközben kimarad az a hunter, aki már viseli. A táska tartalma nem inspectelhető. A sorrend a slotcsere modell szerinti értéke, a nem teljesen modellezett hatások bizonytalanságával. A tényleges kiosztásnál a guild loot szabályai és a játékos helyzete számít.
+
+A lista az éppen nézett tárgyra, igény szerint készül. Rövid várakozás után telhet meg, hosszú listánál görgethető. Alt elengedésekor vagy a tooltip bezárásakor az ideiglenes rangsor felszabadul. A GearLens nem tartósít lootlistát.
+
+Beállítások és kompatibilitás
+
+Az /ec > Mortoize’s GearLens alatt érdemes automatikus szereppel kezdeni. Saját karakteredhez válassz kézzel szerepet, ha a szettet másra használod, mint amit a talentfelismerés kijelöl. Ilyen lehet a Feral Bear és Cat különválasztása vagy egy Death Knight tank. Inspectben továbbra is a megtekintett karakter profilja az alap.
+
+A raidkapcsolók az összehasonlításhoz és a tanácshoz 3% spell-hit debuffot és 5%, illetve 3% spell-haste buffot feltételeznek. Az egyenértékű saját spell-hit debuff nem adódik hozzá kétszer. Két jelöltet azonos beállításokkal hasonlíts össze. A karakter GLS modellje buffmentes.
+
+A minőségszűrő a zöldtől a narancsig állítható. A részletes tooltipnél kiválaszthatod a kasztokat és speceket, a kasztonkénti legjobb vagy összes kiválasztott sort, a hasznosságot, listajelölést és forrásmegjegyzést. A GearLensScore és a gem/enchant tanács külön kapcsolható.
+
+A GearScore Lite API az eredeti GS-t adja a GearScore_GetScore és GearScore_GetItemScore hívóinak. Kikapcsoláskor a telepített GearScore Lite függvényei állnak vissza. A GearLensScore továbbra is a saját metrikáját használja. A GRM által a Guild Note-ból olvasott hagyományos GS a közzétett note értéke, amely régebbi lehet a friss inspectnél.
+
+Közös adatok és memória
+
+Az InspectData a közös soron olvassa a geart és a talentet. A GearLens a pillanatképből számol, és az eredményt a bemenet lenyomatához és a képlet verziójához köti. Új pillanatkép, releváns szakmajelentés vagy modellverzió esetén új számításra lehet szükség. A score lekérése nem változtatja meg az inspect időpontját.
+
+Guildtag pillanatképe és menthető eredménye az InspectDatában maradhat. A csoportvendég adata átmeneti, az éppen megjelenített külső karakter adata a megtekintéshez kötött. A GearLens nem tart fenn második tartós guildadatbázist. A GRM a mentett score-t a note GS-től elkülönítve mutathatja. A PlayerAlias a meglévő pontot olvashatja az új chatsorokhoz.
+
+A GearLens igény szerint bontja ki a tárgyadatokat, és korlátos gyorsítótárakkal dolgozik. A tanács és a rangsor ideiglenes munkadat, nem mentett tárgyelőzmény. Az /ec > InspectData alatt a tömör méret az archívum adattartalmát mutatja. A kibontott rekordok, tárgyadatok és felületi elemek teljes memóriaigénye nem szerepel benne.
+
+Natív tárgymodell
+
+Minden felszerelés adata a kliensből érkezik. A csomag nem tartalmaz felszerelés-adatbázist. A kaszt-, páncél- és fegyverkorlátozások továbbra is érvényesek. A véletlen statváltozatok külön azonosítót kapnak, így ugyanannak a tárgynak két változata külön pontot kaphat. A skálázódó tárgy linkben szereplő szintje is megmarad.
+
+Egy ismeretlen, intellectet, spell powert és critet adó cloth mellkas például a használható caster- és healer-specekhez is kaphat pontot. Shift alatt a viselt mellkassal is összevethető. A játékból olvasott értékelés becslésjelölést kap. Hiányzó kliensadatnál meg kell várni a tárgyadat betöltését.
+
+A socketbónusz, az egyedi proc és a szetthatás nem mindig olvasható ki megbízhatóan az alapstatokból. Az ilyen tárgyat használó karakter GLS-e részleges, ezért teljes eredményként nem kerül a tárba. Legfeljebb 32 kibontott natív tárgy marad a cache-ben, egy újrahasznált tooltipolvasóval és tartós tárgyelőzmény nélkül.
+
+4-es modell: az egyszerű angol on-use statbuff időtartammal/cooldownnal, capelt aktív/inaktív állapotokkal számolódik. A komplex proc, relic, szett, nem statikus enchant és a legtöbb másodlagos metahatás még részleges. A natív statproc és stackelő relic inaktív/aktív/stackelt állapotai külön számolódnak. A gem/enchant tanács alapja a kiválasztott spec statmodellje, a cap és a tényleges enhancement-választék. Egy másik tárgy változatlan effektje nem tiltja le globálisan az ajánlást. A tooltip név szerinti cserét, hiányt vagy OK eredményt ad; a procállapot-diagnosztika nem belépési feltétel. A szettküszöb a viselt darabokból adódik; az inaktív bónusz nem szennyezi az eredményt; hiányzó nyers enhancement/talent adat továbbra is indokolt tiltás. Ez nem garantált optimum, a teljes GLS kapuja változatlan. A részleges GLS újraszámolható, az elavult GLS a GS érintése nélkül törlődik.
+A Rune Strike-dodge relicek támogatott 20s proc, 5s garantált és 15s/5-stack változatai analitikus valószínűségi értéket kapnak. Az összeg a kliensből érkezik; a tankértékelés az egyes dodgeállapotokat a diminishing returns után átlagolja.
+
+Eredeti GS és szintezés
+
+A beépített GearScore motor Mirrikat45 GearScoreLite 3x04 képletét követi. A tárgy eredeti GS-e a tárgyszintből, minőségből és slothorzóból készül. A karakterösszeg az eredeti hunterfegyver-súlyokat és a Titan's Grip kezelését is alkalmazza. Az eredeti heirloom-szabály megmarad. A GearScoreLite külön telepítése opcionális.
+
+A GS és a GLS más összehasonlítást ad. Azonos szintű, minőségű és azonos helyre való két tárgy GS-e azonos, miközben statjaik más spechez illhetnek. A GLS a tényleges szettet értékeli a kiválasztott spec modelljével. A karaktertooltip, karakterlap és Inspect együtt mutatja őket. A tárgytooltipen az eredeti GS a specsorok fölött látszik.
+
+80-as szint alatt teljes bemenetnél statokkal súlyozott gem- és enchanttanács is elérhető. Figyeli a viselő szintjét és igazolt szakmáit, valamint az enchant minimális céltárgyszintjét és felszerelési korlátait. Az 1-es ajánlási modell az eredeti, szintenkénti ratingkonverziót használja 1–80 között; legfeljebb három szinttel magasabb PvE célpontot és maximális fegyverskillt feltételez. A külön történeti pontmodell megmarad. A proc- és mozgási hatások becslések maradnak, a támogatott, működő meglévő választás megőrizhető.
+
+Hibaelhárítás
+
+Nincs GearLens menü vagy pont. Ellenőrizd, hogy az ElvUI és az InspectData a GearLens mellett van és engedélyezett. Addonmappa-csere után indítsd újra a WoW-ot. Ha csak a GLS hiányzik, nézd meg a saját kapcsolóját.
+
+Nincsenek tárgysorok. Próbálj ismert tárgyat engedélyezett minőségből. Ellenőrizd, hogy a profil használhatja-e, és aktív-e az Alt-részletezés. Ismeretlen tárgyadatnál elmaradhat a pontozás. Ha Shift alatt váratlan gyűrűt vagy fegyvert hasonlít össze, nézd meg a kiváltott helyet vagy helyeket.
+
+Hiányzó vagy szokatlan karakterpont. Ellenőrizd az U/C/M állapotot, szintet, aktív specet, a ténylegesen viselt szettet és az összevetés szerepfeltételeit. Menj inspecttávolságba, várd meg a harc végét, és próbálj kézi Inspectet. A csoport első pillanatképe a munkamenetben tovább használható. Ismeretlen gem vagy enchant részleges eredményt adhat.
+
+Ha a guildarchívumot újra kell építeni, az /ec > InspectData alatt üríthető. A művelet együtt törli a mentett guild geart, szakmajelentéseket és pontszámokat. Egy későbbi inspect ismét feltöltheti.
+
+Talent- és glyphösszevetés
+
+Shift+kattintással rögzíts sablont a kijelölt Spec 1, Spec 2 vagy megidézett petcsalád összevetéséhez. A normál kattintás a sablont szerkeszti. A piros talentkeret és az előjeles szám a megtanult rang és a rögzített cél különbsége. Negatív eltéréshez normál talentreset kell; a függő preview nem megtanult pont. Talentpont szerkesztéséhez zárd be az összevetést.
+
+A Major és Minor glyphek külön, sorrendfüggetlen készletként hasonlíthatók össze. A foglalattípust a kliens adja, nem a natív sorszám. Piros keretnél a glyph hiányzik vagy eltér; az egér megmutatja a jelenlegi és a célglyphet, valamint a táskában lévő mennyiséget. A zárt foglalat és az ismeretlen adat külön állapot. Használd a táska fizikai glyphjét, majd bal kattintás egy illeszkedő aktív foglalatra; cserénél megerősítés kell. Shift+jobb kattintás megerősítés után eltávolítja a viselt glyphet. Inaktív specet előbb aktiválni kell, harcon kívül.
+
+A rögzített cél független a könyvtári sablon későbbi szerkesztésétől, karakterenként és talentcsoportonként mentődik. Pet elbocsátásakor a Pet gomb letiltódik és visszatér a karaktercsoport; a pet célja megmarad. A sablon célleírása, forrása és státusza jelzi a raidméretet, geart és utility-feltételeket. Egy spechez több alternatíva is tartozhat; a referencia nem jelent aktuális Warmane BiS-jóváhagyást.
+
+Capek és rögzített tervek
+
+A terv a teljes felszerelést vizsgálja a viselő szintje, kasztja, aktív specje, faja, talentjei, glyphjei és ismert szakmái szerint. A támogatott kötelező célértékek és az aktív meta megelőzik a fillert. A cél feltételes: a spell hit talent- és raiddebuff-függő, az expertise faj- és fegyverfüggő, a healer haste pedig a választott rotációtól és buffoktól függ. A raidfeltétel beállítás, nem megfigyelt buff.
+
+A támogatott physical buildeknél az Armor Penetration AUTO elérhető hard capet választ, egyébként támogatott proc soft célt vagy primary stat tervet. A HARD megtartja a hard cap célt és jelzi a hiányt; az OFF primary stat buildet választ. A proc cél az érintett támogatott proc mennyiségét is figyeli. A haste soft cél kikapcsolható, ha a rotációs feltétele nem érvényes. Elérhetetlen cél esetén a hiány látható; a korlátozott keresés nem globális DPS/HPS szimuláció.
+
+Az első teljes terv karakterenként és talentcsoportonként rögzül. A kapcsolt gem/enchant lépéseit együtt kövesd; az ellenőrző és a viselt tárgy tooltipje azonos hátralévő célokat mutat. A készültség változik, a cél nem. Gear-, talent-, szakma- vagy beszerzésibeállítás-változás elavulttá teheti. Új célt az Új terv készít. Hiányos natív adatot legfeljebb tízszer olvas újra harcon kívül; a továbbra sem ismert tárgyat vagy hatást megnevezi, statot nem talál ki.
+
+Enchantok beszerzési szűrése
+
+Az /ec > GearLens > Saját karakter alatt a Honorért vásárolható enchantok kizárása és a Wintergrasp / arena enchantok kizárása külön kapcsoló. Alapból mindkét kizárás aktív. Az új beszerzést a forrás szerint szűrik, nem a resilience vagy a Gladiator név alapján. A közönséges készíthető/kereskedhető enchantok és a reputációs beszerzés elérhetők maradnak, ha a felrakási feltételeik teljesülnek.
+
+A már viselt enchant valódi statja továbbra is számít, a helyén maradhat. Forrásbeállítás módosításakor a mentett terv elavult; a tiltott régi cél kizártként jelölt. Az Új terv számol engedélyezett alternatívát. Egy korábban viselt, kizárt enchant eltávolítása után a visszarakása már tiltott új beszerzés lehet. A szűrő nem költ valutát, nem vásárol és nem enchantol.

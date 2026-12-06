@@ -1,0 +1,3 @@
+local _, A = ...
+-- No shipped equipment catalog. LiveItems owns a bounded, session-only native cache.
+function A:ItemCacheInfo() return self:LiveItemCacheInfo() end

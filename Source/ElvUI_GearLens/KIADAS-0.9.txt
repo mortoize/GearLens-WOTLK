@@ -1,0 +1,57 @@
+Mortoize's GearLens 0.9.0 / Mortoize's InspectData 0.4.0
+Warmane Icecrown PvE, original 3.3.5a, ElvUI + Merfin
+
+JAVÍTOTT MEGJELENÍTÉS
+- Inspectelt tárgynál minden használható célpont-class/spec külön sorban
+  szerepel: Stat és GLS, valamint BiS / Alternatív BiS / Pre-BiS jelölés.
+- Egy inventory-tooltip adhat egyszerre GetItem és GetUnit értéket; ilyen
+  esetben a tárgyértékelés elsőbbséget kap. A karakter-GLS nem írja felül.
+- A saját és inspect karakterlap GLS-felirata a modell látható részén, külön
+  gyermekkereten, magasabb rajzolási rétegen jelenik meg. Az ElvUI szülőkeret
+  textúra/font takarítása nem tünteti el. Nincs kereten kívüli alsó felirat.
+- Item-GLS tényleges gemet/enchantot értékel, a célpont capjeivel. Az item
+  pontjai a teljes felszerelésben mért feltételes statértékek, nem összeadandók.
+- DK tanktalent bizonyítékot a megmaradt defense mennyisége nem ír felül;
+  DPS-ruha felvétele nem kapcsolja át a felismert tankot Blood DPS-re.
+
+GS-HEZ IGAZÍTOTT SKÁLA
+A korábbi állandó 6000 helyett a specreferencia tényleges hagyományos GS-e
+a skála alapja. A 33 célszámot az eredeti GearScore Lite 1.84 függvényeivel
+külön is ellenőrizzük. Ez nem egyetlen univerzális GS-max vagy merev plafon.
+A GLS továbbra is saját PvE statbecslés: hasznos stat, cap, gem/enchant és
+szerep alapján eltérhet a GS-től. Nem egy adott játékos számához igazított szorzó.
+A modellverzió változott: a régi mentett GLS automatikusan újraszámolódik.
+
+KORÁBBI 0.9-ES GEARSCORE LITE KOMPATIBILITÁS
+A következő bekezdés a 0.9-es kiadás előzménye. A 0.10.0 kiadás GS / GLS párost
+mutat, és a GearScore Lite API-ban ismét az eredeti GS-t adja.
+Alapból bekapcsolva az ElvUI GearLens beállításainál. Publikus hívások:
+  GearScore_GetScore(name, unit): GLS, átlagos itemlevel
+  GearScore_GetItemScore(link): item-GLS, itemlevel, ItemSlot, R, G, B,
+                               PvP-mező, equip-location, enchant-faktor
+  GearScore_GetQuality(score): R, G, B, leírás
+  GearScore_GetEnchantInfo(link, location): enchant-faktor
+A számok GLS-ek, az eredeti visszatérési mezők és sorrendjük megmaradnak.
+Nem szükséges a GearScore Lite telepítése; ha telepítve marad, a publikus
+függvényeit a bridge felváltja, későbbi betöltéskor is. Kikapcsolva az eredeti
+függvények visszaállnak. Meglévő addon fájlját nem módosítjuk.
+A hívó addon saját, beégetett „GS” felirata ettől nem neveződik át. Olyan addon,
+amely előre helyi változóba másolta a régi függvényt, saját adatbázisból számol,
+vagy kizárólag telepített GearScoreLite-ot fogad el, külön integrációt igényelhet.
+Hiányzó inspect/talent adatnál 0; az inspect aszinkron. A kliens itemlevel
+adata nélkül az átlagos itemlevel 0 marad, nem requiredLevel-ből készül.
+
+INSPECTDATA ELVUI-PANEL
+/ec -> Mortoize's InspectData. Csak a tárolt guildkarakterek, szakmaadatok,
+pontszámok száma és a tömör payload mérete, valamint a törlés gomb.
+A törlés a teljes mentett guild-archívumot törli, az aktuális csoport élő
+pillanatképeit megtartja. Új beolvasásból újra készülhet mentés.
+Mindkét csomag valódi LibElvUIPlugin-regisztrációt és színezett Mortoize's nevet kap.
+Most az InspectData is változott, ezért 0.4.0 verzió készült belőle. A natív
+Core.lua változatlan; csak a kért konfigurációs oldal és dokumentáció új.
+Változatlan InspectData csomagját a csomagoló nem írja újra.
+
+TELEPÍTÉS
+A ZIP mindkét mappáját cseréld le az Interface\AddOns alatt, majd teljes
+kliens-újraindítás. A mappanevek változatlanok, új mentési adatbázis nincs.
+Béta: Lua 5.1 regressziós és memóriatesztek; élő Warmane UI-próba még szükséges.

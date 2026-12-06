@@ -1,0 +1,143 @@
+GearLens 0.17.1-beta1 — User guide
+
+/glhelp > /ec > GearLens > Help
+
+First steps
+
+GearLens compares equipment and audits gems and enchants for the original WoW 3.3.5a client. Its model is tuned for Warmane Icecrown PvE. Install ElvUI, ElvUI_InspectData and ElvUI_GearLens as separate folders in Interface/AddOns. The GearLens ZIP contains only ElvUI_GearLens. Enable all three in the character-selection AddOns list.
+
+For a first comparison, hover an equipped item, then try a candidate for the same slot with Shift held. Hold Alt for more spec rows and, in a group, the upgrade list. Open /gl or /glraid for the equipment audit. The character-sheet GearLens summary and /ec > Mortoize’s GearLens also open that panel.
+
+Use /glhelp or /ec > GearLens > Help to read this manual inside ElvUI. Chapters appear in the navigation tree. Language, text search and content stay on each reader page. The module settings are character-local; switching the ElvUI profile does not copy another character’s choices.
+
+Talents and glyphs
+
+Open /glt or /gltalents for the compact three-tree editor, both talent groups and hunter pets. Preview ON stages points; Learn applies them and Discard removes only unlearned preview points. Preview OFF learns each valid live click immediately. Editing a saved template always changes only the plan. The Learn action can apply a complete compatible template to an empty tree; conflicting learned ranks require a normal talent reset.
+
+Use New empty template or Snapshot live allocation, then edit its name, purpose description, ranks and glyphs. Save keeps a personal copy; addon updates preserve these copies. Exports carry the complete description, ranks and all six glyph slots. Link chat inserts a short token in the chat editor for you to send; an online recipient with GearLens can request its full contents. Full export also works independently of an online sender.
+
+144 allocations include 31 recovered prior-guide builds, 63 references (six for pets) and 50 optional historical research samples. All 33 scoring profiles have references, but no template is approved as current Warmane BiS in this beta. Check the source, verification label and purpose. Unknown glyphs remain unknown. A planned glyph does not create or apply its item: use the physical glyph in your bag and click the active unlocked socket. Replacement and Shift-right removal require confirmation.
+
+Equipment scoring uses observed talents and glyphs. Templates and preview points do not alter the observed build or replace a saved enhancement plan. Real changes can make that plan stale; New plan remains explicit. See TALENTS-HU.md for details and live-test limitations.
+
+Item tooltip and labels
+
+The normal item tooltip lists usable specs for the relevant class, with the active profile first when known. Stat is a spec-weighted evaluation, including modeled preparation. Item GLS estimates the contribution of the linked item with its actual enhancements to a particular slot and set. It depends on the surrounding gear and caps, so adding item GLS rows is not how the character score is obtained.
+
+Hold Alt to view other eligible classes and specs selected in /ec. Usefulness compares prepared item value with that spec's slot reference, capped at 100%. It gives the rows a common comparison scale. In best-per-class mode, a spec with a list label can still receive its own row.
+
+BiS and Alternative BiS come from sourced lists. Pre-BiS and Alternative Pre-BiS mark supported earlier variants in those progressions. A label describes a list under its assumptions. A particular character can still get a larger upgrade from an unlabelled piece. The ZIP includes FORRASOK.txt and RANK-SOURCES.json for provenance.
+
+The Alt class/spec panel accounts for automatic comparison windows without Shift. It uses visible window bounds and UI scales to find free space and follows later size changes. The client retains control of the original comparison windows' positions and visibility.
+
+Shift and slot comparisons
+
+Hold Shift over a candidate to compare it with the equipment it would replace. GearLens evaluates both alternatives with the rest of the gear as context. A two-hander can displace both weapons. Ring and trinket comparisons use the relevant available slots and respect supported unique-equipment restrictions.
+
+For example, +8.2% means the candidate scores higher in this modeled comparison. It does not predict 8.2% more damage or healing. An empty slot has no meaningful percentage baseline. A defense warning means the change can lose protection against boss critical hits. A question mark can flag a set, proc, meta or data dependency that limits the comparison.
+
+The GearLens Shift panel below the inspect window uses the inspected character’s gear and active spec. The standard item comparisons beside the tooltip show your own equipment. Missing data can leave an estimate or prevent the comparison. The candidate must pass the configured item-quality filter, while the worn baseline can be of a different quality.
+
+GearLensScore calculation
+
+GearLensScore measures the actual equipped set for the selected spec. At level 80, the model calculates the set's utility above the empty-set baseline. It divides by the utility of a fixed spec reference and multiplies by that reference's legacy GearScore. For example, 80% of the reference utility with a 6500 reference GS gives a GLS of 5200. That is a scaling example, not a universal reference.
+
+The calculation uses actual item stats, gems, enchants, working socket bonuses and active metas, with supported cap and profession logic. Tank utility accounts for survival, avoidance and boss critical-hit risk. The character score is buff-free. Procs, set bonuses, glyphs and other non-flat effects are not fully simulated. Below 80 it uses a simpler weighted estimate. The display shows the original GS alongside GLS, for example GS 6100 / GLS ~5900.
+
+The character sheet, Inspect and player tooltip can display GLS. With compatible ElvUI Enhanced it can occupy the Item Level row. A tilde on the GearLens display denotes a modeled estimate, and ? marks a partial result. Missing data may produce no score at all. The score describes gear for a spec and does not measure a player's performance.
+
+Inspect and snapshot status
+
+In Inspect, GearLens uses the other character's class, equipment and active talents. A Marksmanship hunter is evaluated as MM once that spec is known. While talents load, usable profiles of the target's class can show estimates based on available gear and reference talents. Personal cap-based gem advice waits for validated context.
+
+U means a validated snapshot from this session, C means a cached snapshot with its original timestamp, and M means no usable snapshot. U describes the moment of inspection. A character can change gear afterwards. A cached result does not become current just because a tooltip opens.
+
+InspectData owns the request queue. Manual Inspect takes priority. A visible player tooltip can request the displayed character when eligible. Range, combat, unavailable item data and incomplete talents can delay the result. Let the native Inspect complete before checking the new score.
+
+Gear audit and advice
+
+Open the enhancement plan with /gl, /glraid, or the short Gear audit button above the outer top edge of the player or inspect sheet. The inspect button selects the inspected character; the player button selects yourself. In a group, switch characters in the top selector. All 17 equipment slots fit on one page with separate gem and enchant columns. Hover a short gem stat to see its exact gem/enchant name. Green: done; yellow: remaining.
+
+The first completed plan locks automatically, separately per character and talent group, and survives /reload and logout. Replacing a gem or enchant updates progress only. New plan explicitly calculates new targets. Different equipment, talents, level, professions or target settings mark the old plan outdated without silently changing it. Missing raw inputs retain their loading/blocking reason.
+
+Your own and inspected inventory tooltips read the same saved plan as the audit window. Full caps apply to the complete linked outfit: tank crit protection, active meta and selected targets precede filler. ArP AUTO/HARD/OFF and optional Discipline/Restoration druid/Holy paladin/Balance rotation-specific haste remain available. Check raid/proc/glyph/profession assumptions. Search and filler are a reference model, not a proof of global DPS/HPS optimality.
+
+Your profession ranks come from the client. InspectData reports are authoritative for inspected characters; otherwise worn personal gems/enchants establish minimum estimated ranks. Gem, meta, unique, JC, BS and enchant constraints apply together. No items change automatically. GS/GLS continues to follow actual equipment.
+Under /ec -> GearLens -> Your character, new honor and Wintergrasp/arena currency enchants are excluded by default, with independent toggles. Already worn enchant stats remain valid. A newly excluded old goal is marked outdated/excluded; New plan calculates new recommendations. Resilience or a PvP-looking name alone is not an exclusion. A crafting recipe cost is not automatically an acquisition requirement for the finished enchant.
+
+Group upgrade list
+
+In a party or raid, hold Alt over an item to show a group upgrade section alongside the class/spec list. GearLens compares the item against each member's own active profile and recorded gear. It lists positive upgrades and skips members already wearing that item ID, members who cannot use it, and members without usable inputs. Empty-slot upgrades have no percentage.
+
+For example, a ranged weapon can rank highly for a hunter with an older ranged weapon and be absent for a hunter already wearing it. Bags cannot be inspected. The order reflects the modeled slot change, with uncertainty for effects the model cannot fully evaluate. Use guild loot rules and player context when making the actual allocation.
+
+The list is calculated as needed for the hovered item, may fill after a brief wait, and can be scrolled when long. Releasing Alt or closing the tooltip releases the ranking. GearLens keeps no persistent loot list.
+
+Settings and compatibility
+
+In /ec > Mortoize’s GearLens, start with automatic role selection. Pick an explicit role for your own character when the intended job differs from the talent-based choice, such as Feral Bear versus Cat or a Death Knight tank. The inspection view still uses the inspected character's own profile.
+
+The raid options assume a 3% spell-hit debuff and the 5% and 3% spell-haste buffs used in comparison and advice. The spell-hit assumption does not stack with your own equivalent debuff. Compare two candidates under the same settings. The character GLS model is buff-free.
+
+Quality filters cover uncommon through legendary items. Detailed tooltip settings control selected classes/specs, one best row per class or all selected specs, usefulness, list labels and source notes. GearLensScore and gem/enchant advice have separate switches.
+
+GearScore Lite API supplies original GS to callers of GearScore_GetScore and GearScore_GetItemScore. Disable that option to restore the installed GearScore Lite functions. GearLensScore continues to use its own metric. A legacy GS parsed from a Guild Note in GRM is the published note value and may be older than a fresh inspection.
+
+Shared data and memory
+
+InspectData reads gear and talents once through the shared queue. GearLens uses the snapshot to calculate a result tied to its input fingerprint and formula version. A new snapshot, relevant profession report or model version can require a new calculation. Looking up a score does not change the inspect timestamp.
+
+Guild snapshots and eligible results can be saved in InspectData. A group guest's data is temporary, and a displayed outsider's data is limited to the current view. GearLens keeps no second persistent guild database. GRM can show the stored score separately from note GS. PlayerAlias can read the existing score for new chat messages.
+
+GearLens decodes item data on demand and works with bounded caches. Advice and ranking are working data, not saved item history. The packed storage statistic in /ec > InspectData measures archive payload. It does not include all memory used by decoded records, item data or interface frames.
+
+Native item model
+
+Every equipped item is read from native client information and base stats. No equipment fact database is shipped. Class and armor/weapon restrictions still apply. Suffix variants are identified separately, so two random versions of the same item do not share a score. Scaling items retain their link level.
+
+For example, an unknown cloth chest with intellect, spell power and crit can receive scores for the usable caster and healer specs. Shift can compare it with the equipped chest. Native evaluation is marked as an estimate. A missing item-cache response must arrive before it can be evaluated.
+
+Socket bonuses, special procs and set effects cannot always be recovered reliably from native stats. A character result using this fallback is partial and is not stored as a complete GLS. There are at most 32 decoded native records, with one reusable tooltip reader and no persistent item history.
+
+Model 4: simple English on-use stat buffs include explicit duration/cooldown and cap-aware active/inactive states. Complex procs, relics, sets, non-flat enchants and most secondary meta effects remain partial. Native stat procs and stacking relics are analyzed over their inactive/active/stack states. Gem/enchant advice uses the selected spec stat model, caps and actual enhancement choices. Unchanged effects on another item do not globally disable advice. The tooltip gives a named replacement, a missing enhancement or OK. Proc-state diagnostics are not an advice prerequisite. Set thresholds use the equipped outfit; inactive bonuses do not contaminate the result. Missing raw enhancement or talent data still blocks suggestions with a reason. Such suggestions are not guaranteed optimal; complete GLS remains gated. Partial GLS caches retry; obsolete GLS is cleared independently from GS.
+Supported Rune Strike dodge relics include the 20-second proc, guaranteed 5-second buff and 15-second/five-stack buff. Amounts come from the client; tank utility is averaged after applying diminishing returns in each state.
+
+Original GS and leveling
+
+The embedded GearScore engine follows GearScoreLite 3x04 by Mirrikat45. An item's original GS uses its level, quality and equipment-slot multiplier. A character total applies the original Hunter weapon weights and Titan's Grip treatment. The original heirloom convention is retained. A separate GearScoreLite installation is optional.
+
+GS and GLS answer different comparisons. Two items with the same level, quality and slot have the same GS even when their stats fit different specs. GLS evaluates the actual outfit with the selected spec's model. Both are shown together on player tooltips, the character sheet and Inspect. Item tooltips show original GS above the spec rows.
+
+Below level 80, stat-weighted gem and enchant advice can be available from complete inputs. It uses the recipient's level and confirmed professions, plus the enchant's minimum target item level and equipment restrictions. Advice model 1 uses original level-specific rating conversion from 1 to 80; it assumes a PvE target up to three levels above and maximum weapon skill. The separate historical score model remains unchanged. Proc and movement choices remain estimates and supported valid existing choices can be kept.
+
+Troubleshooting checklist
+
+No GearLens menus or scores. Verify ElvUI and InspectData are enabled and installed beside GearLens. Restart WoW after replacing addon folders. If only GLS is absent, check its own toggle.
+
+No item rows. Try a known item of an enabled quality. Check whether the profile can equip it and whether Alt details are enabled. Unknown item data can prevent evaluation. If Shift compares an unexpected ring or weapon, inspect the replaced slot or slots.
+
+No player score or an unexpected score. Check U/C/M, level, active spec, the actually equipped set and the comparison's role assumptions. Wait for inspectable range and leave combat, then try a normal Inspect. The first group snapshot can remain in use for the group session. Missing enhancements can make a displayed result partial.
+
+If the guild archive must be rebuilt, clear it from /ec > InspectData. This removes saved guild gear, profession reports and metrics together. A subsequent inspection can repopulate it.
+
+Talent and glyph comparison
+
+Shift-click a template to pin a comparison for the selected Spec 1, Spec 2 or summoned pet family. A normal click edits the template instead. Red talent borders and signed numbers compare learned ranks with the pinned target. Negative differences require a normal talent reset; pending preview points do not count as learned. Close comparison to edit talent ranks.
+
+Major and Minor glyphs are compared as separate unordered sets. Socket types come from the client, not the native slot number. Red glyph borders show a missing or different choice; hover shows the current glyph, target and quantity in your bags. Locked slots and unavailable data remain distinct. Use the physical glyph from your bag, then left-click a matching active socket; replacements require confirmation. Shift-right-click removes an installed glyph after confirmation. Inactive specs must be activated first, outside combat.
+
+Pinned targets remain independent of library edits and are saved per character and talent group. A dismissed pet disables Pet and returns to the character group; its target is preserved. Template purpose, source and verification status explain which raid size, gear or utility assumptions it covers. Multiple alternatives can serve one spec; a reference label is not current Warmane BiS approval.
+
+Caps and locked plans
+
+The plan evaluates the whole outfit for the recipient’s level, class, active specialization, race, talents, glyphs and known professions. Required supported targets and meta activation come before filler. Targets are conditional: spell hit depends on talents and the selected raid debuff; expertise depends on race and weapon; a healer haste target depends on the selected rotation/buffs. Raid assumptions are settings, not observed buffs.
+
+Choose Armor Penetration AUTO for the supported physical builds: use a reachable hard-cap plan, otherwise a supported proc soft target or primary-stat plan. HARD keeps the hard-cap goal and reports a deficit; OFF selects a primary-stat build. A proc target includes the relevant supported proc amount. Haste soft targets can be disabled when their rotation assumptions do not apply. Unreachable targets remain visible; the bounded search is not a global DPS/HPS simulation.
+
+The first complete plan is locked per character and talent group. Apply its linked gem/enchant steps together; the audit and equipped item tooltip show the same remaining targets. Progress changes, targets stay fixed. Changed gear, talents, professions or source settings can mark it stale. New plan explicitly replaces the targets. Incomplete native data is reread at most ten times outside combat; an unresolved item or effect is named instead of receiving guessed stats.
+
+Enchant acquisition filters
+
+In /ec > GearLens > My character, Exclude enchants purchased with honor and Exclude Wintergrasp / arena enchants are independent switches. Both exclusions are enabled by default. They restrict new acquisitions by their source, not by resilience or the word Gladiator. Ordinary crafted/tradeable consumables and reputation purchases stay eligible when their application rules allow them.
+
+An already worn enchant still supplies its real stats and may remain in place. Changing a source setting marks the saved plan stale; blocked old targets are labelled excluded. Choose New plan to calculate allowed replacements. Removing a previously worn excluded enchant can make restoring it a new blocked acquisition. The filters do not spend currency, buy items or apply enchants.

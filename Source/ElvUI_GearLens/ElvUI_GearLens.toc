@@ -1,0 +1,58 @@
+## Interface: 30300
+## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dGear|r|cff76b8e7Lens|r
+## Notes: Icecrown PvE item evaluation, character GearLensScore and shared inspect data.
+## Author: Mortoize
+## Version: 0.18.3-RC2
+## Dependencies: ElvUI, ElvUI_InspectData
+## OptionalDeps: MerfinUI, MerfinPlus, MerfinAtlasLoot, ElvUI_Enhanced, Talented
+## SavedVariables: ElvUI_GearLensLanguage, ElvUI_GearLensTalents
+## SavedVariablesPerCharacter: ElvUI_GearLensPlans, ElvUI_GearLensTalentCompare
+
+Profiles.lua
+UIFrames.lua
+UIStyle.lua
+InputStyle.lua
+UIMovers.lua
+HelpWindow.lua
+HelpLocale.lua
+Settings.lua
+Data.lua
+Rankings.lua
+ItemStore.lua
+Engine.lua
+LiveItems.lua
+SupportData.lua
+EnchantSources.lua
+AdviceRatings.lua
+Model.lua
+Effects.lua
+EffectAnalysis.lua
+RelicEffects.lua
+Enhancements.lua
+Context.lua
+Evaluation.lua
+ReferenceScales.lua
+CharacterScales.lua
+Advice.lua
+CapAdvice.lua
+StableAdvice.lua
+RawAdviceData.lua
+Explain.lua
+Snapshots.lua
+CharacterScore.lua
+LegacyScore.lua
+Compatibility.lua
+Group.lua
+Panel.lua
+Workspace.lua
+Launcher.lua
+ECLayout.lua
+Options.lua
+TalentData.lua
+TalentTemplates.lua
+TalentRuntime.lua
+TalentCompare.lua
+TalentShare.lua
+TalentPanel.lua
+Tooltip.lua
+TooltipWork.lua

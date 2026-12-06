@@ -1,0 +1,310 @@
+﻿ElvUI GearLens 0.4.0-beta - adatforrások
+
+A pontozó és a tooltip-megjelenítés saját kód. Nincs külső pontozómotor.
+Profiles.lua: saját, kezdeti, rögzített statprioritások; nem szimulált DPS-súlyok.
+
+A tárgyak, gemek és enchantok statadatai:
+Poli93 / WoWSims 3.3.5 publikált adatbázis: https://poli93.github.io/wotlk/
+Forrásprojekt: https://github.com/Poli93/wotlk (MIT)
+Eredeti 3.3.5a kliens lokálisan kiolvasott itemcache és ItemLimitCategory adatai.
+Csak inert adatok kerültek a modulba; a szimulátor nem része az addonnak.
+A fájlok ujjlenyomatai a DATA-SOURCES.json állományban vannak.
+
+BiS-listák: Warmane fórumok, a korábbi kutatás helyi forrásjegyzéke alapján.
+A nem származtatott Phase 4 bejegyzések kerültek át. Classic táblák nem.
+Forrásjegyzék eredete: https://github.com/sobata1995-source/ModernWotLK-BIS-Tooltip
+Az alábbi csoportok feltételes forrásállítások, nem a pontozó eredményei.
+BiS* = BIS listabejegyzés; Alt-BiS* = ALT forráslista-alternatíva.
+Pre-BiS* / Alternatív Pre-BiS*: az első csomag pontos heroic/tier változatpárjai.
+A kibővített besorolások és származtatásuk a RANK-SOURCES.json fájlban olvashatók.
+
+WARRIOR_2 / BIS / BiS cloak/bracer pair
+https://forum.warmane.com/showthread.php?t=487042
+Szerző: Tuan (retardos123)
+Feltétel/megjegyzés: ToGC cloak with Umbrage; compare as a pair against the ICC substitutes.
+Item ID-k: 47546, 47545, 54580
+
+WARRIOR_2 / ALT / ICC substitute pair
+https://forum.warmane.com/showthread.php?t=487042
+Szerző: Tuan (retardos123)
+Feltétel/megjegyzés: Use Shadowvault cloak with Toskk wrists as a paired alternative.
+Item ID-k: 50653, 50670
+
+PALADIN_3 / BIS / Heroic plate and mixed-armor sets
+https://forum.warmane.com/showthread.php?t=325565
+Szerző: Lynea
+Feltétel/megjegyzés: Set-dependent choices; plate versus agility setup, hit/expertise and Draenei support. Weapon substitutes are ALT when Shadowmourne is available.
+Item ID-k: 51277, 54581, 51279, 50677, 51275, 50659, 54559, 50690, 50620, 51278, 54578, 50693, 52572, 54590, 50706, 49623, 50455, 50653, 54580, 50707, 54576, 50402
+
+PALADIN_3 / ALT / Normal-mode sets and weapon substitutes
+https://forum.warmane.com/showthread.php?t=325565
+Szerző: Lynea
+Feltétel/megjegyzés: Normal-mode gear sets or non-legendary substitutes; maintain the guide's hit/expertise requirements.
+Item ID-k: 50730, 50735, 51162, 49989, 51160, 50019, 51164, 51563, 50037, 50187, 51161, 49983, 50453, 47303, 47115, 50351, 50070, 50333, 50067, 49950, 50025, 49949, 50425, 49888
+
+PALADIN_3 / ALT / Trinket ordering
+https://forum.warmane.com/showthread.php?t=325565
+Szerző: Lynea
+Feltétel/megjegyzés: Selected alternatives below the heroic best-set trinkets; not a complete ranking or simulated comparison.
+Item ID-k: 47464, 50343, 54569, 50342, 50355
+
+DEATHKNIGHT_2 / BIS / Endgame BIS set (non-Orc)
+https://forum.warmane.com/showthread.php?t=349828
+Szerző: Gnimo
+Feltétel/megjegyzés: Follow the complete set and stat caps in the linked guide.
+Item ID-k: 51312, 50728, 51314, 47547, 51310, 50670, 50675, 50620, 51313, 54578, 50693, 52572, 50363, 54590, 50737, 40207
+
+DEATHKNIGHT_2 / BIS / Orc endgame set
+https://forum.warmane.com/showthread.php?t=349828
+Szerző: Gnimo
+Feltétel/megjegyzés: Orc racial, profession and gem setup; see the Orc itemisation section.
+Item ID-k: 51312, 54581, 51314, 47548, 51310, 50670, 50675, 50620, 51313, 54578, 50693, 52572, 50363, 54590, 50737, 40207
+
+DEATHKNIGHT_3 / BIS / Endgame set without expertise cap
+https://forum.warmane.com/showthread.php?t=349829
+Szerző: Gnimo
+Feltétel/megjegyzés: Two-handed Unholy build without expertise cap; relic choice depends on maintaining stacks.
+Item ID-k: 51312, 54581, 51314, 50677, 51310, 54580, 51311, 50620, 50624, 54578, 52572, 50693, 50363, 54590, 49623, 50459, 47673
+
+DEATHKNIGHT_3 / ALT / Weapon and ring substitutes
+https://forum.warmane.com/showthread.php?t=349829
+Szerző: Gnimo
+Feltétel/megjegyzés: Weapon substitutes or ring changes for expertise and AoE; not a universal upgrade.
+Item ID-k: 50709, 49888, 50657, 54576
+
+WARLOCK_1 / BIS / Best-in-slot list with spec-specific legs and trinket
+https://forum.warmane.com/showthread.php?t=312383
+Szerző: rc100
+Feltétel/megjegyzés: Neck and second ring depend on hit needs. Affliction uses DFO; Destruction uses tier legs. This is the guide author's DPS set, not a separate Demonic Pact support set.
+Item ID-k: 51231, 50724, 50658, 51234, 54583, 51233, 54582, 51230, 50613, 50699, 50398, 50714, 50664, 54588, 50732, 50719, 50684, 50694, 50348
+
+WARLOCK_2 / BIS / Best-in-slot list with spec-specific legs and trinket
+https://forum.warmane.com/showthread.php?t=312383
+Szerző: rc100
+Feltétel/megjegyzés: Neck and second ring depend on hit needs. Affliction uses DFO; Destruction uses tier legs. This is the guide author's DPS set, not a separate Demonic Pact support set.
+Item ID-k: 51231, 50724, 50658, 51234, 54583, 51233, 54582, 51230, 50613, 50699, 50398, 50714, 50664, 54588, 50732, 50719, 50684, 50694, 50365
+
+WARLOCK_3 / BIS / Best-in-slot list with spec-specific legs and trinket
+https://forum.warmane.com/showthread.php?t=312383
+Szerző: rc100
+Feltétel/megjegyzés: Neck and second ring depend on hit needs. Affliction uses DFO; Destruction uses tier legs. This is the guide author's DPS set, not a separate Demonic Pact support set.
+Item ID-k: 51231, 50724, 50658, 51234, 54583, 51233, 54582, 51230, 50613, 50699, 50398, 50714, 50664, 54588, 50732, 50719, 50684, 51232, 50365
+
+MAGE_1 / BIS / Arcane heroic BIS list
+https://forum.warmane.com/showthread.php?t=210328
+Szerző: Faelarin
+Feltétel/megjegyzés: Use the complete source set, including its stat caps and race/profession requirements.
+Item ID-k: 51281, 50724, 51284, 54583, 54582, 51280, 50613, 50699, 50398, 54588, 50732, 50719, 50684, 51283, 50694, 50664, 50348
+
+MAGE_2 / BIS / TTW Fire heroic BIS list
+https://forum.warmane.com/showthread.php?t=210328
+Szerző: Faelarin
+Feltétel/megjegyzés: TTW Fire variant; second ring requires appropriate hit gems, boot enchant and Draenei support. Historical guide; old bug commentary is not imported.
+Item ID-k: 51281, 50724, 51284, 54583, 54582, 51280, 50613, 50699, 50398, 54588, 50732, 50719, 50684, 50629, 51282, 50614, 50664, 50365
+
+MAGE_2 / BIS / FFB heroic BIS variants
+https://forum.warmane.com/showthread.php?t=210328
+Szerző: Faelarin
+Feltétel/megjegyzés: These pieces belong to FFB variants, not the TTW set; see CS/LB FFB sections.
+Item ID-k: 51283, 50702, 50631, 50345
+
+HUNTER_2 / BIS / BIS gear list
+https://forum.warmane.com/showthread.php?t=327458
+Szerző: mEOnGG
+Feltétel/megjegyzés: Use the complete source set, including its stat caps and race/profession requirements.
+Item ID-k: 51286, 51288, 51289, 51285, 50645, 50633, 47545, 47546, 50655, 50688, 54577, 50402, 50618, 50363, 54590, 50735, 50733
+
+ROGUE_2 / BIS / Two-piece and four-piece tier endgame sets
+https://forum.warmane.com/showthread.php?t=332641
+Szerző: Fluffybully
+Feltétel/megjegyzés: Multiple set variants; preserve hit/expertise balance and use the correct weapon specialization.
+Item ID-k: 51252, 50633, 51254, 47546, 50656, 50670, 50675, 50707, 50697, 50607, 50402, 50618, 54590, 50363, 50737, 50654, 50733, 50653, 54580, 54576, 51250, 51253
+
+ROGUE_2 / ALT / Explicit alternative column
+https://forum.warmane.com/showthread.php?t=332641
+Szerző: Fluffybully
+Feltétel/megjegyzés: Cloak and weapon substitutes; fist/dagger alternatives require changing weapon specialization.
+Item ID-k: 50470, 50672, 50692, 50621
+
+DRUID_3 / BIS / 25-player heroic healing set
+https://forum.warmane.com/showthread.php?t=226506
+Szerző: Funkymusic
+Feltétel/megjegyzés: 25-player heroic healing only. Cloak depends on fight length and mana. Unspecified Ashen ring omitted rather than guessing its variant.
+Item ID-k: 51301, 51302, 51303, 51304, 50717, 50609, 50668, 54583, 54582, 50705, 50665, 50636, 50454, 54589, 50366, 46017, 50635
+
+DRUID_3 / ALT / Non-legendary weapons and encounter swaps
+https://forum.warmane.com/showthread.php?t=226506
+Szerző: Funkymusic
+Feltétel/megjegyzés: Scepter or Trauma without Valanyr; Archus when no suitable off-hand. Trauma can be an encounter-specific swap.
+Item ID-k: 50734, 50685, 50731
+
+PRIEST_2 / BIS / Main, offset and weapon sets
+https://forum.warmane.com/showthread.php?t=448147
+Szerző: GearkingXAW
+Feltétel/megjegyzés: Author-specific haste-oriented raid healing build; not a universal healer ranking. Retains the exact linked item IDs.
+Item ID-k: 51255, 51257, 50717, 51260, 51262, 50609, 50668, 54582, 50613, 50699, 54585, 50636, 47432, 54589, 46017, 50635, 50684
+
+PRIEST_2 / ALT / Short fights and non-legendary weapon
+https://forum.warmane.com/showthread.php?t=448147
+Szerző: GearkingXAW
+Feltétel/megjegyzés: Abacus for shorter fights; Scepter is the second listed weapon choice.
+Item ID-k: 50366, 50734
+
+SHAMAN_1 / BIS / Balanced BIS set (section 2.4)
+https://forum.warmane.com/showthread.php?t=239610
+Szerző: Rexarjr
+Feltétel/megjegyzés: Balanced set; ring choice changes hit cap. Race and raid composition can change the optimal combination.
+Item ID-k: 51237, 50658, 51235, 54583, 51239, 54582, 50734, 50616, 51238, 54587, 51236, 50699, 50398, 50614, 50664, 54588, 50365, 50458
+
+SHAMAN_1 / ALT / Discussed set substitutions
+https://forum.warmane.com/showthread.php?t=239610
+Szerző: Rexarjr
+Feltétel/megjegyzés: Shoulders, ring and neck substitutions depend on race and raid hit support.
+Item ID-k: 50698, 50714, 50724
+
+DRUID_2_CAT / BIS / Section 10: ICC + RS traditional cat
+https://forum.warmane.com/showthread.php?t=448207
+Szerző: Kovachut
+Feltétel/megjegyzés: Traditional cat build. Bearweaving and flower-shifting sets differ; gem for the source hit/expertise/armor penetration requirements.
+Item ID-k: 51296, 50633, 51299, 50653, 51298, 54580, 50675, 50707, 51297, 50607, 54576, 50604, 54590, 50363, 50735, 50456
+
+DRUID_2_CAT / ALT / Section 10: ICC before RS
+https://forum.warmane.com/showthread.php?t=448207
+Szerző: Kovachut
+Feltétel/megjegyzés: Earlier ICC setup; ToGC cloak depends on professions and armor penetration.
+Item ID-k: 47546, 50670, 50402, 50343
+
+SHAMAN_2 / BIS / Haste build
+https://forum.warmane.com/showthread.php?t=487029
+Szerző: Valiyard
+Feltétel/megjegyzés: Haste build with paired tier/off-set choices and neck alternatives. Preserve four-piece tier and hit/expertise caps.
+Item ID-k: 51241, 50402, 54590, 50458, 50737, 51240, 51242, 51890, 50633, 50658, 50653, 54580, 51244, 50656, 50619, 51243, 50604, 50363, 50688, 54577
+
+SHAMAN_2 / BIS / Armor penetration build
+https://forum.warmane.com/showthread.php?t=487029
+Szerző: Valiyard
+Feltétel/megjegyzés: Armor penetration build; performance depends on fight length and raid damage.
+Item ID-k: 51241, 50402, 54590, 50458, 50737, 51240, 51242, 50633, 47545, 50656, 50655, 50618, 54576, 51243, 50363, 50688, 54577
+
+SHAMAN_2 / BIS / Spellhance build
+https://forum.warmane.com/showthread.php?t=487029
+Szerző: Valiyard
+Feltétel/megjegyzés: Spellpower Enhancement only; caster pieces require the complete Spellhance setup, not the physical build.
+Item ID-k: 51241, 50402, 54590, 50458, 50737, 51240, 51242, 50658, 54583, 54582, 54576, 50619, 54588, 50734, 54587, 50711
+
+PALADIN_1 / BIS / Section 3.2 healing set
+https://forum.warmane.com/showthread.php?t=427375
+Szerző: Shaterhand
+Feltétel/megjegyzés: Holy Light build; adapt haste/intellect to mana and encounter. Guide choices are debated in replies.
+Item ID-k: 51272, 50724, 51273, 54583, 50680, 54584, 50650, 54587, 51928, 54586, 50400, 50664, 46051, 54589, 40705, 50616, 46017
+
+PALADIN_1 / ALT / Non-legendary weapon
+https://forum.warmane.com/showthread.php?t=427375
+Szerző: Shaterhand
+Feltétel/megjegyzés: Use the complete source build and its stat requirements.
+Item ID-k: 50732
+
+PRIEST_1 / BIS / Spirit and crit set
+https://forum.warmane.com/showthread.php?t=346233
+Szerző: Nemmish
+Feltétel/megjegyzés: Use the complete source build and its stat requirements.
+Item ID-k: 51261, 50724, 51264, 54583, 54582, 51262, 50699, 54585, 50366, 54589, 50734, 50719, 51263, 50722, 50702, 50644, 50631
+
+PRIEST_1 / BIS / Haste set
+https://forum.warmane.com/showthread.php?t=346233
+Szerző: Nemmish
+Feltétel/megjegyzés: Use the complete source build and its stat requirements.
+Item ID-k: 51261, 50724, 51264, 54583, 54582, 51262, 50699, 54585, 50366, 54589, 50734, 50719, 51259, 51260, 50613, 50664, 50684
+
+PRIEST_1 / ALT / Mana alternative
+https://forum.warmane.com/showthread.php?t=346233
+Szerző: Nemmish
+Feltétel/megjegyzés: Replace Abacus when mana regeneration is needed.
+Item ID-k: 47432
+
+PRIEST_3 / BIS / Heroic gear list
+https://forum.warmane.com/showthread.php?t=305558
+Szerző: Darkxss
+Feltétel/megjegyzés: 25-player heroic versions explicitly specified by the guide; IDs resolved by name from local item metadata, not imported ratings.
+Item ID-k: 51255, 50658, 51257, 54583, 51259, 54582, 51256, 50613, 50694, 50699, 50664, 50398, 50365, 54588, 50719, 50684, 50734
+
+PRIEST_3 / ALT / Explicit alternatives
+https://forum.warmane.com/showthread.php?t=305558
+Szerző: Darkxss
+Feltétel/megjegyzés: Use the full source setup; encounter and stat requirements apply.
+Item ID-k: 50348, 50608
+
+SHAMAN_3 / BIS / Standard sets A and B
+https://forum.warmane.com/showthread.php?t=341797
+Szerző: harthoran
+Feltétel/megjegyzés: Standard healing sets A/B: tier gloves with off-set legs or off-set gloves with tier legs; mana and encounter dependent. Excludes the controversial offensive personal setup.
+Item ID-k: 51247, 50724, 51245, 54583, 51249, 54582, 54584, 46017, 50734, 50616, 47665, 51248, 50703, 54587, 51860, 51246, 50699, 50400, 50664, 47059, 50366, 54589
+
+DRUID_2_BEAR / BIS / Recommended endgame tank equipment
+https://forum.warmane.com/showthread.php?t=267678
+Szerző: Raenel
+Feltétel/megjegyzés: Armor/EHP and encounter-dependent tank equipment. Trinkets are situational choices, not a universal pair; faction variants included.
+Item ID-k: 51296, 50682, 51299, 50656, 50466, 54580, 51295, 50707, 51297, 50607, 50456, 50735, 50622, 50404, 50364, 50356, 50344, 47088, 47451
+
+WARRIOR_3 / BIS / Avoidance / health setup
+https://forum.warmane.com/showthread.php?p=2454788
+Szerző: Alcyruun
+Feltétel/megjegyzés: Historical encounter-specific tank setup, not universal BIS. Follow the source gemming and stat requirements. IDs follow original item links, including normal/heroic choices; conflicting slot descriptions omitted.
+Item ID-k: 51221, 51934, 51224, 51888, 50681, 50611, 51222, 50691, 51223, 54579, 50622, 50349, 54571, 50738, 50729, 51834
+
+WARRIOR_3 / BIS / Armor setup
+https://forum.warmane.com/showthread.php?p=2454788
+Szerző: Alcyruun
+Feltétel/megjegyzés: Historical encounter-specific tank setup, not universal BIS. Follow the source gemming and stat requirements. IDs follow original item links, including normal/heroic choices; conflicting slot descriptions omitted.
+Item ID-k: 51221, 50682, 51224, 50466, 51220, 51901, 51222, 50991, 49904, 50625, 50404, 50622, 50344, 54571, 50738, 50729, 51834
+
+WARRIOR_3 / ALT / Explicit setup alternatives
+https://forum.warmane.com/showthread.php?p=2454788
+Szerző: Alcyruun
+Feltétel/megjegyzés: Historical encounter-specific tank setup, not universal BIS. Follow the source gemming and stat requirements. IDs follow original item links, including normal/heroic choices; conflicting slot descriptions omitted.
+Item ID-k: 50716, 50364, 50640
+
+WARRIOR_1 / BIS / March 13 2015 Arms endgame reply; explicit item levels
+https://forum.warmane.com/showthread.php?p=2410605
+Szerző: sfmf
+Feltétel/megjegyzés: Historical Arms PvE list; heroic versions and faction cloaks. Preserve hit and armor penetration requirements. Item identities resolved from local metadata; ratings come from the forum reply.
+Item ID-k: 51227, 54581, 51229, 47545, 47546, 51225, 50670, 51226, 50620, 50645, 54578, 50402, 50604, 50363, 54590, 49623, 50733
+
+WARRIOR_1 / ALT / Non-Shadowmourne weapon option
+https://forum.warmane.com/showthread.php?p=2410605
+Szerző: sfmf
+Feltétel/megjegyzés: Explicit weapon option when Shadowmourne is unavailable.
+Item ID-k: 50735
+
+DRUID_1 / BIS / Section 7 endgame list
+https://forum.warmane.com/showthread.php?t=66055
+Szerző: Clovis
+Feltétel/megjegyzés: Alliance/Draenei hit-support setup. Horde requires hit adjustments; do not copy unchanged. Original item-link IDs retained.
+Item ID-k: 51290, 50724, 51292, 54583, 51294, 54582, 51291, 50613, 50694, 50699, 50398, 50714, 54588, 50365, 50734, 50719
+
+PALADIN_2 / BIS / BIS for ICC
+https://forum.warmane.com/showthread.php?t=458156
+Szerző: Zsini (Palavala)
+Feltétel/megjegyzés: ICC tank setup including RS loot. Follow source gemming, expertise and defense requirements; other encounters use different equipment.
+Item ID-k: 50640, 50682, 51269, 50466, 51265, 51901, 51267, 50991, 51268, 54579, 50622, 50404, 50364, 54591, 50738, 50729, 47661
+
+WARRIOR_2 / BIS / Heroic endgame set
+https://forum.warmane.com/showthread.php?t=211093
+Szerző: Inform/Rabbit (Mik35)
+Feltétel/megjegyzés: Historical heroic endgame list. Old donor restrictions and bug/rotation advice are not imported. Preserve four-piece tier and stat caps; Shadowmourne has one item ID despite the guide HC prefix.
+Item ID-k: 51227, 54581, 51229, 47545, 51225, 54580, 50675, 50620, 51228, 54578, 50604, 50402, 54590, 50363, 49623, 50730, 50733
+
+WARRIOR_2 / ALT / Explicit restricted-content alternatives
+https://forum.warmane.com/showthread.php?t=211093
+Szerző: Inform/Rabbit (Mik35)
+Feltétel/megjegyzés: Historical heroic endgame list. Old donor restrictions and bug/rotation advice are not imported. Preserve four-piece tier and stat caps; Shadowmourne has one item ID despite the guide HC prefix.
+Item ID-k: 50670, 50470, 50639, 50603
+
+
+0.4.0: a 80-as cap/DR modell és szakmai feltételek külön auditja: MODEL-AUDIT.txt / MODEL-SOURCES.json.
+A fenti referenciasúlyok 80-on már nem önmagukban adják az értékelést.
+
+0.10.0 GearScore engine attribution
+Original formula and reference implementation by Mirrikat45, GearScoreLite 3x04.
+The embedded mathematical adaptation reads InspectData snapshots and native item metadata.
+Verification uses the installed original informationLite.lua and GearScoreLite.lua.

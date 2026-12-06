@@ -1,0 +1,91 @@
+GearLens 0.11.0-beta1 / GLS model 4 – native item model preview
+
+All equipment facts now come from the 3.3.5 client: GetItemInfo, GetItemStats and one reusable tooltip reader. There is no shipped item-ID -> equipment fact/score database. Retained: BiS/pre-BiS/alternative claims, generic enhancement choices and model/reference coefficients. The 12-entry native cache is transient; InspectData still stores raw observed gear links as required by the shared snapshot contract.
+
+Simple English on-use stat buffs with explicit amount, duration and cooldown are included as sustained-use estimates. Utility is evaluated separately in active/inactive states, so hit/ArP/expertise/haste caps apply before averaging. The old three-item ArP shortcut has been removed. Candidate plans replace the whole slot's effect source instead of inheriting a worn trinket's soft cap.
+
+This is NOT complete proc/relic/set coverage. Hidden-ICD/PPM/chance procs, rotation-specific relic effects, complex on-use buffs, non-flat enchant procs and most secondary meta effects remain unsupported. They are explicitly partial. Definite gem/enchant advice and positive raid-upgrade ranking are suppressed where these unresolved effects can change the result. Simple on-use timing and shared cooldown overlap are also estimates, not a combat simulation. A pure unknown effect does not produce a complete zero GLS. Partial score caches are retried; invalid old scores can be cleared without deleting GS or GRM history.
+
+Localized clients retain native stat tokens, but effect/socket-bonus text parsing currently supports English. Unrecognized enhancement text fails partial. Existing cap, profession, socket, unique/JC/BS and enchant eligibility rules remain in place; this does not certify every Wrath proc or every recommendation as globally optimal.
+
+Fixed scalar calibration anchors are retained as reference coefficients; new model 4 scores must not be compared directly with historical model 3 scores. No live client deployment or gameplay test was performed. Historical reports below describe previous versions. Current audit: NATIVE-MODEL-REPAIR.md and INTEGRATION-RESULTS.json.
+
+
+--- Historical documentation ---
+
+ElvUI GearLens 0.10.0-RC1 – memóriaellenőrzés
+
+MÓDSZER
+Eredeti Lua 5.1 futtató, 64 bites folyamat, helyettesített WoW UI.
+A modul nélküli alaphoz képest mért Lua-memória, teljes szemétgyűjtés után.
+Három külön futtatás mediánja. Ez nem élő WoW-kliensben mért RAM-foglalás.
+A közösen használt ElvUI és Merfin könyvtárak memóriaigénye nincs benne.
+Az új ElvUI InspectData saját Lua-kódja és adatai viszont benne vannak.
+Az archívumpróba 35 nem nulla talentpozíciót / teljes aktív buildet és
+valós item-link méretű gear-payloadot használ, GUID-onként eltérő rekordokkal.
+A 1000 taghoz két szakma riportja és egy tömör GearLensScore is hozzá van adva.
+További 2000 idegen karakter megtekintését is ellenőrzi, maradó előzmény nélkül.
+
+EREDMÉNY                        0.1.0              0.9.3
+Betöltés után                  14.16 MiB          3.60 MiB
+6000 tooltip-megnyitás után     14.24 MiB          3.94 MiB
+További 2000 Shift-csere után   14.25 MiB          3.96 MiB
+Teljes tank gear + tanácsok    14.25 MiB          4.00 MiB
+Saját + inspect pillanatkép    14.25 MiB          4.05 MiB
+
+40 fős raid + 100 guildrekord                       4.31 MiB
+40 fős raid + 1000 guildrekord                      5.34 MiB
+1000 guildrekord + rangsor és nyitott panel                5.47 MiB
+Alt elengedése után                                5.44 MiB
+Egy karakter lenyitott cserejavaslataival             5.45 MiB
+5 csoportváltás után, csak guild-cache                5.29 MiB
+2000 idegen karakter megtekintése után              5.29 MiB
+Guild-cache törlése után (panel elemei megmaradnak)   4.15 MiB
+Raid + guild pillanatképek többlete: 266.18 KiB.
+
+Az induló Lua-memória csökkenése: 74.6%.
+A 4000. és 6000. tooltip közötti változás: -1.04 KiB.
+A próbában a bemelegedés után folyamatos növekedést nem tapasztaltunk.
+
+VÁLTOZTATÁSOK
+- Mind a 12 118 tárgy megmaradt, tömör szöveges rekordokban.
+- Legfeljebb 24 tárgy kibontott táblája marad a gyorsítótárban.
+  A régi rekord kiszorítása nem törli a tárgy alapadatait.
+- A hosszú forrásmegjegyzések a FORRASOK.txt fájlban maradnak;
+  játék közben nincs rájuk szükség, ezért nem foglalnak Lua-memóriát.
+- Nincs tárgyanként növekvő tooltip-előzmény. Legfeljebb 48 előkészített
+  pontozási eredmény marad memóriában; felszerelés-/talentváltáskor ürül.
+- A gemválasztás gyorsítótára legfeljebb 33 profil × 2 minőségkategória.
+- Az ElvUI-beállítóoldal csak az ElvUI konfiguráció megnyitásakor épül fel.
+- Elkészült csoportscan után nincs képkockánként futó gearfigyelés.
+  Be nem olvasott tagokra egy korlátozott ütemű sor várakozik. A rangsor
+  képkockánként egy tagot számol, majd leáll; az eredményt csak az Alt
+  megnyitása idejére tartja meg. Elengedéskor törli, nincs Loot-előzmény.
+- A panel legfeljebb 20 újrahasznált sort rajzol; a további sorok lapozhatók.
+  Becsukáskor a részlet- és összesítőszövegek elengedődnek.
+- A guild-archívum GUID-onként egy tömör szöveg. Nincs 100-as, 256 KiB-os
+  vagy 30 napos kizárási korlát. Ténylegesen 1000 rekorddal is vizsgáltuk.
+  A próba archívumának payloadja: 1011.60 KiB.
+  A WoW SavedVariables betölti a mentést RAM-ba, és kilépéskor / reloadkor
+  írja vissza. Tisztán lemezes, játék közben lapozott tár nem készíthető.
+  Az archívum memóriaigénye a mentett tagok számával nő. Csak az aktuális
+  party/raid és az éppen inspectelt tag adata bomlik ki; nincs teljes guild-UI.
+- Guildtagonként egy tömör GearLensScore is mentett, spec/modellverzióval és
+  bemeneti azonosítóval. Nem tárol külön gearmásolatot vagy számítási contextet.
+- Kilépéskor a vendégek és csoporteredmények felszabadulnak. Nincsenek mentett
+  statvektorok, gemtervek vagy tooltipelőzmények. A 2000 idegen megtekintése
+  után sincs idegenarchívum. Nincs kényszerített GC a modulban.
+
+ELLENŐRZÉSI KERET
+Saját fejlesztői cél: alap / hover / tanktanácsok 4 MiB alatt; a 0.9.3-ban
+bővített saját + összes inspect-spec, GLS API és konfiguráció 4.125 MiB alatt.
+raid+100 guildrekord többlete 512 KiB alatt; további 900 tömör rekord
+növekedése 1500 KiB alatt; aktív rangsor / panel többlete 768 KiB alatt. A fix panel-elemek a bezárás után is újrahasználhatók maradnak.
+Legfeljebb 24 kibontott tárgy, bemelegedés után korlátozott növekedés.
+Mindegyik teljesült ebben a próbában. Ez nem általános ElvUI-előírás.
+
+A kliens mérete, memóriakezelése, a felület valódi elemei és a Lua
+szemétgyűjtésének időzítése miatt a játékban más érték jelenhet meg.
+A terhelés közbeni ideiglenes memória ennél magasabb lehet.
+Élő 3.3.5a kliensben még kipróbálandó.
+Részletes adatok: MEMORY-RESULTS.json.

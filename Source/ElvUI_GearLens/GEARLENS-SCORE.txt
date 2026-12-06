@@ -1,0 +1,83 @@
+GearLens 0.11.0-beta1 / GLS model 4 – native item model preview
+
+All equipment facts now come from the 3.3.5 client: GetItemInfo, GetItemStats and one reusable tooltip reader. There is no shipped item-ID -> equipment fact/score database. Retained: BiS/pre-BiS/alternative claims, generic enhancement choices and model/reference coefficients. The 12-entry native cache is transient; InspectData still stores raw observed gear links as required by the shared snapshot contract.
+
+Simple English on-use stat buffs with explicit amount, duration and cooldown are included as sustained-use estimates. Utility is evaluated separately in active/inactive states, so hit/ArP/expertise/haste caps apply before averaging. The old three-item ArP shortcut has been removed. Candidate plans replace the whole slot's effect source instead of inheriting a worn trinket's soft cap.
+
+This is NOT complete proc/relic/set coverage. Hidden-ICD/PPM/chance procs, rotation-specific relic effects, complex on-use buffs, non-flat enchant procs and most secondary meta effects remain unsupported. They are explicitly partial. Definite gem/enchant advice and positive raid-upgrade ranking are suppressed where these unresolved effects can change the result. Simple on-use timing and shared cooldown overlap are also estimates, not a combat simulation. A pure unknown effect does not produce a complete zero GLS. Partial score caches are retried; invalid old scores can be cleared without deleting GS or GRM history.
+
+Localized clients retain native stat tokens, but effect/socket-bonus text parsing currently supports English. Unrecognized enhancement text fails partial. Existing cap, profession, socket, unique/JC/BS and enchant eligibility rules remain in place; this does not certify every Wrath proc or every recommendation as globally optimal.
+
+Fixed scalar calibration anchors are retained as reference coefficients; new model 4 scores must not be compared directly with historical model 3 scores. No live client deployment or gameplay test was performed. Historical reports below describe previous versions. Current audit: NATIVE-MODEL-REPAIR.md and INTEGRATION-RESULTS.json.
+
+
+--- Historical documentation ---
+
+Mortoize's GearLensScore / 0.10.0-RC1
+Warmane Icecrown PvE, original 3.3.5a
+
+HOL LÁTSZIK?
+Karakter fölé vitt egérnél egyetlen sor a tooltipben: pont, aktív spec, U/C/M.
+A saját karakterlap és a normál inspect ablak ugyanazt a pontszámot mutatja.
+Az ElvUI Enhanced karakterlapján az Item Level sor helyén jelenik meg.
+Az ElvUI GearLens beállításainál a GearLensScore külön kikapcsolható.
+Nem igényli a GearScore Lite vagy más pontozó addon telepítését.
+A meglévő item-statpontok, Shift-csere és Alt-részletes nézet megmaradnak.
+
+MIT JELENT A SZÁM?
+A skála a specreferencia felszerelés hagyományos GearScore értékéhez igazodik.
+A korábbi fix 6000 megszűnt. Ez nem merev plafon vagy valódi BiS-állítás.
+A saját PvE statmodell miatt a GLS eltérhet a hagyományos GS-től.
+A referencia előre készül; kliensben csak 33 utility- és 33 GS-célszám töltődik, nem 33 loadout.
+A referencia tárgyai/gemjei/enchantjai a MODEL-SOURCES.json-ban ellenőrizhetők.
+
+A teljes tényleges felszerelés statértékét osztja a specre rögzített
+referenciával. Nem adja össze az optimalizált item-tooltip statpontokat.
+Csak a jelenlegi gem/enchant számít, az üres helyre nem számol ajánlott bónuszt.
+A socketbónusz, meta aktiválása, szakmai használhatóság és 80-on a teljes gear
+hit/expertise/ArP/haste capjei is a meglévő GearLens modell szerint számítanak.
+A tankmodellben EHP, avoidance és bosskrit-kockázat is szerepel.
+Saját és idegen karaktert buffmentes felszerelésmodell mér: raidbuff,
+fogyóeszköz, aktuális presence/form vagy pillanatnyi proc nem emeli a score-t.
+Az ismert saját szakmák, másnál az InspectData szolgáltatói riportja érvényes.
+Viselt személyes fejlesztésből nem állapít meg biztos szakmát.
+A PvP tárgy hasznos PvE statjai számítanak. A resilience nem ad DPS/heal pontot;
+a tank bosskrit-védelméhez a modellben valódi szerepe lehet.
+
+A ~ statbecslést jelent, nem szimulált DPS/HPS vagy játékostudás.
+Procok, szettbónuszok, glyph-ek és a meta nem flat hatásai nem teljes
+szimulációként jelennek meg. Azonos pont nem bizonyít azonos raidteljesítményt.
+Hiányos tárgy/gem adat esetén a ? részleges eredményt jelöl, amely nem lesz
+teljesként elmentve. Hiányzó aktív talent esetén nincs kitalált spec/pont.
+80 alatt egyszerű prioritásbecslés látszik ? jelzéssel, 80-as capek nélkül;
+ez a 80-as PvE pontszámmal nem közvetlenül összehasonlítható.
+
+MENTÉS ÉS FRISSÍTÉS
+Guildtag: egy tömör GearLensScore bejegyzés a közös InspectData archívumban.
+A bejegyzéshez spec, modellverzió, bemeneti azonosító és idő tartozik.
+Régi guildadatból azonnal látszhat C érték; sikeres inspect után U-ra vált.
+Gear/talent/szakmaadat vagy modellverzió változásakor újraszámolódik.
+A pont kiszámítása nem frissíti az inspect időbélyegét, és C-ből nem csinál U-t.
+Nem guildtag party/raid tag: csak a jelenlegi csoport idejére marad meg.
+Más mouseover: csak a megtekintés idejére; nincs idegen-karakter archívum.
+Saját karakter átmeneti eredménye csoport nélkül is újrahasználható.
+
+Az InspectData egyetlen inspect-sort használ. A kézi inspect elsőbbséget kap;
+harcban nincs automatikus kérés, a CanInspect határozza meg az elérhetőséget.
+Nincs instance- vagy fix távolságfeltétel, nincs környékbeli karakterkeresés.
+A party/raid már elkészült egyszeri scanjét a mouseover nem indítja újra.
+Egy megtekintésben friss pillanatképet újrahasznál; hiányos/régi adatot
+késleltetve kér le. Gyors célpontváltáskor a régi válasz nem írhat másik névre.
+Nincs második gear-adatbázis, tooltip-előzmény vagy eltárolt optimalizálási terv.
+
+ELLENŐRZÉS
+Eredeti Lua 5.1 tesztek: tényleges gem/enchant, cap, meta, szerepkör,
+guild-mentés/frissesség/verzió, inspect és mouseover, késő válasz és takarítás.
+Külön memóriaellenőrzés: 1000 mentett guildscore, 2000 idegen megtekintése.
+Élő Warmane-kliensben a megjelenítést még ellenőrizni kell.
+
+Az eredeti GS motor a GS / GLS páros első értékét adja. A GLS a második.
+A GearScore Lite API a 0.10.0 kiadástól eredeti GS-t szolgáltat.
+A képlet a GearScoreLite 3x04 matematikáját követi. A teljes GS összevetése
+33 referenciaszetten az eredeti telepített GearScoreLite-tal is ellenőrzött.
+Hiányzó natív tárgyszintből nem készül teljes GS.
