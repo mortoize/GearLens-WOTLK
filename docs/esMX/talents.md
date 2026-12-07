@@ -1,0 +1,12 @@
+# Talentos y glifos
+
+Open /glt o /gltalents para el editor compacto de tres árboles, tanto grupos de talento como mascotas cazadoras. Vista previa sobre los puntos de etapas; Aprender los aplica y Discard elimina sólo puntos de vista no aprendidas. Vista previa OFF aprende cada clic en vivo válido inmediatamente. Editar una plantilla guardada siempre cambia el plan. La acción Aprende puede aplicar una plantilla compatible completa a un árbol vacío; las filas aprendidas en conflicto requieren un reinicio normal de talento.
+
+Usar Nueva plantilla vacía o asignación en vivo de Snapshot, luego editar su nombre, descripción de propósito, rangos y glifos. Guardar guarda una copia personal; las actualizaciones addon preservan estas copias. Las exportaciones llevan la descripción completa, los rangos y las seis ranuras de glifos. Enlace chat inserta un token corto en el editor de chat para que usted envíe; un destinatario en línea con GearLens puede solicitar su contenido completo. La exportación completa también funciona independientemente de un remitente en línea.
+
+144 asignaciones incluyen 31 obras recuperadas de guía previa, 63 referencias (seis para mascotas) y 50 muestras opcionales de investigación histórica. Todos los 33 perfiles de puntuación tienen referencias, pero ninguna plantilla es aprobada como Warmane BiS actual en esta beta. Compruebe la fuente, etiqueta de verificación y propósito. Los glifos desconocidos siguen siendo desconocidos. Un glifo planeado no crea ni aplica su artículo: use el glifo físico en su bolsa y haga clic en la toma activa desbloqueada. Reemplazamiento y retiro de la derecha del turno requieren confirmación.
+
+Equipo de puntuación utiliza talentos observados y glifos. Las plantillas y los puntos de vista preliminar no alteran la construcción observada o reemplazan un plan de mejora guardado. Los cambios reales pueden hacer que el plan se detenga; Nuevo plan sigue siendo explícito. Ver TALENTS-HU.md para detalles y limitaciones de prueba en vivo.
+
+
+Un buzón de texto activo tiene una frontera azul persistente y un cuidado parpadeante nativo. Al hacer clic en otro campo, desactivar/hiding o cerrar su diálogo restaura la frontera restante. El nombre, descripción e importación/export editores y todas las búsquedas de ayuda utilizan la misma regla de enfoque. Los editores de coordenadas Mover lo reciben sólo mientras se selecciona un motor GearLens.

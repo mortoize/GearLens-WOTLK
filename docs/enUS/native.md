@@ -1,0 +1,10 @@
+# Native item model
+
+Every equipped item is read from native client information and base stats. No equipment fact database is shipped. Class and armor/weapon restrictions still apply. Suffix variants are identified separately, so two random versions of the same item do not share a score. Scaling items retain their link level.
+
+For example, an unknown cloth chest with intellect, spell power and crit can receive scores for the usable caster and healer specs. Shift can compare it with the equipped chest. Native evaluation is marked as an estimate. A missing item-cache response must arrive before it can be evaluated.
+
+Socket bonuses, special procs and set effects cannot always be recovered reliably from native stats. A character result using this fallback is partial and is not stored as a complete GLS. There are at most 32 decoded native records, with one reusable tooltip reader and no persistent item history.
+
+Model 4: simple English on-use stat buffs include explicit duration/cooldown and cap-aware active/inactive states. Complex procs, relics, sets, non-flat enchants and most secondary meta effects remain partial. Native stat procs and stacking relics are analyzed over their inactive/active/stack states. Gem/enchant advice uses the selected spec stat model, caps and actual enhancement choices. Unchanged effects on another item do not globally disable advice. The tooltip gives a named replacement, a missing enhancement or OK. Proc-state diagnostics are not an advice prerequisite. Set thresholds use the equipped outfit; inactive bonuses do not contaminate the result. Missing raw enhancement or talent data still blocks suggestions with a reason. Such suggestions are not guaranteed optimal; complete GLS remains gated. Partial GLS caches retry; obsolete GLS is cleared independently from GS.
+Supported Rune Strike dodge relics include the 20-second proc, guaranteed 5-second buff and 15-second/five-stack buff. Amounts come from the client; tank utility is averaged after applying diminishing returns in each state.

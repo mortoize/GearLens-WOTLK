@@ -1,0 +1,7 @@
+# Original GS und Nivellierung
+
+Die eingebettete GearScore-Engine folgt GearScoreLite 3x04 von Mirrikat45. Der ursprüngliche GS eines Gegenstands verwendet den Multiplikator für Niveau, Qualität und Ausrüstung. Eine Zeichensumme wendet die ursprünglichen Jäger-Waffengewichte und Titans Griffbehandlung an. Die ursprüngliche Erbstückkonvention wird beibehalten. Eine separate GearScoreLite-Installation ist optional.
+
+GS und GLS beantworten unterschiedliche Vergleiche. Zwei Elemente mit dem gleichen Niveau, Qualität und Slot haben die gleiche GS, auch wenn ihre Statistiken unterschiedlichen Spezifikationen entsprechen. GLS bewertet das tatsächliche Outfit mit dem Modell der ausgewählten Spezifikation. Beide werden zusammen auf spieler-tooltips, dem charakterblatt und inspect gezeigt. Element-Tooltips zeigen Original GS über den Spec-Zeilen.
+
+Unterhalb von Level 80 können stat-gewichtete Edelsteine und verzaubernde Ratschläge aus vollständigen Eingaben zur Verfügung gestellt werden. Es verwendet das Niveau des Empfängers und bestätigte Berufe sowie die Mindestzielstufe des Verzauberers und Ausrüstungsbeschränkungen. Advice Model 1 verwendet die ursprüngliche stufenspezifische Bewertungskonvertierung von 1 auf 80; es nimmt ein PvE-Ziel bis zu drei Stufen darüber und maximale Waffenfertigkeit an. Das separate historische Score-Modell bleibt unverändert. Proc- und Bewegungsauswahlen bleiben Schätzungen und unterstützte gültige vorhandene Entscheidungen können beibehalten werden.

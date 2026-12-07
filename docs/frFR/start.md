@@ -1,0 +1,10 @@
+# Premières étapes
+
+GearLens compare l'équipement et les audits gemmes et enchantes pour le client WoW 3.3.5a d'origine. Son modèle est accordé pour Warmane La Couronne de glace PvE. Installez ElvUI, ElvUI_InspectData et ElvUI_GearLens comme dossiers séparés dans Interface/AddOns. Le GearLens ZIP ne contient que ElvUI_GearLens. Activez les trois dans la liste de sélection de caractères AddOns.
+
+Pour une première comparaison, survolez un élément équipé, puis essayez un candidat pour la même fente avec Shift tenu. Maintenez Alt pour plus de lignes spec et, dans un groupe, la liste de mise à niveau.  Ouvrez /gl ou /glraid pour l'audit des équipements. Le résumé de la feuille de caractères GearLens et /ec > Mortoize’s GearLens ouvrent également ce panneau.
+
+Utilisez /glhelp ou /ec > GearLens > Aide pour lire ce manuel à l'intérieur de ElvUI. Les chapitres apparaissent dans l'arbre de navigation. La langue, la recherche de texte et le contenu restent sur chaque page de lecteur. Les paramètres du module sont local-caractéristique; le changement du profil ElvUI ne copie pas un autre choix character’s.
+
+
+/gl et minimap gauche-cliquez sur ouvrir votre feuille de caractères et son Sidekick; /glraid ou milieu/Shift-gauche ouvre l'audit du groupe détaché. Le bouton d'inspection fixe le plan du personnage inspecté. L'en-tête détache/moves le plan via ElvUI; Attaché le reconnecte. La vue ci-jointe se ferme avec sa feuille, tandis qu'une vue détachée reste ouverte. Un autre personnage dans le sélecteur détache la vue. Les 17 fentes s'adaptent à la taille standard; un écran court utilise un port de vue parchemin sans rétrécir la police.  Paramètres et visibilité de la mini-carte: /ec > GearLens > Mise en page et mini-map.  Une icône collectée appartient au dock du bouton Carbonite. Le clic droit ouvre les talents et les glyphes, Ctrl-gauche ouvre cette aide, Alt-gauche ouvre les options de mise en page.  Aucun geste ne remplace les cibles verrouillées ou apprend automatiquement les talents.

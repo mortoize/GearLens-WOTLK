@@ -1,0 +1,12 @@
+# Talents et glyphes
+
+Ouvrez /glt ou /gltalents pour l'éditeur compact à trois arbres, à la fois des groupes de talents et des animaux de chasse.  Aperçu des étapes sur les points; Apprendre les appliques et Jeter ne supprime que les points d'aperçu non appris.  Aperçu OFF apprend immédiatement chaque clic en direct valide. L'édition d'un modèle sauvegardé ne change que le plan. L'action Apprendre peut appliquer un modèle compatible complet à un arbre vide; les grades acquis en conflit nécessitent une remise à zéro normale des talents.
+
+Utilisez un nouveau modèle vide ou une allocation en direct Snapshot, puis modifiez son nom, sa description de but, ses grades et ses glyphes.  Enregistrer conserve une copie personnelle; ajouter des mises à jour préservent ces copies. Les exportations portent la description complète, les rangs et les six fentes de glyphe.  Lien chat insère un jeton court dans l'éditeur de chat que vous pouvez envoyer; un destinataire en ligne avec GearLens peut demander son contenu complet. L'exportation complète fonctionne également indépendamment d'un expéditeur en ligne.
+
+144 allocations comprennent 31 constructions antérieures récupérées, 63 références (six pour les animaux domestiques) et 50 échantillons de recherche historiques optionnels.  Tous les 33 profils de notation ont des références, mais aucun modèle n'est approuvé en tant que Warmane BiS actuel dans cette bêta.  Vérifiez la source, l'étiquette de vérification et le but. Les glyphes inconnus restent inconnus. Un glyphe planifié ne crée pas ou n'applique pas son élément : utilisez le glyphe physique dans votre sac et cliquez sur la prise active déverrouillée. Le remplacement et la suppression par le poste doivent être confirmés.
+
+La notation de l'équipement utilise des talents et des glyphes observés. Les modèles et les points d'aperçu ne modifient pas la construction observée ni ne remplacent un plan d'amélioration sauvegardé. De véritables changements peuvent rendre ce plan inexistant; Le nouveau plan demeure explicite.  Voir TALENTS-HU.md pour les détails et les limitations des tests en direct.
+
+
+Une boîte de texte active a une bordure bleue persistante et un caricature natif clignotant. En cliquant sur un autre champ, en désactivant/hiding ou en fermant sa boîte de dialogue, vous rétablissez la bordure de repos. Les éditeurs de nom, description et importation/export et toutes les recherches d'aide utilisent la même règle de focus. Les éditeurs de coordonnées Mover ne le reçoivent qu'au moment où un déménageur GearLens est sélectionné.

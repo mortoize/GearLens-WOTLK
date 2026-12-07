@@ -1,0 +1,7 @@
+# GS original et nivellement
+
+Le moteur GearScore intégré suit GearScoreLite 3x04 de Mirrikat45. Le GS original d'un article utilise son niveau, qualité et multiplicateur de l'équipement. Un total de caractères applique les poids d'arme Chasseur d'origine et le traitement de la poignée de Titan. La convention d'héritage originale est conservée.  Une installation séparée GearScoreLite est facultative.
+
+GS et GLS répondent à différentes comparaisons.  Deux articles avec le même niveau, la même qualité et la même fente ont le même GS même lorsque leurs statistiques correspondent à des spécifications différentes. GLS évalue la tenue réelle avec le modèle de spec sélectionné. Les deux sont montrés ensemble sur les tooltips du lecteur, la feuille de caractères et Inspect. Article tooltips affiche GS original au-dessus des lignes spec.
+
+En dessous du niveau 80, des conseils en gemme et enchant peuvent être disponibles à partir d'entrées complètes. Il utilise le niveau du bénéficiaire et les professions confirmées, ainsi que le niveau minimum d'objet cible et les restrictions d'équipement de la magie. Le modèle de conseil 1 utilise la conversion initiale par niveau de 1 à 80; il suppose une cible PvE jusqu'à trois niveaux au-dessus et une compétence maximale en armes. Le modèle de score historique distinct demeure inchangé. Les choix de proc et de mouvement restent des estimations et des choix valides peuvent être maintenus.

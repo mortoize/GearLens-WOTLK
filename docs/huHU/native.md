@@ -1,0 +1,10 @@
+# Natív tárgymodell
+
+Minden felszerelés adata a kliensből érkezik. A csomag nem tartalmaz felszerelés-adatbázist. A kaszt-, páncél- és fegyverkorlátozások továbbra is érvényesek. A véletlen statváltozatok külön azonosítót kapnak, így ugyanannak a tárgynak két változata külön pontot kaphat. A skálázódó tárgy linkben szereplő szintje is megmarad.
+
+Egy ismeretlen, intellectet, spell powert és critet adó cloth mellkas például a használható caster- és healer-specekhez is kaphat pontot. Shift alatt a viselt mellkassal is összevethető. A játékból olvasott értékelés becslésjelölést kap. Hiányzó kliensadatnál meg kell várni a tárgyadat betöltését.
+
+A socketbónusz, az egyedi proc és a szetthatás nem mindig olvasható ki megbízhatóan az alapstatokból. Az ilyen tárgyat használó karakter GLS-e részleges, ezért teljes eredményként nem kerül a tárba. Legfeljebb 32 kibontott natív tárgy marad a cache-ben, egy újrahasznált tooltipolvasóval és tartós tárgyelőzmény nélkül.
+
+4-es modell: az egyszerű angol on-use statbuff időtartammal/cooldownnal, capelt aktív/inaktív állapotokkal számolódik. A komplex proc, relic, szett, nem statikus enchant és a legtöbb másodlagos metahatás még részleges. A natív statproc és stackelő relic inaktív/aktív/stackelt állapotai külön számolódnak. A gem/enchant tanács alapja a kiválasztott spec statmodellje, a cap és a tényleges enhancement-választék. Egy másik tárgy változatlan effektje nem tiltja le globálisan az ajánlást. A tooltip név szerinti cserét, hiányt vagy OK eredményt ad; a procállapot-diagnosztika nem belépési feltétel. A szettküszöb a viselt darabokból adódik; az inaktív bónusz nem szennyezi az eredményt; hiányzó nyers enhancement/talent adat továbbra is indokolt tiltás. Ez nem garantált optimum, a teljes GLS kapuja változatlan. A részleges GLS újraszámolható, az elavult GLS a GS érintése nélkül törlődik.
+A Rune Strike-dodge relicek támogatott 20s proc, 5s garantált és 15s/5-stack változatai analitikus valószínűségi értéket kapnak. Az összeg a kliensből érkezik; a tankértékelés az egyes dodgeállapotokat a diminishing returns után átlagolja.

@@ -1,0 +1,7 @@
+# GS original y nivelación
+
+El motor integrado GearScore sigue GearScoreLite 3x04 de Mirrikat45. El GS original de un artículo utiliza su multiplicador de nivel, calidad y equipo. Un total de carácter aplica los pesos originales de arma Cazador y el tratamiento de la Grip de Titan. Se mantiene la convención original del heirloom. Una instalación independiente GearScoreLite es opcional.
+
+GS y GLS responden a diferentes comparaciones. Dos elementos con el mismo nivel, calidad y ranura tienen el mismo GS incluso cuando sus estadísticas encajan en diferentes especificaciones. GLS evalúa el conjunto real con el modelo de la especificaciones seleccionadas. Ambos se muestran juntos en el campo de herramientas del jugador, la hoja de caracteres e Inspect. Las puntas de la herramienta del elemento muestran el GS original por encima de las filas de espectro.
+
+Debajo del nivel 80, gema gravada y consejos encantadores pueden estar disponibles desde entradas completas. Utiliza el nivel del receptor y las profesiones confirmadas, además de la cantidad mínima del objeto y restricciones del equipo. El modelo de asesoramiento 1 utiliza la conversión inicial de calificación específica del nivel de 1 a 80; asume un objetivo PvE hasta tres niveles por encima y la habilidad máxima de armamento. El modelo de puntuación histórica independiente sigue sin cambios. Las opciones de proc y movimiento siguen siendo estimaciones y se pueden mantener opciones válidas.

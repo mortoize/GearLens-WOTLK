@@ -1,0 +1,5 @@
+# Verzaubernde Erfassungsfilter
+
+In /ec > GearLens > Mein Charakter, Exclude enchants gekauft mit Ehre und Exclude Tausendwintersee / arena enchants sind unabhängige Schalter. Beide Ausschlüsse sind standardmäßig aktiviert. Sie schränken neue Akquisitionen durch ihre Quelle ein, nicht durch Widerstandsfähigkeit oder das Wort Gladiator. Gewöhnliche Verbrauchsmaterialien und Reputationskäufe von /tradeable bleiben berechtigt, wenn ihre Anwendungsregeln dies zulassen.
+
+Ein bereits abgenutzter verzauberter liefert immer noch seine realen stats und kann an ort und stelle bleiben. Das Ändern einer Quelleinstellung markiert den gespeicherten Plan als veraltet; blockierte alte Ziele werden als ausgeschlossen gekennzeichnet. Wählen Sie einen neuen Plan, um die zulässigen Ersatzzahlen zu berechnen. Das Entfernen eines zuvor abgenutzten ausgeschlossenen Zaubers kann das Wiederherstellen zu einer neuen blockierten Akquisition machen. Die Filter geben keine Währung aus, kaufen Artikel oder wenden Verzauberer an.

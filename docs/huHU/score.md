@@ -1,0 +1,7 @@
+# A GearLensScore számítása
+
+A GearLensScore az adott spechez ténylegesen viselt szettet értékeli. 80-as szinten a modell kiszámolja a szett hasznosságát az üres szetthez képest. Ezt elosztja a spec rögzített referenciaszettjének hasznosságával, és megszorozza annak hagyományos GearScore-jával. Például 80% referenciahasznosság és 6500 referencia-GS mellett a GLS 5200. Ez a skálázást szemlélteti, a referencia specenként eltér.
+
+A számítás a tényleges tárgystatokat, gemeket, enchantokat, teljesülő socketbónuszokat és aktív metákat használja, a támogatott capekkel és szakmafeltételekkel. Tanknál a túlélés, avoidance és bosskrit-kockázat is számít. A karakterpontszám buffmentes. Procokat, szettbónuszokat, glypheket és más nem statikus hatásokat a modell nem szimulál teljesen. 80 alatt egyszerűbb, súlyozott becslést használ. Az eredeti GS a GLS mellett látszik, például GS 6100 / GLS 5900. A kérdőjel a részleges számítást jelzi, a frissességtől függetlenül. A ~ archivált megfigyelést jelöl. Az 5-ös modellazonosító elkülöníti a korábbi számítási változatokat; a jelenlegi képlet és a GRM története megmarad.
+
+A GLS a karakterlapon, Inspectben és a karakter tooltipjében jelenhet meg. Kompatibilis ElvUI Enhanced mellett elfoglalhatja az Item Level sort. A GearLens felületén a hullámjel modellbecslést, a kérdőjel részleges eredményt jelöl. Hiányos adatnál a pontszám el is maradhat. Az érték a gear és a spec párosát jellemzi, játékosteljesítményt nem mér.

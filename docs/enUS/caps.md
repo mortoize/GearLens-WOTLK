@@ -1,0 +1,7 @@
+# Caps and locked plans
+
+The plan evaluates the whole outfit for the recipient’s level, class, active specialization, race, talents, glyphs and known professions. Required supported targets and meta activation come before filler. Targets are conditional: spell hit depends on talents and the selected raid debuff; expertise depends on race and weapon; a healer haste target depends on the selected rotation/buffs. Raid assumptions are settings, not observed buffs.
+
+Choose Armor Penetration AUTO for the supported physical builds: use a reachable hard-cap plan, otherwise a supported proc soft target or primary-stat plan. HARD keeps the hard-cap goal and reports a deficit; OFF selects a primary-stat build. A proc target includes the relevant supported proc amount. Haste soft targets can be disabled when their rotation assumptions do not apply. Unreachable targets remain visible; the bounded search is not a global DPS/HPS simulation.
+
+The first complete plan is locked per character and talent group. Apply its linked gem/enchant steps together; the audit and equipped item tooltip show the same remaining targets. Progress changes, targets stay fixed. Changed gear, talents, professions or source settings can mark it stale. New plan explicitly replaces the targets. Incomplete native data is reread at most ten times outside combat; an unresolved item or effect is named instead of receiving guessed stats.
