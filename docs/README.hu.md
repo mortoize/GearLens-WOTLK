@@ -1,6 +1,6 @@
 # GearLens-WOTLK
 
-> A `0.18.4-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.18.4-RC5` verzió dokumentációja (RC előkiadás).
 
 Equipment inspection, scoring and contextual upgrade advice.
 

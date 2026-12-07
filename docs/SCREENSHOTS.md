@@ -1,6 +1,6 @@
 # Screenshots
 
-Screenshots captured on 2026-12-07 from original WoW 3.3.5a with the local development candidate `0.18.4-RC3`. The current RC installer is `0.18.4-RC4`. Images are unmodified native-client captures.
+Screenshots captured on 2026-12-07 from original WoW 3.3.5a with the local development candidate `0.18.4-RC3`. The current RC installer is `0.18.4-RC5`. Images are unmodified native-client captures.
 
 ## Inspect an existing equipment plan
 

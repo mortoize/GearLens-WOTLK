@@ -1,6 +1,6 @@
 # ElvUI_GearLens — Magyar
 
-> A `0.18.4-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.18.4-RC5` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Első lépések](start.md)

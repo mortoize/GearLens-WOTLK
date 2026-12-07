@@ -1,6 +1,6 @@
 # ElvUI_GearLens
 
-> Documentation for version `0.18.4-RC4` (RC prerelease).
+> Documentation for version `0.18.4-RC5` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)
