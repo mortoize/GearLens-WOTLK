@@ -22,8 +22,8 @@ check(pvpOption and pvpOption.get(),"Wintergrasp/arena option absent")
 pvpOption.set(nil,false);check(not pvpOption.get() and option.get(),"Currency options are not independent")
 pvpOption.set(nil,true)
 A.RefreshContext=refresh;A.ApplySettings=apply;A.initialized=initialized
-ElvUI_GearLensLanguage="en";check(type(option.name)=="function" and option.name():find("honor"),"English option translation missing")
-ElvUI_GearLensLanguage="hu"
+assert(A.DocumentationLocale:SetSelection("enUS"));check(type(option.name)=="function" and option.name():find("honor"),"English option translation missing")
+assert(A.DocumentationLocale:SetSelection("huHU"))
 
 local c=HonorAdviceContext();local item=c.actualItems[3].item;local p=A.byID.PROTWAR
 local key=A:CapAdviceKey(c);local basis=A:AdvicePlanBasis(c)

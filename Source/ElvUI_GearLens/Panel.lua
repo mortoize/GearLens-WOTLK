@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GearLens_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI and ElvUI[1]
 local green,yellow,red,grey="|cff70c98a","|cffffcf60","|cffff6666","|cffaaaaaa"
@@ -78,7 +79,7 @@ function A:RefreshPanel()
     self.panelDetails={key=member.key,context=c}
     local p=c and self.byID[c.activeProfile]
     f.character.text:SetText(member.name.." · "..(p and (self:ClassName(p.class).." / "..p.short) or A.L("Adat betöltése...")))
-    f.state:SetText(member.state=="U" and green..A.L("Friss").."|r" or member.state=="C" and yellow.."Cache|r" or grey..A.L("Nincs").."|r")
+    f.state:SetText(member.state=="U" and green..A.L("Friss").."|r" or member.state=="C" and yellow.."Cache|r" or grey..A.L("Nincs")..__m("|r"))
     local pending=false
     if c and self:AdviceAvailable(c) then local _,waiting=self:CachedSlotAdvice(1,c);pending=waiting end
     local progress=c and self:AdviceTargetState(c)
@@ -114,7 +115,7 @@ function A:RefreshPanel()
             local done=matched and id==current
             cell.data=gem and {name=gem.name,id=id,current=current and self.gemInfo[current] and self.gemInfo[current].name,
                 status=done and "done" or "pending",index=index,stale=progress.stale or not matched} or nil
-            cell.text:SetText(gem and ((done and green or yellow)..self:ShortPlanGem(id).."|r") or "")
+            cell.text:SetText(gem and ((done and green or yellow)..self:ShortPlanGem(id)..__m("|r")) or "")
             if gem and not done then dirty=true;remainingGems=remainingGems+1 end
         end
         local enchant=target and target.enchant or a and a.item.enchant or 0
@@ -124,14 +125,14 @@ function A:RefreshPanel()
         local enchantDisplay=excluded and A.L("PvP-valuta miatt kizárt · Új terv") or enchantName
         row.enchant.data=enchant~=0 and {name=enchantName,current=a and self:PlanEnchantName(a.item.enchant,a.item,c),
             status=done and "done" or "pending",excluded=excluded,stale=progress and (progress.stale or not matched)} or nil
-        row.enchant.text:SetText(enchant~=0 and ((target and (done and green or yellow) or grey)..enchantDisplay.."|r") or grey.."—|r")
+        row.enchant.text:SetText(enchant~=0 and ((target and (done and green or yellow) or grey)..enchantDisplay..__m("|r")) or grey..__m("—|r"))
         if target and enchant~=0 and not done then dirty=true;remainingEnchants=remainingEnchants+1 end
         row.state:SetText(a and (progress and progress.stale and yellow.."!|r" or dirty and yellow.."·|r" or progress and green.."OK|r" or "") or "")
         local line=slotName(row.slot).." · "..itemName.." · Enchant "..enchantDisplay
         self.panelLines[#self.panelLines+1]=line
         row:Show()
     end
-    f.footer:SetText(A.L("Hátralévő:").." "..remainingGems.." gem · "..remainingEnchants.." enchant   |   "..A.L("Részletek: egér a cella fölé"))
+    f.footer:SetText(A.L("Hátralévő:").." "..remainingGems..__m(" gem · ")..remainingEnchants..__m(" enchant   |   ")..A.L("Részletek: egér a cella fölé"))
     if c and self:AdviceAvailable(c) then
         if f.replan.Enable then f.replan:Enable() end
     elseif f.replan.Disable then f.replan:Disable() end
@@ -227,7 +228,7 @@ local function cellTooltip(cell)
     GameTooltip:SetOwner(cell,"ANCHOR_RIGHT");GameTooltip:ClearLines()
     GameTooltip:AddLine((d.excluded and (A.L("Korábbi cél:").." ") or "")..d.name,A.uiColors.gold[1],A.uiColors.gold[2],A.uiColors.gold[3])
     if d.excluded then GameTooltip:AddLine(A.L("PvP-valuta miatt kizárt · Új terv"),1,.6,.3,true) end
-    if d.index then GameTooltip:AddLine("Gem "..d.index) end
+    if d.index then GameTooltip:AddLine(__m("Gem ")..d.index) end
     if d.current and d.current~=d.name then GameTooltip:AddLine(A.L("Jelenlegi:").." "..d.current,.7,.7,.7) end
     GameTooltip:AddLine(A.L(d.stale and "Elavult terv · Új terv szükséges" or d.status=="done" and "Kész" or "Még hátravan"))
     GameTooltip:Show()
@@ -267,7 +268,7 @@ function A:OpenPanel()
         f.character=button(f,"",12,-40,420,function()
             if f.roster:IsShown() then f.roster:Hide() else A:RefreshAuditRoster();f.roster:Show() end
         end)
-        A:SetFontRole(f.character.text,"blue");f.character.text:SetWidth(390);f.character.arrow=label(f.character,401,-5,14,"v",10)
+        A:SetFontRole(f.character.text,"blue");f.character.text:SetWidth(390);f.character.arrow=label(f.character,401,-5,14,__m("v"),10)
         f.state=label(f,438,-46,80,"")
         f.replan=button(f,A.L("Új terv"),532,-40,96,function() if f.context and A:AdviceAvailable(f.context) then A:NewAdviceTarget(f.context) end end)
         f.caps=label(f,12,-74,612,"")
@@ -281,8 +282,8 @@ function A:OpenPanel()
         end)
         f.progressHint:SetScript("OnLeave",function() GameTooltip:Hide() end)
         f.headings={label(f,12,-120,200,A.L("Felszerelés"))}
-        for i=1,4 do f.headings[#f.headings+1]=label(f,218+(i-1)*52,-120,50,"Gem "..i,10) end
-        f.headings[#f.headings+1]=label(f,426,-120,164,"Enchant")
+        for i=1,4 do f.headings[#f.headings+1]=label(f,218+(i-1)*52,-120,50,__m("Gem ")..i,10) end
+        f.headings[#f.headings+1]=label(f,426,-120,164,__m("Enchant"))
         f.headings[#f.headings+1]=label(f,594,-120,30,"OK",10)
         for _,heading in ipairs(f.headings) do A:SetFontRole(heading,"gold") end
         f.viewport=CreateFrame("ScrollFrame","ElvUI_GearLensAuditScroll",f,"UIPanelScrollFrameTemplate")
@@ -300,7 +301,7 @@ function A:OpenPanel()
             r.itemHint:SetScript("OnEnter",function(owner)
                 if not r.actual then return end
                 GameTooltip:SetOwner(owner,"ANCHOR_RIGHT");GameTooltip:ClearLines()
-                GameTooltip:AddLine(GetItemInfo(r.actual.item.link) or ("Item "..r.actual.item.id),A.uiColors.gold[1],A.uiColors.gold[2],A.uiColors.gold[3])
+                GameTooltip:AddLine(GetItemInfo(r.actual.item.link) or (__m("Item ")..r.actual.item.id),A.uiColors.gold[1],A.uiColors.gold[2],A.uiColors.gold[3])
                 GameTooltip:AddLine(slotName(slot));GameTooltip:Show()
             end)
             f.rows[i]=r

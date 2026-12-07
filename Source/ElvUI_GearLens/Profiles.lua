@@ -1,5 +1,5 @@
 local _, A = ...
-A.version = "0.18.3-RC2"
+A.version = "0.18.4-RC4"
 A.displayName = "Mortoize's |cffd7b56dGear|r|cff76b8e7Lens|r"
 A.profiles, A.byClass, A.byID = {}, {}, {}
 
@@ -65,7 +65,7 @@ for _,p in ipairs(A.profiles) do p.short=specNames[p.id] end
 local classNames={WARRIOR="Warrior",PALADIN="Paladin",HUNTER="Hunter",ROGUE="Rogue",PRIEST="Priest",
  DEATHKNIGHT="Death Knight",SHAMAN="Shaman",MAGE="Mage",WARLOCK="Warlock",DRUID="Druid"}
 function A:ClassName(class)
-    return (LOCALIZED_CLASS_NAMES_MALE or {})[class] or classNames[class] or class
+    return self.DocumentationLocale and self.DocumentationLocale:ClassName(class)or(LOCALIZED_CLASS_NAMES_MALE or {})[class]or classNames[class]or class
 end
 
 A.classBits = {WARRIOR=1,PALADIN=2,HUNTER=4,ROGUE=8,PRIEST=16,DEATHKNIGHT=32,

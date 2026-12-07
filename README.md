@@ -1,17 +1,17 @@
 # GearLens-WOTLK
 
-> Documentation for local development candidate `0.18.4-RC3`. The published installer remains `0.18.3-RC2`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.18.4-RC4` (RC prerelease).
 
 
 Equipment inspection, scoring and contextual upgrade advice.
 
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
-Current version: **0.18.3-RC2** (prerelease).
+Current version: **0.18.4-RC4** (prerelease).
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [GearLens-WOTLK-0.18.3-RC2.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.3-RC2/GearLens-WOTLK-0.18.3-RC2.zip)
+**Download the installable ZIP:** [GearLens-WOTLK-0.18.4-RC4.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.4-RC4/GearLens-WOTLK-0.18.4-RC4.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.3-RC2). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
+[Release notes and SHA256 checksums](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.4-RC4). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
 <!-- installer-download:end -->
 
 ## Install and update
@@ -50,7 +50,7 @@ If these addons help you, you can support their development on [Buy Me a Coffee]
 
 ## Screenshots
 
-Screenshots captured on 2026-12-07 from original WoW 3.3.5a with the local development candidate `0.18.4-RC3`. The published download remains `0.18.3-RC2`. Images are unmodified native-client captures.
+Screenshots captured on 2026-12-07 from original WoW 3.3.5a with the local development candidate `0.18.4-RC3`. The current RC installer is `0.18.4-RC4`. Images are unmodified native-client captures.
 
 ![Inspect an existing equipment plan](docs/screenshots/gearlens-stale-plan-hu.png)
 

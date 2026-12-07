@@ -13,4 +13,4 @@ Retain these notices and any file-specific attribution when redistributing the c
 The root MIT grant covers original Mortoize work only. Existing component headers, author credits and supplied license texts remain authoritative for their files. Separate runtime dependencies are not claimed as Mortoize code.
 
 Component notice files:
-- [Source/ElvUI_GearLens/TALENT-DATA-LICENSE.txt](Source/ElvUI_GearLens/TALENT-DATA-LICENSE.txt)
+- [Source/ElvUI_GearLens/TALENT-DATA-LICENSE.txt](https://github.com/mortoize/GearLens-WOTLK/blob/main/Source/ElvUI_GearLens/TALENT-DATA-LICENSE.txt)

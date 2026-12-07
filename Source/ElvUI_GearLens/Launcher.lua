@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GearLens_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI[1]
 local gestures={
@@ -36,7 +37,7 @@ function A:LauncherClick(button)
     end end
 end
 function A:LauncherTooltip(button)
-    GameTooltip:SetOwner(button,"ANCHOR_LEFT");GameTooltip:SetText("|cff76b8e7Mortoize's|r |cffd7b56dGearLens|r · v"..(self.version or ""),215/255,181/255,109/255)
+    GameTooltip:SetOwner(button,"ANCHOR_LEFT");GameTooltip:SetText(__m("|cff76b8e7Mortoize's|r |cffd7b56dGearLens|r · v")..(self.version or ""),215/255,181/255,109/255)
     local names={LeftButton=A.Translate("Left click","Bal kattintás"),RightButton=A.Translate("Right click","Jobb kattintás"),MiddleButton=A.Translate("Middle click","Középső kattintás")}
     for _,g in ipairs(gestures) do GameTooltip:AddLine((g[2] and g[2].." + " or "")..names[g[1]].." · "..A.Translate(g[3],g[4]),.85,.85,.85) end
     GameTooltip:AddLine(A.Translate(self:LauncherDocked() and "Position owned by the button dock." or "Position: ElvUI movers or drag.",

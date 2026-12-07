@@ -1,0 +1,71 @@
+{
+  "addon": "ElvUI_GearLens",
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ],
+  "chapters": [
+    {
+      "id": "installation"
+    },
+    {
+      "id": "start"
+    },
+    {
+      "id": "talents"
+    },
+    {
+      "id": "tooltips"
+    },
+    {
+      "id": "shift"
+    },
+    {
+      "id": "score"
+    },
+    {
+      "id": "inspect"
+    },
+    {
+      "id": "audit"
+    },
+    {
+      "id": "loot"
+    },
+    {
+      "id": "settings"
+    },
+    {
+      "id": "architecture"
+    },
+    {
+      "id": "native"
+    },
+    {
+      "id": "legacy"
+    },
+    {
+      "id": "trouble"
+    },
+    {
+      "id": "comparison"
+    },
+    {
+      "id": "caps"
+    },
+    {
+      "id": "sources"
+    },
+    {
+      "id": "localization"
+    }
+  ]
+}

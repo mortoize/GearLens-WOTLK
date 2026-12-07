@@ -1,6 +1,6 @@
 # ElvUI_GearLens
 
-> Documentation for local development candidate `0.18.4-RC3`. The published installer remains `0.18.3-RC2`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.18.4-RC4` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

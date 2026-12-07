@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GearLens_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local format=string.format
 local green,red,unknown,warning="|cff70c98a","|cffff6666","|cffb6b6b6","|cffffcf60"
@@ -410,9 +411,9 @@ function A:ShowAdviceTooltip(owner)
         local notice=self:AdviceNotice(c);if notice then t:AddLine(notice,0.9,0.75,0.4) end
         if p.role=="TANK" and c.level==80 then
             local m=self:TankMetrics(c.totals,p,c)
-            if p.id=="BEAR" then t:AddDoubleLine("Boss crit",format("%.2f%%",m.crit))
-            else t:AddDoubleLine("Defense skill",m.crit<0.000001 and m.defense<540 and (format("%.0f",m.defense).." · kritvédett") or format("%.0f / 540",m.defense)) end
-            if m.crit>0.00001 then t:AddLine(format("Boss crit kockázat: %.2f%%",m.crit),1,0.45,0.45) end
+            if p.id=="BEAR" then t:AddDoubleLine(__m("Boss crit"),format(__m("%.2f%%"),m.crit))
+            else t:AddDoubleLine(__m("Defense skill"),m.crit<0.000001 and m.defense<540 and (format(__m("%.0f"),m.defense)..__m(" · kritvédett")) or format(__m("%.0f / 540"),m.defense)) end
+            if m.crit>0.00001 then t:AddLine(format(__m("Boss crit kockázat: %.2f%%"),m.crit),1,0.45,0.45) end
         end
         if self.CapAdviceLines then
             for _,row in ipairs(self:CapAdviceLines(c)) do t:AddDoubleLine(row.label,row.value) end
@@ -420,15 +421,15 @@ function A:ShowAdviceTooltip(owner)
         local count,pendingAny=0,false
         for slot=1,18 do local r,pending=self:CachedSlotAdvice(slot,c,owner);pendingAny=pendingAny or pending
             local skipped=not r and self:SlotAdviceNotice(c.actualItems[slot],c)
-            if skipped then t:AddLine(warning..(names[slot] or slot)..": "..skipped.."|r");count=count+1 end
+            if skipped then t:AddLine(warning..(names[slot] or slot)..": "..skipped..__m("|r"));count=count+1 end
             if r then
                 for _,row in ipairs(self:AdviceRows(c.actualItems[slot].item,c,slot,r)) do
-                    if row.status~="ok" then t:AddLine(red..(names[slot] or slot).." / |r"..row.left);count=count+1 end
+                    if row.status~="ok" then t:AddLine(red..(names[slot] or slot)..__m(" / |r")..row.left);count=count+1 end
                 end
             end
         end
         if pendingAny then t:AddLine(A.L("Számítás..."),.7,.7,.7)
-        elseif count==0 then t:AddLine(green.."Gem / Enchant: OK|r") end
+        elseif count==0 then t:AddLine(green..__m("Gem / Enchant: OK|r")) end
     end
     t:Show()
 end

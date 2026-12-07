@@ -2,12 +2,15 @@
 ## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dGear|r|cff76b8e7Lens|r
 ## Notes: Icecrown PvE item evaluation, character GearLensScore and shared inspect data.
 ## Author: Mortoize
-## Version: 0.18.3-RC2
+## Version: 0.18.4-RC4
 ## Dependencies: ElvUI, ElvUI_InspectData
 ## OptionalDeps: MerfinUI, MerfinPlus, MerfinAtlasLoot, ElvUI_Enhanced, Talented
-## SavedVariables: ElvUI_GearLensLanguage, ElvUI_GearLensTalents
+## SavedVariables: ElvUI_GearLensLanguage, ElvUI_GearLensTalents, MortoizeLocale_ElvUI_GearLens
 ## SavedVariablesPerCharacter: ElvUI_GearLensPlans, ElvUI_GearLensTalentCompare
 
+MortoizeLocale.lua
+MortoizeMessages.lua
+MortoizeGuide.lua
 Profiles.lua
 UIFrames.lua
 UIStyle.lua
@@ -56,3 +59,4 @@ TalentShare.lua
 TalentPanel.lua
 Tooltip.lua
 TooltipWork.lua
+MortoizeLocaleBridge.lua

@@ -1,6 +1,6 @@
 # ElvUI_GearLens — Español (España)
 
-> Documentación de la versión de desarrollo local `0.18.4-RC3`. El instalador publicado sigue siendo `0.18.3-RC2`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `0.18.4-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Primer paso](start.md)

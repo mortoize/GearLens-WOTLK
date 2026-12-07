@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GearLens_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local T=A.Talents
 local E=ElvUI and ElvUI[1]
@@ -203,7 +204,7 @@ function T:ChooseGlyph(slot)
     local rows={}
     for effect,g in pairs(self.glyphs) do if g.classToken==self.edit.key and g.type==(slot%2==1 and 1 or 2) then rows[#rows+1]={effect=effect,name=g.name} end end
     table.sort(rows,function(a,b) return a.name<b.name end);for _,g in ipairs(rows) do d.choices[#d.choices+1]=g end
-    d.title:SetText((slot%2==1 and "Major" or "Minor").." · "..self:Text("Sablon glyphje","Template glyph"));self:RefreshGlyphPicker();A:FitWindow(d,420,390);d:Show();return true
+    d.title:SetText((slot%2==1 and __m("Major") or __m("Minor")).." · "..self:Text("Sablon glyphje","Template glyph"));self:RefreshGlyphPicker();A:FitWindow(d,420,390);d:Show();return true
 end
 function T:RefreshGlyphPicker()
     local d=self.glyphDialog
@@ -223,7 +224,7 @@ function T:CreatePanel()
     f.group2=button(f,238,42,90,"Spec 2",function() T:Live(false,2) end)
     for _,b in ipairs({f.group1,f.group2}) do hint(b,function(owner)
         local name,points=T:GroupLabel(owner.group);GameTooltip:SetOwner(owner,"ANCHOR_RIGHT");GameTooltip:ClearLines()
-        GameTooltip:AddLine("Spec "..owner.group.." · "..name,unpack(A.uiColors.gold))
+        GameTooltip:AddLine(__m("Spec ")..owner.group.." · "..name,unpack(A.uiColors.gold))
         GameTooltip:AddLine(table.concat(points,"/"));GameTooltip:AddLine(owner.gearLensActive and T:Text("Aktív kiosztás","Active allocation") or T:Text("Inaktív kiosztás; a megtekintés nem aktiválja.","Inactive allocation; viewing does not activate it."))
         GameTooltip:Show()
     end) end
@@ -251,7 +252,7 @@ function T:CreatePanel()
             GameTooltip:AddLine(T:TemplateStatus(self.template),.7,.8,.9,true)
             local diff,err=T:CompareTemplate(self.template)
             if diff then
-                GameTooltip:AddLine((diff.read.pet and "Pet" or "Spec "..diff.read.group).." · "..T:ComparisonSummary(diff),1,.6,.4,true)
+                GameTooltip:AddLine((diff.read.pet and __m("Pet") or __m("Spec ")..diff.read.group).." · "..T:ComparisonSummary(diff),1,.6,.4,true)
             elseif err then GameTooltip:AddLine(safe(err),1,.6,.4,true) end
             GameTooltip:AddLine(T:Text("Shift+kattintás: összehasonlítás rögzítése","Shift-click: pin comparison"),A.uiColors.blue[1],A.uiColors.blue[2],A.uiColors.blue[3],true)
             GameTooltip:AddLine(safe(self.template.source or ""),.5,.7,.9,true);GameTooltip:Show()
@@ -328,7 +329,7 @@ function T:CreatePanel()
             if not T.edit and T.group~=active(false) then GameTooltip:AddLine(T:Text("A glyphcseréhez előbb aktiváld ezt a specet.","Activate this specialization before changing glyphs."),1,.7,.3,true) end
             GameTooltip:AddLine(T.edit and T:Text("Tervezett glyph; ez nem tanulja meg és nem készíti el a tárgyat.","Planned glyph; this does not learn it or create the item.") or
                 T:Text("A táska glyphjének használata után bal kattintás. Shift+jobb: eltávolítás.","Use a glyph from your bag, then left-click. Shift-right: remove."),.85,.88,.92,true)
-            if self.item then GameTooltip:AddLine("item:"..self.item,.6,.7,.9) end;GameTooltip:Show()
+            if self.item then GameTooltip:AddLine(__m("item:")..self.item,.6,.7,.9) end;GameTooltip:Show()
         end)
     end
     f.description=text(f,238,532,728,"",11);f.description:SetHeight(42);f.description:SetWordWrap(true);f.description:SetJustifyV("TOP")
@@ -371,7 +372,7 @@ function T:Refresh()
     for i,b in ipairs(f.library) do
         local template=library[self.offset+i];b.template=template;setVisible(b,template~=nil)
         if template then
-            b.label:SetText((template.status=="personal" and "|cff76b8e7" or template.status=="historical" and "|cffffb85c" or "|cffc4c9d0")..safe(template.name).."|r")
+            b.label:SetText((template.status=="personal" and "|cff76b8e7" or template.status=="historical" and "|cffffb85c" or __m("|cffc4c9d0"))..safe(template.name)..__m("|r"))
             A:MarkSelected(b,self.edit and (self.edit.id==template.id or self.editID==template.id) or target and target.id==template.id)
         else A:MarkSelected(b,false) end
     end
@@ -382,7 +383,7 @@ function T:Refresh()
     setVisible(f.compareClear,comparison~=nil);setVisible(f.comparisonDetails,comparison~=nil)
     f.context:SetWidth(comparison and 618 or 728)
     f.comparisonSummary:SetText(comparison and self:ComparisonSummary(comparison,true) or self:Text("Shift+kattintás egy sablonon: összevetés a megtanult kiosztással","Shift-click a template to compare with learned talents"))
-    if comparison then f.context:SetText(status.." · "..total.."/"..read.budget.." vs "..safe(target.name)) end
+    if comparison then f.context:SetText(status.." · "..total.."/"..read.budget..__m(" vs ")..safe(target.name)) end
     f.description:SetText(displayed and safe(self.edit and self.edit.description or self:Text("A valós talentek határozzák meg a felszerelés értékelését. A sablon és a még meg nem tanult preview külön terv.","Equipment evaluation uses learned talents. Templates and unlearned previews are separate plans.")) or "")
     if comparison then f.description:SetText(self:TemplateStatus(target).." · "..safe(target.description)) end
     if not displayed then f.context:SetText(self:Text("Talentadatok nem érhetők el","Talent data unavailable")) end
@@ -393,7 +394,7 @@ function T:Refresh()
         for i,b in ipairs(tree.nodes) do
             local node=definition and definition.nodes[i];b.node=node;setVisible(b,node~=nil)
             local delta=comparison and comparison.nodes[tab] and comparison.nodes[tab][i];b.comparison=delta
-            difference(b,delta and delta.delta~=0);b.delta:SetText(delta and delta.delta~=0 and ("|cffff4040"..(delta.delta>0 and "+" or "")..delta.delta.."|r") or "")
+            difference(b,delta and delta.delta~=0);b.delta:SetText(delta and delta.delta~=0 and (__m("|cffff4040")..(delta.delta>0 and "+" or "")..delta.delta..__m("|r")) or "")
             for _,l in ipairs(tree.lines[i]) do l:Hide() end
             if node then
                 local x=246+(tab-1)*244+(node.col-1)*52;local y=140+(node.row-1)*30

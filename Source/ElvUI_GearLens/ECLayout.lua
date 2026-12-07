@@ -111,11 +111,13 @@ function A:FrameConfiguration(root)
     pull(p.layout,"sectionMinimap","Minimap button","Minimapgomb",{"launcher","moveLauncher"},2)
     pull(p.layout,"sectionMovement","Position and saved targets","Elhelyezés és rögzített célok",{"note"},3)
     local help=p.offlineHelp
-    for _,page in pairs(help.args)do if page.type=="group"and not page.inline then page.childGroups="tree";helpReader(page)end end
-    helpReader(help)
+    if not self.DocumentationLocale then
+        for _,page in pairs(help.args)do if page.type=="group"and not page.inline then page.childGroups="tree";helpReader(page)end end
+        helpReader(help)
+    end
     local kind=sectionControl()
     local function decorate(node)
-        if node.type=="group"and node.inline then
+        if node.type=="group"and node.inline and not node.args.border then
             node.args.sectionBorder={type="description",name=" ",order=-100,width="full",dialogControl=kind}
         end
         for _,child in pairs(node.args or {})do decorate(child)end

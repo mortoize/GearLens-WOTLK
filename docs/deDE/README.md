@@ -1,6 +1,6 @@
 # ElvUI_GearLens — Deutsch
 
-> Dokumentation des lokalen Entwicklungskandidaten `0.18.4-RC3`. Das veröffentlichte Installationspaket bleibt `0.18.3-RC2`; die hier beschriebenen neuen Sprach- und Hilfefunktionen sind darin noch nicht enthalten.
+> Dokumentation für Version `0.18.4-RC4` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Erste Schritte](start.md)

@@ -1,6 +1,6 @@
 # GearLens-WOTLK
 
-> A helyi `0.18.4-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.18.3-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.18.4-RC4` verzió dokumentációja (RC előkiadás).
 
 Equipment inspection, scoring and contextual upgrade advice.
 
