@@ -1,7 +1,3 @@
-## 0.18.4-RC7 - GLT1 export bounds (release candidate)
-
-Reject empty/oversized or invalid converted metadata and payloads exceeding the existing decoder limits. Oversized ordinary source strings are rejected before escaping, caching or generating a chat link. Valid GLT1 wire, supported conversions and complete transfers stay unchanged. Transfer scheduling, protocol, GS/GLS, inspect and SavedVariables schema are unchanged. Raid/native acceptance remains open.
-
 <div align="center">
 
 # Mortoize's GearLens
