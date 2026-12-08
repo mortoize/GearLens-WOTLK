@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["ElvUI_GearLens_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ACTIVATE_24433C70"]="Activate",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="Activate this specialization before changing glyphs.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="Activate this talent group first.",
@@ -322,8 +327,8 @@ L.catalogs["enUS"]={
  ["X_COMPARE_B97FDE17"]="X Compare",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="Your enhancement plan (/gl)",
  ["Z_RT_CEB0A0C4"]="Locked",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ACTIVATE_24433C70"]="Aktiválás",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="A glyphcseréhez előbb aktiváld ezt a specet.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="Először aktiváld ezt a talentcsoportot.",
@@ -645,8 +650,8 @@ L.catalogs["huHU"]={
  ["X_COMPARE_B97FDE17"]="X Összevetés",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="Saját felszerelési terv (/gl)",
  ["Z_RT_CEB0A0C4"]="Zárt",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ACTIVATE_24433C70"]="Aktivieren",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="Aktivieren Sie diese Spezialisierung, bevor Sie Glyphen ändern.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="Aktivieren Sie diese Talentgruppe zuerst.",
@@ -968,8 +973,8 @@ L.catalogs["deDE"]={
  ["X_COMPARE_B97FDE17"]="X Vergleichen",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="Ihr Verbesserungsplan (/gl)",
  ["Z_RT_CEB0A0C4"]="Verriegelt",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ACTIVATE_24433C70"]="Activer",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="Activer cette spécialisation avant de changer de glyphes.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="Activez d'abord ce groupe de talents.",
@@ -1291,8 +1296,8 @@ L.catalogs["frFR"]={
  ["X_COMPARE_B97FDE17"]="X Comparer",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="Votre plan d'amélioration (/gl)",
  ["Z_RT_CEB0A0C4"]="Verrouillé",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ACTIVATE_24433C70"]="Activar",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="Activar esta especialización antes de cambiar glifos.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="Activa a este grupo de talentos primero.",
@@ -1614,8 +1619,8 @@ L.catalogs["esES"]={
  ["X_COMPARE_B97FDE17"]="X Compare",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="Su plan de mejora (/gl)",
  ["Z_RT_CEB0A0C4"]="Cerrado",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ACTIVATE_24433C70"]="Activar",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="Activar esta especialización antes de cambiar glifos.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="Activa a este grupo de talentos primero.",
@@ -1937,8 +1942,8 @@ L.catalogs["esMX"]={
  ["X_COMPARE_B97FDE17"]="X Compare",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="Su plan de mejora (/gl)",
  ["Z_RT_CEB0A0C4"]="Cerrado",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ACTIVATE_24433C70"]="активировать",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="Активируйте эту специализацию перед изменением глифов.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="Сначала активируйте эту группу.",
@@ -2260,8 +2265,8 @@ L.catalogs["ruRU"]={
  ["X_COMPARE_B97FDE17"]="X Сравнение",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="Ваш план усовершенствования (/gl)",
  ["Z_RT_CEB0A0C4"]="Запертый",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ACTIVATE_24433C70"]="지원하다",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="glyphs를 변경하기 전에이 특수화를 활성화하십시오.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="이 인재 그룹을 먼저 활성화하십시오.",
@@ -2583,8 +2588,8 @@ L.catalogs["koKR"]={
  ["X_COMPARE_B97FDE17"]="X 비교",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="당신의 증진 계획 (/gl)",
  ["Z_RT_CEB0A0C4"]="관련 기사",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ACTIVATE_24433C70"]="激活",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="在改变格言之前激活这个专业.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="先激活这个人才组.",
@@ -2906,8 +2911,8 @@ L.catalogs["zhCN"]={
  ["X_COMPARE_B97FDE17"]="X 比较",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="您的增强计划( Y)/gl)",
  ["Z_RT_CEB0A0C4"]="已锁定",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ACTIVATE_24433C70"]="啟用",
  ["ACTIVATE_THIS_SPECIALIZATION_BEFORE_CHANGING_GLYPHS_2B0C77E9"]="在改變格言之前啟用這個專業.",
  ["ACTIVATE_THIS_TALENT_GROUP_FIRST_1BC6155B"]="先啟用這個人才組.",
@@ -3229,7 +3234,7 @@ L.catalogs["zhTW"]={
  ["X_COMPARE_B97FDE17"]="X 比較",
  ["YOUR_ENHANCEMENT_PLAN_GL_5CB04F8A"]="您的增強計劃( Y)/gl)",
  ["Z_RT_CEB0A0C4"]="已鎖定",
-}
+} end
 L.englishIndex={
  [" / |r"]="R_9D37D363",
  [" [locked: "]="LOCKED_4F0860CC",

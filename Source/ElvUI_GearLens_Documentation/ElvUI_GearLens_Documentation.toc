@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: ElvUI_GearLens - Documentation
+## Version: 0.18.4-RC7
+## Dependencies: ElvUI_GearLens
+## LoadOnDemand: 1
+GuideData.lua

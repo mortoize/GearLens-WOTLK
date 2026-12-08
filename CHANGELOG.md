@@ -1,3 +1,13 @@
+## 0.18.4-RC7 - GLT1 export bounds (release candidate)
+
+Reject empty/oversized or invalid converted metadata and payloads exceeding the existing decoder limits. Oversized ordinary source strings are rejected before escaping, caching or generating a chat link. Valid GLT1 wire, supported conversions and complete transfers stay unchanged. Transfer scheduling, protocol, GS/GLS, inspect and SavedVariables schema are unchanged. Raid/native acceptance remains open.
+
+## 0.18.4-RC6 - 2026-12-07 (local, unpublished)
+
+
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 0.18.4-RC3 — local locale display fix
 
 ## 0.18.4-RC5 — 2026-12-07

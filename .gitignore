@@ -393,3 +393,15 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/ElvUI_GearLens_Documentation/
+!/Source/ElvUI_GearLens_Documentation/ElvUI_GearLens_Documentation.toc
+!/Source/ElvUI_GearLens_Documentation/GuideData.lua
+
+# Portable GLT1 export metadata/bounds and wire regressions.
+!/Development/test_talent_export_bounds.py

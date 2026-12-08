@@ -129,12 +129,22 @@ end
 function T:Encode(template)
     local ok,err=self:Validate(template);if not ok then return nil,err end
     if type(template.name)~="string" or #template.name>100 or type(template.description)~="string" or #template.description>1600 then return nil,"Invalid description" end
+    -- Do not escape metadata that the matching GLT1 decoder must reject.
+    local rawSource=rawget(template,"source")
+    if rawget(template,"name")=="" or rawget(template,"description")==""
+        or type(rawSource)=="string" and #rawSource>500 then return nil,"Invalid template metadata" end
     local rs,gs={},{}
     for _,row in ipairs(template.ranks) do rs[#rs+1]=table.concat(row,"") end
     for i=1,6 do gs[i]=template.glyphs[i] or 0 end
     local fields={"GLT1",template.kind,template.key,escape(template.name),escape(template.description),tostring(template.revision or 1),
         table.concat(rs,"-"),table.concat(gs,","),escape(template.source or "")}
-    local payload=table.concat(fields,"|");return payload.."|"..self:Checksum(payload)
+    -- Validate converted fields, retaining the original tostring order/coercions.
+    local revision=tonumber(fields[6]);local source=unescape(fields[9])
+    if fields[4]=="" or fields[5]=="" or not source or #source>500
+        or not integer(revision) or revision<1 or revision>1000000 then return nil,"Invalid template metadata" end
+    local payload=table.concat(fields,"|")
+    if #payload+9>8192 then return nil,"Invalid template size (maximum 8192 bytes)" end
+    return payload.."|"..self:Checksum(payload)
 end
 function T:Decode(payload)
     if type(payload)~="string" or #payload>8192 then return nil,"Invalid template size (maximum 8192 bytes)" end

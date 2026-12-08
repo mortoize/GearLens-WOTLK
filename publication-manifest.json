@@ -11,12 +11,14 @@
     ".gitignore",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
+    "Development/lazy_localization.py",
     "Development/localization.py",
     "Development/native-model-fixtures/Data.lua",
     "Development/native-model-fixtures/ItemStore.lua",
     "Development/publication.py",
     "Development/publish_release.py",
     "Development/test_display_labels.py",
+    "Development/test_lazy_documentation.py",
     "Development/test_locale_options.py",
     "Development/test_localization.py",
     "Development/test_publication.py",
@@ -165,6 +167,8 @@
     "Source/ElvUI_GearLens/UIMovers.lua",
     "Source/ElvUI_GearLens/UIStyle.lua",
     "Source/ElvUI_GearLens/Workspace.lua",
+    "Source/ElvUI_GearLens_Documentation/ElvUI_GearLens_Documentation.toc",
+    "Source/ElvUI_GearLens_Documentation/GuideData.lua",
     "TESTING.md",
     "THIRD_PARTY_NOTICES.md",
     "docs/README.hu.md",
@@ -372,6 +376,7 @@
     "docs/zhTW/trouble.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/test_talent_export_bounds.py"
   ]
 }
