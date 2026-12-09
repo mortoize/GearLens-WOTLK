@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.4-RC7",
-  "previous_version": "0.18.4-RC6",
+  "version": "0.18.5",
+  "previous_version": "0.18.4-RC9",
   "roots": [
     "ElvUI_GearLens",
     "ElvUI_GearLens_Documentation"
@@ -17,6 +17,7 @@
     "ElvUI_GearLens/ALT-TOOLTIP-FIX-HU.md": "Source/ElvUI_GearLens/ALT-TOOLTIP-FIX-HU.md",
     "ElvUI_GearLens/Advice.lua": "Source/ElvUI_GearLens/Advice.lua",
     "ElvUI_GearLens/AdviceRatings.lua": "Source/ElvUI_GearLens/AdviceRatings.lua",
+    "ElvUI_GearLens/AdviceValuation.lua": "Source/ElvUI_GearLens/AdviceValuation.lua",
     "ElvUI_GearLens/CAP-ADVICE-SOURCES.json": "Source/ElvUI_GearLens/CAP-ADVICE-SOURCES.json",
     "ElvUI_GearLens/CAP-FIRST-ADVICE-HU.md": "Source/ElvUI_GearLens/CAP-FIRST-ADVICE-HU.md",
     "ElvUI_GearLens/CHANGELOG.md": "CHANGELOG.md",
@@ -115,6 +116,7 @@
     "ElvUI_GearLens/docs/README.hu.md": "docs/README.hu.md",
     "ElvUI_GearLens/docs/README.md": "docs/README.md",
     "ElvUI_GearLens/docs/SCREENSHOTS.md": "docs/SCREENSHOTS.md",
+    "ElvUI_GearLens/docs/STAT_CALCULATIONS.md": "docs/STAT_CALCULATIONS.md",
     "ElvUI_GearLens/docs/TRANSLATING.md": "docs/TRANSLATING.md",
     "ElvUI_GearLens/docs/branding/README.md": "docs/branding/README.md",
     "ElvUI_GearLens/docs/branding/emblem.svg": "docs/branding/emblem.svg",
@@ -318,6 +320,15 @@
   },
   "tests": [
     [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_release_integration_gate.py"
+    ],
+    [
       "Development/localization.py",
       "--check"
     ],
@@ -374,6 +385,31 @@
     ],
     [
       "Development/test_talent_export_bounds.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_terminology_layout.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_design_identity.py"
+    ],
+    [
+      "Development/build_advice_reference.py",
+      "--check"
+    ],
+    [
+      "Development/test_stat_valuation.py"
     ]
   ],
   "ci_dependencies": [
@@ -392,6 +428,14 @@
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Reject GLT1 export metadata/size that the existing decoder must reject, before useless source escaping/checksum/cache/chat/fragment work. Preserve valid wire, coercions/tostring order, all class/pet trees and complete transport. No protocol, queue, timeout, GS/GLS, inspect, schema or scheduling change. RC native acceptance remains separate.",
-  "previous_local_candidate": "0.18.4-RC6"
+  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "previous_local_candidate": "0.18.4-RC9",
+  "integration": {
+    "required": true,
+    "suite": "Development/release_integration.py",
+    "lock": "Development/integration-lock.json",
+    "architecture": "Development/integration-architecture.json",
+    "selection": "candidate_contracts",
+    "schema": 2
+  }
 }

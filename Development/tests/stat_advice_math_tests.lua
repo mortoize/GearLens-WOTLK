@@ -34,7 +34,7 @@ check(r and #r.gems==1 and A.gemInfo[r.gems[1].id].s.sta==30,'BDK replaces hit g
 check(r.gain>0 and r.statDelta.sta==30 and r.statDelta.hit==-20,'BDK replacement records the actual stat difference')
 fact('BDK: hit gem to stamina',c,11,r)
 local before=A:TankMetrics({sta=3000,armor=23000,def=800,defskill=25,stamPct=.02},A.byID.BTANK,{level=80,skills={},actualItems={}})
-near(before.health,8000+3000*10*1.08*1.06*1.02,'Stoneskin stamina multiplier enters the health formula')
+near(before.health,8000+3000*10*1.08*1.03*1.02,'Stoneskin and 3 percent Veteran stamina enter the health formula')
 near(before.defense,400+math.floor(800/A.rating.def+0.00001)+25,'Stoneskin gives defense SKILL, not rating')
 examples[#examples+1]={case='Stoneskin analytical baseline',health=before.health,defenseSkill=before.defense,crit=before.crit}
 c=context('BTANK');a=piece(c,11,11,0,{40119},{8});c.totals.def=139*A.rating.def

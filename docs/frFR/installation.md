@@ -7,6 +7,7 @@ Fermez complètement WoW. Extrayez tous les dossiers ci-dessous directement dans
 Dossiers des addons:
 
 - `ElvUI_GearLens`
+- `ElvUI_GearLens_Documentation`
 
 Sauvegardez SavedVariables avec le client fermé avant une mise à jour.  Variables de stockage primaires : ElvUI_GearLensLangue, ElvUI_GearLensTalents, ElvUI_GearLensPlans, ElvUI_GearLensTalentCompare. Préserver les dossiers des modules et les anciens paramètres; ne pas écraser WTF avec les fichiers de quelqu'un d'autre.
 

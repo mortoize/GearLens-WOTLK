@@ -7,6 +7,7 @@ Schließe WoW vollständig. Entpacke alle unten aufgeführten Ordner direkt nach
 Addonordner:
 
 - `ElvUI_GearLens`
+- `ElvUI_GearLens_Documentation`
 
 Sichern Sie SavedVariables mit dem Client, der vor einem Update geschlossen wurde. Primär gespeicherte Variablen: ElvUI_GearLensLanguage, ElvUI_GearLensTalents, ElvUI_GearLensPlans, ElvUI_GearLensTalentCompare. Modulordner und alte Einstellungen aufbewahren; WTF nicht mit Dateien anderer überschreiben.
 

@@ -1,3 +1,21 @@
+## 0.18.5 - 2026-12-09
+
+Stable release of the latest maintained 0.18.4-RC10 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
+
+## 0.18.4-RC10 — 2026-12-09 (local, unpublished)
+
+Stat-aware Resto Shaman SP/Haste advice, explicit healing task, measured MM/Enhancement/Assassination reference derivatives, mechanical Strength/AP floors, optional profession/movement enchant policy, and front-facing tank Expertise beyond the dodge threshold. Preserve mandatory caps and locked-plan semantics. Correct Vitality to9% and Veteran Stamina to3%; character formula6 and advice revision2 invalidate old calculations. [Calculation methods and limits](docs/STAT_CALCULATIONS.md). Offline regressions and native-client acceptance remain separate. No GitHub publication.
+
+## 0.18.4-RC9 (local candidate)
+
+Unified product display colors in configuration, runtime headings and addon labels; preserve original names, locales and profile fonts.
+
+Validation: portable Lua 5.1 and product CI; native-client rendering remains separate.
+
+## 0.18.4-RC8 — 2026-12-09 (local RC)
+
+Hungarian terminology and help corrections; preserve English WoW terms and multilingual aliases. Bound addon-owned button captions without changing the profile font. Existing gameplay/data/protocol contracts remain unchanged. Offline checks and native-client acceptance are separate.
+
 ## 0.18.4-RC7 - GLT1 export bounds (release candidate)
 
 Reject empty/oversized or invalid converted metadata and payloads exceeding the existing decoder limits. Oversized ordinary source strings are rejected before escaping, caching or generating a chat link. Valid GLT1 wire, supported conversions and complete transfers stay unchanged. Transfer scheduling, protocol, GS/GLS, inspect and SavedVariables schema are unchanged. Raid/native acceptance remains open.

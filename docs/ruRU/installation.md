@@ -7,6 +7,7 @@
 Папки аддонов:
 
 - `ElvUI_GearLens`
+- `ElvUI_GearLens_Documentation`
 
 Резервное копирование сохраненных переменных с клиентом, закрытым перед обновлением. Основные хранимые переменные: ElvUI_GearLensLanguage, ElvUI_GearLensTalents, ElvUI_GearLensPlans, ElvUI_GearLensTalentCompare. Сохраните папки модулей и старые настройки; не перезаписывайте WTF с чужими файлами.
 

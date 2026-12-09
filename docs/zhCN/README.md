@@ -1,6 +1,6 @@
 # ElvUI_GearLens — 简体中文
 
-> 版本 `0.18.4-RC5` 文档（RC 预发布版本）。
+> 版本 `0.18.5` 文档（稳定版本）。
 
 - [安装和更新](installation.md)
 - [第一步](start.md)

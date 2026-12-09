@@ -45,7 +45,7 @@ end
 function A:MetaApproved(id,p)
     if p.role=="TANK" then return id==41380 or (id==41396 and p.weaponRule=="shield") end
     if p.role=="HEAL" then
-        return id==41401 or ((p.id=="DISC" or p.id=="HOLYPR" or p.id=="RESTODR") and id==41333) or
+        return id==41401 or ((p.id=="DISC" or p.id=="HOLYPR" or p.id=="RESTODR" or p.id=="RESTOSH") and id==41333) or
             ((p.id=="HOLYPR" or p.id=="RESTOSH") and id==41376)
     end
     if p.class=="DEATHKNIGHT" then return id==41285 or id==41398 end

@@ -7,6 +7,7 @@
 插件文件夹:
 
 - `ElvUI_GearLens`
+- `ElvUI_GearLens_Documentation`
 
 在更新前关闭客户端后备份SavedVariables.  主要存储变量: ElvUI_GearLensLanguage,ElvUI_GearLensTalents,ElvUI_GearLensPlans,ElvUI_GearLensTalentCompare. 保存模块文件夹和旧设置; 不要覆盖其它文件的 WTF 。
 

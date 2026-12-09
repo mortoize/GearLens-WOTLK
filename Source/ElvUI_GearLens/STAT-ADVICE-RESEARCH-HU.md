@@ -1,3 +1,5 @@
+> Történeti kutatás. A 0.18.4-RC10 javítás és az aktuális képletek: docs/STAT_CALCULATIONS.md. A régi DK6% Stamina- és Warrior6% Stamina-feltételezést a Veteran3%, illetve Vitality9% mechanika felülírja; régi számtáblák nem az aktuális eredmények.
+
 # GearLens 0.12.1-beta1 — konkrét statalapú ajánlás és többsoros pontszám
 
 ## Eredmény

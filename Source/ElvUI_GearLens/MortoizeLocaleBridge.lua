@@ -6,7 +6,7 @@ if not A then return end
 L.legacySelection=function()return ElvUI_GearLensLanguage end
 L.rootKey="gearLens";L.helpKey="offlineHelp"
 L.standalone=false
-L.title=A.title or A.DisplayName or A.Name or ADDON
+L.title="|cff76b8e7Mortoize's|r |cffd7b56dGearLens|r"
 A.DocumentationLocale=L
 local function text(en,hu,language)return L:Text(en,hu,language)end
 local function branch()return L:Language()=="huHU"and"hu"or"en"end

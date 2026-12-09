@@ -1,6 +1,6 @@
 -- Fixed complete-outfit utility anchors, calibrated to their legacy GearScore.
 local _,A=...
-A.characterFormulaVersion=5
+A.characterFormulaVersion=6
 A.characterAnchors={
 ["AFF"]=6307.7278798800,
 ["ARCANE"]=6756.5339126400,

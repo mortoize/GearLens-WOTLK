@@ -7,6 +7,7 @@ Close WoW completely. Extract all folders below directly into `Interface/AddOns`
 Addon folders:
 
 - `ElvUI_GearLens`
+- `ElvUI_GearLens_Documentation`
 
 Back up SavedVariables with the client closed before an update. Primary stored variables: ElvUI_GearLensLanguage, ElvUI_GearLensTalents, ElvUI_GearLensPlans, ElvUI_GearLensTalentCompare. Preserve module folders and old settings; do not overwrite WTF with someone else's files.
 

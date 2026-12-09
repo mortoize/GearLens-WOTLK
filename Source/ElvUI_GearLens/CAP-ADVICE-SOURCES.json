@@ -1,6 +1,6 @@
 {
-  "advice_model": 1,
-  "date": "2026-11-26",
+  "advice_model": 2,
+  "date": "2026-12-09",
   "scope": "cap constraints and reference fill; not a DPS simulator",
   "rating_input_sha256": "dc930b93bd81049b08bfa38e7d1cb6746df90614d531e298f6ca4e0c694fb6f2",
   "dbc_commit": "ef28c4205b329e11cc1327e8d817dbfa967a6797",
@@ -17,5 +17,8 @@
     "haste",
     "def",
     "res"
-  ]
+  ],
+  "calculation_document": "docs/STAT_CALCULATIONS.md",
+  "reference_fixture": "Development/Fixtures/advice_reference.json",
+  "character_formula": 6
 }

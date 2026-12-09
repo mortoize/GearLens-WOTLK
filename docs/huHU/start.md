@@ -2,7 +2,7 @@
 
 A GearLens felszerelést hasonlít össze, valamint gemeket és enchantokat ellenőriz az eredeti WoW 3.3.5a kliensben. A modell a Warmane Icecrown PvE környezetéhez készült. Az ElvUI, az ElvUI_InspectData és az ElvUI_GearLens külön mappába kerüljön az Interface/AddOns alatt. A GearLens ZIP csak az ElvUI_GearLens mappát tartalmazza. A karakterválasztó AddOns listájában engedélyezd mindhármat.
 
-Első próbához vigyél egeret egy viselt tárgyra, majd Shiftet nyomva nézz meg egy ugyanoda felszerelhető jelöltet. Alttal több specsort és csoportban upgrade-listát kapsz. A /gl vagy /glraid megnyitja a felszerelés-ellenőrzőt. Ugyanez elérhető a karakterlap GearLens-összesítőjéből és az /ec > Mortoize’s GearLens alatt.
+Első próbához vigyél egeret egy viselt itemre, majd Shiftet nyomva nézz meg egy ugyanoda felszerelhető jelöltet. Alttal több specsort és csoportban upgrade-listát kapsz. A /gl vagy /glraid megnyitja a felszerelés-ellenőrzőt. Ugyanez elérhető a karakterlap GearLens-összesítőjéből és az /ec > Mortoize’s GearLens alatt.
 
 A /glhelp vagy az /ec > GearLens > Súgó az ElvUI-ba épített kézikönyvet nyitja. A fejezetek a navigációs fában látszanak. A nyelv, szöveges kereső és tartalom minden olvasóoldalon együtt marad. A modul beállításai karakterhelyiek; az ElvUI-profil váltása nem másolja át másik karakter döntéseit.
 

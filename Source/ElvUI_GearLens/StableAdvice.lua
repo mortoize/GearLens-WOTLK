@@ -48,6 +48,7 @@ function A:AdvicePlanBasis(c)
         raidSpellHit=c.raidSpellHit,raidHaste=c.raidHaste,heroicPresence=c.heroicPresence,
         targetLevel=c.targetLevel,baseDefenseSkill=c.baseDefenseSkill,stance=c.adviceStance,battleBonus=c.battleStanceArpBonus,seal=c.sealOfVengeance,
         arpMode=settings.advice.arpMode,hasteTargets=settings.advice.hasteTargets,
+        healMode=settings.advice.healMode,utilityEnchants=settings.advice.utilityEnchants,
         excludeHonorEnchants=settings.advice.excludeHonorEnchants~=false,enchantSources=self.enchantSourceVersion,
         excludePvpCurrencyEnchants=settings.advice.excludePvpCurrencyEnchants~=false,
         model=settings.model,quality=settings.qualities})

@@ -30,6 +30,8 @@ end
 function A:AlignButtonLabel(label,button,height)
     if label.ClearAllPoints then label:ClearAllPoints() end
     label:SetPoint("LEFT",button,"LEFT",5,0)
+    label:SetPoint("RIGHT",button,"RIGHT",-5,0)
+    local L=_G["ElvUI_GearLens_DocumentationLocale"];if L then L:FitButton(button,label)end
     if label.SetHeight then label:SetHeight(height) end
     if label.SetJustifyV then label:SetJustifyV("MIDDLE") end
 end

@@ -4,4 +4,4 @@ Az InspectData a közös soron olvassa a geart és a talentet. A GearLens a pill
 
 Guildtag pillanatképe és menthető eredménye az InspectDatában maradhat. A csoportvendég adata átmeneti, az éppen megjelenített külső karakter adata a megtekintéshez kötött. A GearLens nem tart fenn második tartós guildadatbázist. A GRM a mentett score-t a note GS-től elkülönítve mutathatja. A PlayerAlias a meglévő pontot olvashatja az új chatsorokhoz.
 
-A GearLens igény szerint bontja ki a tárgyadatokat, és korlátos gyorsítótárakkal dolgozik. A tanács és a rangsor ideiglenes munkadat, nem mentett tárgyelőzmény. Az /ec > InspectData alatt a tömör méret az archívum adattartalmát mutatja. A kibontott rekordok, tárgyadatok és felületi elemek teljes memóriaigénye nem szerepel benne.
+A GearLens igény szerint bontja ki az itemadatokat, és korlátos gyorsítótárakkal dolgozik. A tanács és a rangsor ideiglenes munkadat, nem mentett itemelőzmény. Az /ec > InspectData alatt a tömör méret az archívum adattartalmát mutatja. A kibontott rekordok, itemadatok és felületi elemek teljes memóriaigénye nem szerepel benne.

@@ -1,6 +1,6 @@
 {
-  "current_model": 4,
-  "current_version": "0.17.1-beta1",
+  "current_model": 6,
+  "current_version": "0.18.4-RC10",
   "current_spec_tabs": "SPEC-TABS-HU.md",
   "current_ui_design": "ELVUI-DESIGN-RESULTS.json",
   "current_runtime_repair": "RUNTIME-REPAIR-RESULTS.json",
@@ -8515,5 +8515,8 @@
     "wintergrasp_arena_excluded_by_default": true,
     "already_worn_stats_preserved": true,
     "replan": "explicit New plan"
-  }
+  },
+  "current_calculations": "docs/STAT_CALCULATIONS.md",
+  "current_advice_model": 2,
+  "anchor_policy": "Preserve fixed numerical scale anchors; corrected talent mechanics are versioned separately. Anchors are not current BiS certificates."
 }

@@ -81,7 +81,7 @@ function T:SelectTemplate(template)
     local class=select(2,UnitClass("player"))
     local petKey=self:PetKey()
     if template.kind=="character" and template.key~=class or template.kind=="pet" and template.key~=petKey then
-        self:Message(self:Text("A sablon másik kaszthoz vagy petfához tartozik.","This template belongs to a different class or pet tree."));return nil
+        self:Message(self:Text("A sablon másik classhoz vagy petfához tartozik.","This template belongs to a different class or pet tree."));return nil
     end
     self.message=nil
     self:RememberDraft();self.draftKey=template.id or ("import:"..self:Checksum(self:Encode(template)))
@@ -327,7 +327,7 @@ function T:CreatePanel()
             GameTooltip:AddLine(safe(self.glyphName or "Glyph"),A.uiColors.gold[1],A.uiColors.gold[2],A.uiColors.gold[3])
             if self.comparison then T:GlyphComparisonTooltip(self.comparison) end
             if not T.edit and T.group~=active(false) then GameTooltip:AddLine(T:Text("A glyphcseréhez előbb aktiváld ezt a specet.","Activate this specialization before changing glyphs."),1,.7,.3,true) end
-            GameTooltip:AddLine(T.edit and T:Text("Tervezett glyph; ez nem tanulja meg és nem készíti el a tárgyat.","Planned glyph; this does not learn it or create the item.") or
+            GameTooltip:AddLine(T.edit and T:Text("Tervezett glyph; ez nem tanulja meg és nem készíti el az itemet.","Planned glyph; this does not learn it or create the item.") or
                 T:Text("A táska glyphjének használata után bal kattintás. Shift+jobb: eltávolítás.","Use a glyph from your bag, then left-click. Shift-right: remove."),.85,.88,.92,true)
             if self.item then GameTooltip:AddLine(__m("item:")..self.item,.6,.7,.9) end;GameTooltip:Show()
         end)

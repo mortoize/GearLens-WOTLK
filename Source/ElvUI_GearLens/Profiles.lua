@@ -1,6 +1,6 @@
 local _, A = ...
-A.version = "0.18.4-RC7"
-A.displayName = "Mortoize's |cffd7b56dGear|r|cff76b8e7Lens|r"
+A.version = "0.18.5"
+A.displayName = "|cff76b8e7Mortoize's|r |cffd7b56dGearLens|r"
 A.profiles, A.byClass, A.byID = {}, {}, {}
 
 -- Keep rendering usable if an older manifest omitted the localization file.

@@ -1,0 +1,1743 @@
+{
+  "tool": "WoWSims v0.1.92",
+  "commit": "563e4a08cb15729f1fdcbcf68e6d68224553bfef",
+  "scope": "Public P4 reference scenarios, not private character snapshots",
+  "baselines": {
+    "MM": {
+      "raid": {
+        "parties": [
+          {
+            "players": [
+              {
+                "name": "MM reference P4",
+                "race": "RaceOrc",
+                "class": "ClassHunter",
+                "equipment": {
+                  "items": [
+                    {
+                      "id": 51286,
+                      "enchant": 3817,
+                      "gems": [
+                        41398,
+                        40117
+                      ]
+                    },
+                    {
+                      "id": 50633,
+                      "gems": [
+                        40117
+                      ]
+                    },
+                    {
+                      "id": 51288,
+                      "enchant": 3808,
+                      "gems": [
+                        40117
+                      ]
+                    },
+                    {
+                      "id": 47546,
+                      "enchant": 3605,
+                      "gems": [
+                        42153
+                      ]
+                    },
+                    {
+                      "id": 51289,
+                      "enchant": 3832,
+                      "gems": [
+                        40117,
+                        40117
+                      ]
+                    },
+                    {
+                      "id": 50655,
+                      "enchant": 3845,
+                      "gems": [
+                        40117,
+                        0
+                      ]
+                    },
+                    {
+                      "id": 51285,
+                      "enchant": 3604,
+                      "gems": [
+                        40117,
+                        0
+                      ]
+                    },
+                    {
+                      "id": 50688,
+                      "enchant": 3601,
+                      "gems": [
+                        40148,
+                        42153,
+                        42153
+                      ]
+                    },
+                    {
+                      "id": 50645,
+                      "enchant": 3823,
+                      "gems": [
+                        49110,
+                        40117,
+                        40147
+                      ]
+                    },
+                    {
+                      "id": 50607,
+                      "enchant": 3606,
+                      "gems": [
+                        40148,
+                        40148
+                      ]
+                    },
+                    {
+                      "id": 50618,
+                      "gems": [
+                        40117
+                      ]
+                    },
+                    {
+                      "id": 50402,
+                      "gems": [
+                        40148
+                      ]
+                    },
+                    {
+                      "id": 50363
+                    },
+                    {
+                      "id": 47131
+                    },
+                    {
+                      "id": 50735,
+                      "enchant": 3827,
+                      "gems": [
+                        40117,
+                        40117,
+                        40117
+                      ]
+                    },
+                    {},
+                    {
+                      "id": 50733,
+                      "enchant": 3608,
+                      "gems": [
+                        40117
+                      ]
+                    }
+                  ]
+                },
+                "talentsString": "502-025335101030013233135031051-5000032",
+                "glyphs": {
+                  "major1": 42912,
+                  "major2": 42914,
+                  "major3": 45733
+                },
+                "hunter": {
+                  "options": {
+                    "ammo": 7,
+                    "petType": "Wolf",
+                    "petUptime": 1,
+                    "petTalents": {
+                      "cobraReflexes": 2,
+                      "spikedCollar": 3,
+                      "cullingTheHerd": 3,
+                      "spidersBite": 3,
+                      "rabid": true,
+                      "callOfTheWild": true,
+                      "sharkAttack": 2,
+                      "wildHunt": 1
+                    },
+                    "useHuntersMark": true,
+                    "timeToTrapWeaveMs": 2000
+                  }
+                },
+                "rotation": {
+                  "type": "TypeAPL",
+                  "prepullActions": [
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "otherId": "OtherActionPotion"
+                          }
+                        }
+                      },
+                      "doAtValue": {
+                        "const": {
+                          "val": "-1s"
+                        }
+                      }
+                    }
+                  ],
+                  "priorityList": [
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpGt",
+                            "lhs": {
+                              "currentTime": {}
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "10s"
+                              }
+                            }
+                          }
+                        },
+                        "autocastOtherCooldowns": {}
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "and": {
+                            "vals": [
+                              {
+                                "not": {
+                                  "val": {
+                                    "auraIsActive": {
+                                      "auraId": {
+                                        "spellId": 34074
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "cmp": {
+                                  "op": "OpLt",
+                                  "lhs": {
+                                    "currentManaPercent": {}
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "10%"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 34074
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "and": {
+                            "vals": [
+                              {
+                                "not": {
+                                  "val": {
+                                    "auraIsActive": {
+                                      "auraId": {
+                                        "spellId": 61847
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "cmp": {
+                                  "op": "OpGt",
+                                  "lhs": {
+                                    "currentManaPercent": {}
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "30%"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 61847
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 34490
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 61006
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "not": {
+                            "val": {
+                              "dotIsActive": {
+                                "spellId": {
+                                  "spellId": 49001
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49001
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "not": {
+                            "val": {
+                              "dotIsActive": {
+                                "spellId": {
+                                  "spellId": 49067
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "tag": 1,
+                            "spellId": 49067
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 53209
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49050
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49048
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "hide": true,
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49045
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49052
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "buffs": {
+                  "blessingOfKings": true,
+                  "blessingOfMight": 2,
+                  "blessingOfWisdom": 2,
+                  "vampiricTouch": true
+                },
+                "distanceFromTarget": 10,
+                "reactionTimeMs": 100,
+                "bonusStats": {
+                  "stats": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    263,
+                    0.0,
+                    0.0,
+                    1400,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "buffs": {
+          "giftOfTheWild": 2,
+          "powerWordFortitude": 2,
+          "strengthOfEarthTotem": 2,
+          "arcaneBrilliance": true,
+          "battleShout": 2,
+          "trueshotAura": true,
+          "leaderOfThePack": 2,
+          "windfuryTotem": 2,
+          "swiftRetribution": true,
+          "sanctifiedRetribution": true,
+          "bloodlust": true
+        },
+        "debuffs": {
+          "sunderArmor": true,
+          "faerieFire": 2,
+          "bloodFrenzy": true,
+          "heartOfTheCrusader": true,
+          "ebonPlaguebringer": true
+        }
+      },
+      "encounter": {
+        "duration": 300,
+        "executeProportion20": 0.2,
+        "targets": [
+          {
+            "level": 83,
+            "stats": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              10643,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mobType": "MobTypeUndead",
+            "tankIndex": -1
+          }
+        ]
+      },
+      "simOptions": {
+        "iterations": 20000,
+        "randomSeed": "20261209"
+      }
+    },
+    "ENH": {
+      "raid": {
+        "parties": [
+          {
+            "players": [
+              {
+                "name": "ENH",
+                "class": "ClassShaman",
+                "race": "RaceOrc",
+                "equipment": {
+                  "items": [
+                    {
+                      "id": 51242,
+                      "enchant": 3817,
+                      "gems": [
+                        41398,
+                        40118
+                      ]
+                    },
+                    {
+                      "id": 51890,
+                      "gems": [
+                        40118
+                      ]
+                    },
+                    {
+                      "id": 51240,
+                      "enchant": 3808,
+                      "gems": [
+                        40128
+                      ]
+                    },
+                    {
+                      "id": 50653,
+                      "enchant": 3831,
+                      "gems": [
+                        40128
+                      ]
+                    },
+                    {
+                      "id": 51244,
+                      "enchant": 3832,
+                      "gems": [
+                        40118,
+                        49110
+                      ]
+                    },
+                    {
+                      "id": 51914,
+                      "enchant": 3845,
+                      "gems": [
+                        40118,
+                        0
+                      ]
+                    },
+                    {
+                      "id": 50619,
+                      "enchant": 3604,
+                      "gems": [
+                        40128,
+                        40159,
+                        0
+                      ]
+                    },
+                    {
+                      "id": 50993,
+                      "gems": [
+                        42150,
+                        42150,
+                        42150
+                      ]
+                    },
+                    {
+                      "id": 51241,
+                      "enchant": 3823,
+                      "gems": [
+                        40118,
+                        40159
+                      ]
+                    },
+                    {
+                      "id": 50711,
+                      "enchant": 3606,
+                      "gems": [
+                        40128,
+                        40128
+                      ]
+                    },
+                    {
+                      "id": 50604,
+                      "gems": [
+                        40128
+                      ]
+                    },
+                    {
+                      "id": 50402,
+                      "gems": [
+                        40128
+                      ]
+                    },
+                    {
+                      "id": 50355
+                    },
+                    {
+                      "id": 50343
+                    },
+                    {
+                      "id": 50692,
+                      "enchant": 3789,
+                      "gems": [
+                        40128
+                      ]
+                    },
+                    {
+                      "id": 50710,
+                      "enchant": 3789,
+                      "gems": [
+                        40128
+                      ]
+                    },
+                    {
+                      "id": 50458
+                    }
+                  ]
+                },
+                "talentsString": "053030152-30405003105021333031131031051",
+                "rotation": {
+                  "type": "TypeAPL",
+                  "prepullActions": [
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 66842
+                          }
+                        }
+                      },
+                      "doAtValue": {
+                        "const": {
+                          "val": "-3s"
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "otherId": "OtherActionPotion"
+                          }
+                        }
+                      },
+                      "doAtValue": {
+                        "const": {
+                          "val": "-1s"
+                        }
+                      }
+                    }
+                  ],
+                  "priorityList": [
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 51533
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 2825,
+                            "tag": -1
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 2825
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "autocastOtherCooldowns": {}
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpEq",
+                            "lhs": {
+                              "auraNumStacks": {
+                                "auraId": {
+                                  "spellId": 53817
+                                }
+                              }
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "5"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49238
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "and": {
+                            "vals": [
+                              {
+                                "cmp": {
+                                  "op": "OpGe",
+                                  "lhs": {
+                                    "auraNumStacks": {
+                                      "auraId": {
+                                        "spellId": 53817
+                                      }
+                                    }
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "3"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "cmp": {
+                                  "op": "OpLt",
+                                  "lhs": {
+                                    "math": {
+                                      "op": "OpAdd",
+                                      "lhs": {
+                                        "const": {
+                                          "val": "300ms"
+                                        }
+                                      },
+                                      "rhs": {
+                                        "spellCastTime": {
+                                          "spellId": {
+                                            "spellId": 49238
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "rhs": {
+                                    "autoTimeToNext": {}
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49238
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 17364
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLe",
+                            "lhs": {
+                              "dotRemainingTime": {
+                                "spellId": {
+                                  "spellId": 49233
+                                }
+                              }
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "0s"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49233
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49231
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLt",
+                            "lhs": {
+                              "totemRemainingTime": {
+                                "totemType": "Water"
+                              }
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "20s"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 66842
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "and": {
+                            "vals": [
+                              {
+                                "cmp": {
+                                  "op": "OpLe",
+                                  "lhs": {
+                                    "dotRemainingTime": {
+                                      "spellId": {
+                                        "spellId": 58734
+                                      }
+                                    }
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "100ms"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "not": {
+                                  "val": {
+                                    "auraIsActive": {
+                                      "auraId": {
+                                        "spellId": 2894
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 58734
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 61657
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "not": {
+                            "val": {
+                              "auraIsActive": {
+                                "auraId": {
+                                  "spellId": 49281
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 49281
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 60103
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "glyphs": {
+                  "major1": 41530,
+                  "major2": 41532,
+                  "major3": 45771
+                },
+                "buffs": {
+                  "blessingOfKings": true,
+                  "blessingOfMight": 2,
+                  "blessingOfWisdom": 2,
+                  "vampiricTouch": true
+                },
+                "enhancementShaman": {
+                  "options": {
+                    "shield": "LightningShield",
+                    "imbueMh": "WindfuryWeapon",
+                    "imbueOh": "FlametongueWeapon",
+                    "totems": {
+                      "earth": "StrengthOfEarthTotem",
+                      "fire": "MagmaTotem",
+                      "water": "ManaSpringTotem",
+                      "air": "WindfuryTotem"
+                    }
+                  }
+                },
+                "bonusStats": {
+                  "stats": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    150,
+                    0,
+                    0,
+                    0,
+                    214,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "buffs": {
+          "giftOfTheWild": 2,
+          "powerWordFortitude": 2,
+          "strengthOfEarthTotem": 2,
+          "arcaneBrilliance": true,
+          "battleShout": 2,
+          "trueshotAura": true,
+          "leaderOfThePack": 2,
+          "windfuryTotem": 2,
+          "swiftRetribution": true,
+          "sanctifiedRetribution": true,
+          "bloodlust": true,
+          "wrathOfAirTotem": true,
+          "moonkinAura": 2,
+          "totemOfWrath": true,
+          "demonicPactSp": 500
+        },
+        "debuffs": {
+          "sunderArmor": true,
+          "faerieFire": 2,
+          "bloodFrenzy": true,
+          "heartOfTheCrusader": true,
+          "ebonPlaguebringer": true,
+          "misery": true,
+          "totemOfWrath": true
+        }
+      },
+      "encounter": {
+        "duration": 300,
+        "executeProportion20": 0.2,
+        "targets": [
+          {
+            "level": 83,
+            "stats": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              10643,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mobType": "MobTypeUndead",
+            "tankIndex": -1
+          }
+        ]
+      },
+      "simOptions": {
+        "iterations": 10000,
+        "randomSeed": "20261210"
+      }
+    },
+    "ASSA": {
+      "raid": {
+        "parties": [
+          {
+            "players": [
+              {
+                "name": "ASSA",
+                "class": "ClassRogue",
+                "race": "RaceOrc",
+                "equipment": {
+                  "items": [
+                    {
+                      "id": 51252,
+                      "enchant": 3817,
+                      "gems": [
+                        41398,
+                        40114
+                      ]
+                    },
+                    {
+                      "id": 50633,
+                      "gems": [
+                        40114
+                      ]
+                    },
+                    {
+                      "id": 51254,
+                      "enchant": 3808,
+                      "gems": [
+                        40114
+                      ]
+                    },
+                    {
+                      "id": 50653,
+                      "enchant": 3605,
+                      "gems": [
+                        40159
+                      ]
+                    },
+                    {
+                      "id": 50656,
+                      "enchant": 3832,
+                      "gems": [
+                        40114,
+                        49110,
+                        40157
+                      ]
+                    },
+                    {
+                      "id": 50670,
+                      "enchant": 3845,
+                      "gems": [
+                        40159,
+                        0
+                      ]
+                    },
+                    {
+                      "id": 51251,
+                      "enchant": 3604,
+                      "gems": [
+                        40114,
+                        0
+                      ]
+                    },
+                    {
+                      "id": 50707,
+                      "gems": [
+                        40114,
+                        40114,
+                        40114
+                      ]
+                    },
+                    {
+                      "id": 51253,
+                      "enchant": 3823,
+                      "gems": [
+                        40114,
+                        40159
+                      ]
+                    },
+                    {
+                      "id": 50607,
+                      "enchant": 3606,
+                      "gems": [
+                        40159,
+                        40159
+                      ]
+                    },
+                    {
+                      "id": 50402,
+                      "gems": [
+                        40159
+                      ]
+                    },
+                    {
+                      "id": 50604,
+                      "gems": [
+                        40159
+                      ]
+                    },
+                    {
+                      "id": 50343
+                    },
+                    {
+                      "id": 50706
+                    },
+                    {
+                      "id": 50621,
+                      "enchant": 3789,
+                      "gems": [
+                        40159
+                      ]
+                    },
+                    {
+                      "id": 50736,
+                      "enchant": 3789,
+                      "gems": [
+                        40114
+                      ]
+                    },
+                    {
+                      "id": 50733,
+                      "gems": [
+                        40114
+                      ]
+                    }
+                  ]
+                },
+                "talentsString": "005303104352100520103331051-005005005003-2",
+                "rotation": {
+                  "type": "TypeAPL",
+                  "prepullActions": [
+                    {
+                      "action": {
+                        "castSpell": {
+                          "spellId": {
+                            "otherId": "OtherActionPotion"
+                          }
+                        }
+                      },
+                      "doAtValue": {
+                        "const": {
+                          "val": "-1s"
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "activateAura": {
+                          "auraId": {
+                            "spellId": 58426
+                          }
+                        }
+                      },
+                      "doAtValue": {
+                        "const": {
+                          "val": "-1s"
+                        }
+                      }
+                    }
+                  ],
+                  "priorityList": [
+                    {
+                      "action": {
+                        "autocastOtherCooldowns": {}
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLe",
+                            "lhs": {
+                              "auraRemainingTime": {
+                                "auraId": {
+                                  "spellId": 6774
+                                }
+                              }
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "1s"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 6774
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLe",
+                            "lhs": {
+                              "auraRemainingTime": {
+                                "auraId": {
+                                  "spellId": 6774
+                                }
+                              }
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "1s"
+                              }
+                            }
+                          }
+                        },
+                        "sequence": {
+                          "actions": [
+                            {
+                              "castSpell": {
+                                "spellId": {
+                                  "spellId": 48666
+                                }
+                              }
+                            },
+                            {
+                              "castSpell": {
+                                "spellId": {
+                                  "spellId": 6774
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLe",
+                            "lhs": {
+                              "auraRemainingTime": {
+                                "auraId": {
+                                  "spellId": 51662
+                                }
+                              }
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "1s"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 51662
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "not": {
+                            "val": {
+                              "auraIsActive": {
+                                "auraId": {
+                                  "spellId": 58426
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 26889
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "auraIsActive": {
+                            "auraId": {
+                              "spellId": 6774
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "itemId": 40211
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "auraIsActive": {
+                            "auraId": {
+                              "spellId": 6774
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 54758
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "auraIsActive": {
+                            "auraId": {
+                              "spellId": 6774
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 13877
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLe",
+                            "lhs": {
+                              "currentEnergy": {}
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "50"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 57934
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLe",
+                            "lhs": {
+                              "currentEnergy": {}
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "50"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "itemId": 7676
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "or": {
+                            "vals": [
+                              {
+                                "cmp": {
+                                  "op": "OpEq",
+                                  "lhs": {
+                                    "currentComboPoints": {}
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "5"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "cmp": {
+                                  "op": "OpLe",
+                                  "lhs": {
+                                    "remainingTime": {}
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "5s"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 14177
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "and": {
+                            "vals": [
+                              {
+                                "cmp": {
+                                  "op": "OpGe",
+                                  "lhs": {
+                                    "currentComboPoints": {}
+                                  },
+                                  "rhs": {
+                                    "const": {
+                                      "val": "4"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "or": {
+                                  "vals": [
+                                    {
+                                      "not": {
+                                        "val": {
+                                          "auraIsActive": {
+                                            "auraId": {
+                                              "spellId": 57993
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "cmp": {
+                                        "op": "OpGe",
+                                        "lhs": {
+                                          "currentEnergy": {}
+                                        },
+                                        "rhs": {
+                                          "const": {
+                                            "val": "85"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 57993
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "action": {
+                        "condition": {
+                          "cmp": {
+                            "op": "OpLe",
+                            "lhs": {
+                              "currentComboPoints": {}
+                            },
+                            "rhs": {
+                              "const": {
+                                "val": "3"
+                              }
+                            }
+                          }
+                        },
+                        "castSpell": {
+                          "spellId": {
+                            "spellId": 48666
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "glyphs": {
+                  "major1": 45768,
+                  "major2": 45767,
+                  "major3": 45761
+                },
+                "buffs": {
+                  "blessingOfKings": true,
+                  "blessingOfMight": 2,
+                  "blessingOfWisdom": 2,
+                  "vampiricTouch": true
+                },
+                "rogue": {
+                  "options": {
+                    "mhImbue": "DeadlyPoison",
+                    "ohImbue": "InstantPoison",
+                    "startingOverkillDuration": 20,
+                    "vanishBreakTime": 0.1
+                  }
+                },
+                "bonusStats": {
+                  "stats": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    150,
+                    0,
+                    0,
+                    0,
+                    214,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "buffs": {
+          "giftOfTheWild": 2,
+          "powerWordFortitude": 2,
+          "strengthOfEarthTotem": 2,
+          "arcaneBrilliance": true,
+          "battleShout": 2,
+          "trueshotAura": true,
+          "leaderOfThePack": 2,
+          "windfuryTotem": 2,
+          "swiftRetribution": true,
+          "sanctifiedRetribution": true,
+          "bloodlust": true,
+          "wrathOfAirTotem": true,
+          "moonkinAura": 2,
+          "totemOfWrath": true,
+          "demonicPactSp": 500
+        },
+        "debuffs": {
+          "sunderArmor": true,
+          "faerieFire": 2,
+          "bloodFrenzy": true,
+          "heartOfTheCrusader": true,
+          "ebonPlaguebringer": true,
+          "misery": true,
+          "totemOfWrath": true
+        }
+      },
+      "encounter": {
+        "duration": 300,
+        "executeProportion20": 0.2,
+        "targets": [
+          {
+            "level": 83,
+            "stats": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              10643,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mobType": "MobTypeUndead",
+            "tankIndex": -1
+          }
+        ]
+      },
+      "simOptions": {
+        "iterations": 10000,
+        "randomSeed": "20261210"
+      }
+    }
+  }
+}

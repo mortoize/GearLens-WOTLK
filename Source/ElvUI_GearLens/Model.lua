@@ -122,7 +122,7 @@ function A:TankMetrics(s,p,c,item)
     local dodge=self:Diminish((s.dodge or 0)/r.dodge+agi/agiPerDodge+defenseAvoid,dodgeCap,k)+defenseFlat
     local parry=bear and 0 or self:Diminish(((s.parry or 0)+(cl=="DEATHKNIGHT" and str*0.25 or 0))/r.parry+defenseAvoid,47.003525,k)+(s.parryPct or 0)+defenseFlat
     local miss=self:Diminish(defenseAvoid,16,k)+defenseFlat
-    local staMultiplier=c.staminaMultiplier or (bear and 1.25*1.1*1.06 or cl=="DEATHKNIGHT" and 1.08*(p.id=="BTANK" and 1.06 or 1) or cl=="PALADIN" and 1.08*1.06 or 1.06)
+    local staMultiplier=self:TankStaminaMultiplier(p,c)
     local armorMultiplier=c.armorMultiplier or (bear and 4.7*1.1*1.33 or cl=="DEATHKNIGHT" and 1.6*1.1 or 1.1)
     local hp=(c.baseHealth or 8000)+(s.sta or 0)*10*staMultiplier*(1+(s.stamPct or 0))+(s.health or 0)*(c.healthMultiplier or 1)
     local armor=((s.armor or 0)*armorMultiplier+(s.bonusarmor or 0)+agi*2)*(1+(s.armorPct or 0))

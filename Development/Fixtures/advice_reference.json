@@ -1,0 +1,56 @@
+{
+  "revision": 1,
+  "source": "https://github.com/wowsims/wotlk/tree/563e4a08cb15729f1fdcbcf68e6d68224553bfef",
+  "tool": "WoWSims v0.1.92",
+  "scope": "P4 single-target reference derivatives, specified raid scenario, not per-character DPS predictions or live Warmane validation",
+  "method": "Normalize finite-difference DPS gain per raw point by AP gain per raw point. Count20 primary,40 AP,20 rating as equal ordinary gem budgets. Haste reference is static gear/gem/enchant rating, without procs.",
+  "references": {
+    "MM": {
+      "ap": 1,
+      "agi": 2.400621,
+      "haste": 2.11096,
+      "crit": 1.965857,
+      "hasteReference": 60
+    },
+    "ENH": {
+      "ap": 1,
+      "agi": 1.745466,
+      "haste": 2.237509,
+      "hasteReference": 1006.0
+    },
+    "ASSA": {
+      "ap": 1,
+      "agi": 2.034186,
+      "haste": 2.238709,
+      "hasteReference": 411.0
+    }
+  },
+  "mm_iterations": 20000,
+  "enh_assa_iterations": 10000,
+  "mm_seed": 20261209,
+  "enh_assa_seed": 20261210,
+  "mm_dps": {
+    "baseline": 13313.891938774052,
+    "agi20": 13358.379950265886,
+    "ap40": 13350.95568629722,
+    "arp20": 13313.891938774052,
+    "haste20": 13353.011991201625,
+    "crit20": 13350.32295614506
+  },
+  "baseline_fixture": "Development/Fixtures/advice_sim_baselines.json",
+  "baseline_fixture_sha256": "c6be9c7a9bfc2feed54bcc054cee09887e63298f692fb19499b7620a65742b69",
+  "enh_assa_dps": {
+    "ENH": {
+      "baseline": 12666.92359534626,
+      "ap80": 12744.574360837067,
+      "haste40": 12753.795751718973,
+      "agi40": 12734.691993118284
+    },
+    "ASSA": {
+      "baseline": 13589.737743300697,
+      "ap80": 13688.022817744923,
+      "haste40": 13699.753563315175,
+      "agi40": 13689.702809074712
+    }
+  }
+}

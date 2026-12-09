@@ -94,10 +94,11 @@ function A:CompleteContext(c)
         if UnitHealthMax then c.liveHealth=UnitHealthMax("player") end
         if UnitArmor then local _,effective=UnitArmor("player");c.liveArmor=effective end
         local t=c.talents
+        c.frostPresence=frostPresence
         local sta=1
-        if c.class=="DEATHKNIGHT" then sta=(1+0.02*(t.veteranOfTheThirdWar or 0))*(frostPresence and 1.08 or 1)
+        if c.class=="DEATHKNIGHT" then sta=(1+0.01*(t.veteranOfTheThirdWar or 0))*(frostPresence and 1.08 or 1)
         elseif c.class=="PALADIN" then sta=(1+0.04*(t.sacredDuty or 0))*(1+0.02*(t.combatExpertise or 0))
-        elseif c.class=="WARRIOR" then sta=1+0.02*(t.vitality or 0)
+        elseif c.class=="WARRIOR" then sta=1+0.03*(t.vitality or 0)
         elseif c.class=="DRUID" then sta=1.25*(1+0.02*(t.heartOfTheWild or 0))*(1+0.02*(t.survivalOfTheFittest or 0)) end
         c.staminaMultiplier=sta*(kings and 1.1 or 1)*(1+raidHP)
         c.healthMultiplier=1+raidHP
@@ -116,6 +117,7 @@ function A:CompleteContext(c)
         if GetParryChance then c.parryOffset=GetParryChance()-metric.parry end
     end
     if not c.inspected and UnitAttackSpeed then c.weaponAttackSpeed=UnitAttackSpeed("player") end
+    self:AdviceCalibrateStats(c)
     c.arpProc=0 -- No item-ID soft cap: Effects evaluates active/inactive states.
     self.planCache={};self.planQueue={};self.planNext=1
 end

@@ -91,13 +91,16 @@ function A:AdviceEnchantCandidates(item,p,c,slot)
         ((slot==16 and item.enchant==3368 and other.item.enchant==3368) or
          (slot==17 and item.enchant==3370 and other.item.enchant==3370))
     local preferred=weaponChoice(item,p,c,slot)
-    if item.enchant==0 and item.meta.inv==10 and p.role~="TANK" and ((c.skills or {})[4] or 0)>=400 then preferred=3604 end
+    if item.enchant==0 and item.meta.inv==10 then
+        local policy=self:AdvicePolicyEnchant(item,p,c,slot)
+        if policy==3604 then preferred=policy end
+    end
     if preferred and (item.enchant==0 or fix) then
         local s,rule=self:EnchantStats(preferred,item,p,c)
         if s and newEnchantAllowed(preferred,rule,item,p,c) then return {preferred} end
     end
     local actual=self:ActualEnchantStats(item,c)
-    local protected=item.enchant==3232 or item.enchant==3606 or item.enchant==3722 or item.enchant==3728 or item.enchant==3730
+    local protected=item.enchant==3232 or item.enchant==3606 or item.enchant==3722 or item.enchant==3728 or item.enchant==3730 or item.enchant==3859 or item.enchant==3604
     if p.class=="DEATHKNIGHT" and item.meta.c==2 then
         for _,rule in ipairs(self.enchantInfo[item.enchant] or {}) do
             if rule.mask==32 and self:EnchantAllowed(rule,item,p,c) then protected=true end
@@ -105,6 +108,11 @@ function A:AdviceEnchantCandidates(item,p,c,slot)
     end
     if item.enchant~=0 and (not self.enchantInfo[item.enchant] or not next(actual)) then protected=true end
     if protected and not fix then return {item.enchant} end
+    local policy=self:AdvicePolicyEnchant(item,p,c,slot)
+    if policy then
+        local stats,rule=self:EnchantStats(policy,item,p,c)
+        if stats and rule and newEnchantAllowed(policy,rule,item,p,c) then return {policy} end
+    end
     local result=enchantPool(item,p,c);local seen=false
     for _,id in ipairs(result) do if id==item.enchant then seen=true end end
     if not seen then result[#result+1]=item.enchant end
@@ -138,7 +146,7 @@ function A:AdviseSlot(slot,c)
     -- Proc and movement enchants are legitimate choices; a flat-stat score
     -- cannot price them. Keep existing ones rather than inventing a replacement.
     local existingRules=self.enchantInfo[item.enchant]
-    local protected=item.enchant==3232 or item.enchant==3606 or item.enchant==3722 or item.enchant==3728 or item.enchant==3730
+    local protected=item.enchant==3232 or item.enchant==3606 or item.enchant==3722 or item.enchant==3728 or item.enchant==3730 or item.enchant==3859 or item.enchant==3604
     if p.class=="DEATHKNIGHT" and item.meta.c==2 then
         for _,rule in ipairs(existingRules or {}) do
             if rule.mask==32 and self:EnchantAllowed(rule,item,p,c) then protected=true;break end

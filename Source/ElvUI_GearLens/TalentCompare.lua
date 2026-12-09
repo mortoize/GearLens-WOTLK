@@ -23,7 +23,7 @@ function T:PinComparison(template)
     local ok,reason=self:Validate(template);if not ok then return nil,reason end
     local pet=template.kind=="pet"
     local key;if pet then key=self:PetKey() else key=select(2,UnitClass("player")) end
-    if template.key~=key then return nil,self:Text("Másik kaszt vagy petfa nem hasonlítható össze.","Cannot compare a different class or pet tree.") end
+    if template.key~=key then return nil,self:Text("Másik class vagy petfa nem hasonlítható össze.","Cannot compare a different class or pet tree.") end
     local group=pet and active(true) or (not self.pet and self.group or self.lastCharacterGroup) or active(false)
     if not pet and group>(GetNumTalentGroups and GetNumTalentGroups() or 1) then return nil,"Talent group is not unlocked" end
     local read,err=self:Read(pet,group);if not read then return nil,err end

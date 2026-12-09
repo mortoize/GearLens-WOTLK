@@ -7,6 +7,7 @@ Zárd be teljesen a WoW-ot. Az alábbi összes mappát közvetlenül az `Interfa
 Addonmappák:
 
 - `ElvUI_GearLens`
+- `ElvUI_GearLens_Documentation`
 
 Frissítés előtt bezárt kliens mellett mentsd a SavedVariables-fájlokat. A fő mentett változók: ElvUI_GearLensLanguage, ElvUI_GearLensTalents, ElvUI_GearLensPlans, ElvUI_GearLensTalentCompare. A modulmappák és beállítások megőrzendők; más játékos WTF-fájljaival ne írd felül őket.
 

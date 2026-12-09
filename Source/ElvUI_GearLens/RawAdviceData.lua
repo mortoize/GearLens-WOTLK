@@ -10,7 +10,7 @@ function A:RawAdviceIssueText(c)
     local out={}
     local labels={item="Tárgyadat nem olvasható",gem="Ismeretlen gemhatás",enchant="Ismeretlen enchant",
         ["socket-bonus"]="Socketbónusz nem olvasható",["socket-bonus-missing"]="Socketbónusz még hiányzik",
-        ["socket-layout"]="A foglalatok adatai még hiányosak",["tooltip-empty"]="Tárgyleírás még hiányzik"}
+        ["socket-layout"]="A foglalatok adatai még hiányosak",["tooltip-empty"]="Itemtooltip még hiányzik"}
     for _,issue in ipairs(c and c.enhancementIssues or {}) do
         local name=GetItemInfo(issue.link) or ("Slot "..issue.slot)
         out[#out+1]=name..": "..self.L(labels[issue.kind] or labels.item)..(issue.id and (" ("..issue.id..")") or "")

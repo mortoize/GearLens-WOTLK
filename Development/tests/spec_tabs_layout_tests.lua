@@ -47,7 +47,8 @@ for class,names in pairs(expected) do
 end
 GetTalentTabInfo=nativeInfo;ResetTalentClient("PRIEST",71,1);seed(holy,1);seed(disc,2);T:Live(false,1)
 for _,b in ipairs({f.group1,f.group2,f.mode,f.activate}) do
-    check(b.label.point[1]=="LEFT" and b.label.point[5]==0,"Label retains a font-dependent vertical offset")
+    local left,right=b.label.points.LEFT,b.label.points.RIGHT
+    check(left and right and left[2]==b and right[2]==b and left[5]==0 and right[5]==0 and left[4]>0 and right[4]<0,"Label is not bounded on both sides at the vertical center")
     check(b.label.height==24,"Button label height differs from button")
 end
 local first=f.trees[1].nodes[1];check(first.rank.point[1]=="BOTTOMRIGHT","Talent rank can overflow the icon bottom")

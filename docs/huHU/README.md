@@ -1,19 +1,19 @@
 # ElvUI_GearLens — Magyar
 
-> A `0.18.4-RC5` verzió dokumentációja (RC előkiadás).
+> A `0.18.5` verzió dokumentációja (stabil kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Első lépések](start.md)
 - [Talentek és glyphek](talents.md)
-- [Tárgytooltip és jelölések](tooltips.md)
-- [Shift és tárgycsere](shift.md)
+- [Itemtooltip és jelölések](tooltips.md)
+- [Shift és itemcsere](shift.md)
 - [A GearLensScore számítása](score.md)
 - [Inspect és adatállapot](inspect.md)
 - [Gear-ellenőrzés és tanácsok](audit.md)
 - [Csoportos upgrade-lista](loot.md)
 - [Beállítások és kompatibilitás](settings.md)
 - [Közös adatok és memória](architecture.md)
-- [Natív tárgymodell](native.md)
+- [Natív itemmodell](native.md)
 - [Eredeti GS és szintezés](legacy.md)
 - [Hibaelhárítás](trouble.md)
 - [Talent- és glyphösszevetés](comparison.md)

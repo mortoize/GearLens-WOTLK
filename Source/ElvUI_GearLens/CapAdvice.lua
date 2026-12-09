@@ -2,11 +2,10 @@ local _,A=...
 local min,max,ceil,floor,abs=math.min,math.max,math.ceil,math.floor,math.abs
 -- Advice has its own constraint model. The historical GLS model/anchors and
 -- InspectData metric signatures are intentionally independent of this planner.
-A.capAdviceVersion=1
+A.capAdviceVersion=2
 local arpProfiles={ARMS=true,FURY=true,COMBAT=true,SUB=true,BDPS=true,FDPS=true,MM=true,BM=true,CAT=true}
 local expertiseProfiles={ARMS=true,FURY=true,RET=true,ASSA=true,COMBAT=true,SUB=true,BDPS=true,FDPS=true,ENH=true,CAT=true}
 -- Reference rotation targets, not universal minimum haste for every caster.
-local hasteProfiles={DISC=true,HOLYPAL=true,RESTODR=true,BALANCE=true}
 local capStats={"hit","exp","arp","haste","def","res"}
 local statNames={hit="Hit rating",exp="Expertise rating",arp="Armor Penetration",haste="Haste rating"}
 local function tick() if A.TooltipWorkYield then A:TooltipWorkYield() end end
@@ -45,7 +44,7 @@ function A:CapAdviceKey(c)
         scalarKey(settings.advice),scalarKey(settings.qualities),tostring(c.professionsReported),tostring(c.raidSpellHit),tostring(c.raidHaste),tostring(c.heroicPresence),
         tostring(c.expertisePassive),tostring(c.baseDefenseSkill),tostring(c.targetLevel),tostring(c.adviceStance),
         tostring(c.battleStanceArpBonus),tostring(c.sealOfVengeance),tostring(c.unknownEffects),
-        tostring(c.estimatedEffects),tostring(c.unknownProfessions)}
+        tostring(c.estimatedEffects),tostring(c.unknownProfessions),tostring(c.adviceHealingOffset),tostring(c.adviceHealingInt)}
     for slot=1,18 do
         local a=c.actualItems[slot]
         if a then parts[#parts+1]=slot..":"..a.item.link..":"..a.item.enchant..":"..scalarKey(a.gems) end
@@ -94,22 +93,26 @@ function A:AdviceCaps(p,c)
     -- Live passive expertise is usable only for the same worn weapon/build.
     -- Ratings are recomputed below, so temporary rating procs cannot pay a floor.
     if not c.inspected and c.expertisePassive then expertise=c.expertisePassive end
-    local expNeed,weaponArp=0,nil
+    local expNeed,parryNeed,weaponArp=0,0,nil
     local weapons=0
     for _,slot in ipairs({16,17}) do
         local a=c.actualItems[slot];local item=a and a.item
         if item and item.meta.c==2 then
             weapons=weapons+1
             expNeed=max(expNeed,dodgeExpertise-expertise-dodgeReduction-self:RacialExpertise(c,item))
+            parryNeed=max(parryNeed,(delta>=3 and 56 or dodgeExpertise)-expertise-self:RacialExpertise(c,item))
             local bonus=0
             if item.meta.sub==4 or item.meta.sub==5 then bonus=3*rank(c,"maceSpecialization") end
             weaponArp=weaponArp and min(weaponArp,bonus) or bonus
         end
     end
-    if weapons==0 then expNeed=max(0,dodgeExpertise-expertise-dodgeReduction) end
+    if weapons==0 then
+        expNeed=max(0,dodgeExpertise-expertise-dodgeReduction)
+        parryNeed=max(0,(delta>=3 and 56 or dodgeExpertise)-expertise)
+    end
     arpBonus=arpBonus+(weaponArp or 0)
     local hasteMultiplier=raidHaste
-    if p.id=="DISC" then hasteMultiplier=hasteMultiplier*(1+.02*rank(c,"enlightenment"))*(1+.05*rank(c,"borrowedTime"))
+    if p.id=="DISC" then hasteMultiplier=hasteMultiplier*(1+.02*rank(c,"enlightenment"))*(self:AdviceHealingMode(p)=="DIRECT" and 1 or (1+.05*rank(c,"borrowedTime")))
     elseif p.id=="HOLYPAL" then hasteMultiplier=hasteMultiplier*(1+.03*rank(c,"judgementsOfThePure"))
     elseif p.id=="RESTODR" then hasteMultiplier=hasteMultiplier*(1+.02*rank(c,"giftOfTheEarthmother"))*(1+.01*rank(c,"celestialFocus"))
     elseif p.id=="BALANCE" then hasteMultiplier=hasteMultiplier*(1+.01*rank(c,"celestialFocus"))*(rank(c,"naturesGrace")>0 and 1.2 or 1) end
@@ -118,9 +121,9 @@ function A:AdviceCaps(p,c)
     local caps={melee=whole((physicalMiss-melee-presence)*r.meleeHit),
         spell=whole((spellMiss-spell-raid-presence)*r.spellHit),
         white=whole((physicalMiss+19-melee-presence)*r.meleeHit),
-        expertise=whole(max(0,expNeed)*r.exp),arp=whole((100-arpBonus)*r.arp),
+        expertise=whole(max(0,expNeed)*r.exp),parryExpertise=whole(max(0,parryNeed)*r.exp),arp=whole((100-arpBonus)*r.arp),
         haste=whole((1.5/hasteMultiplier-1)*100*r.haste),arpBonus=arpBonus,rating=r,
-        targetLevel=target,presence=presence,raidSpellHit=raid,raidHaste=raidHaste}
+        targetLevel=target,presence=presence,raidSpellHit=raid,raidHaste=raidHaste,hasteMultiplier=hasteMultiplier}
     return caps
 end
 
@@ -131,34 +134,10 @@ function A:AdviceCritRisk(s,p,c)
     local talent=p.id=="BEAR" and 2*rank(c,"survivalOfTheFittest") or 0
     return max(0,5+((c.targetLevel or c.level+3)*5-skill)*.04-(s.res or 0)/r.res-talent)
 end
-local function segmented(value,a,b,d)
-    local first=min(value,a);local second=max(0,min(value,b)-a)
-    return first+.65*second+.2*max(0,min(value,d or b)-b)
-end
 function A:AdviceFillValue(s,p,c,caps)
-    if p.role=="TANK" and c.level==80 then return self:TankMetrics(s,p,c).value/100,0 end
-    local value,primary=0,0
-    for stat,amount in pairs(s) do
-        local w=p.weights[stat] or 0
-        if stat=="mhdps" then w=p.weights.dps or 0 elseif stat=="ohdps" then w=(p.weights.dps or 0)*.5 end
-        if stat=="hit" then
-            if p.class=="ROGUE" or p.id=="ENH" or p.id=="FDPS" then amount=segmented(amount,min(caps.melee,caps.spell),max(caps.melee,caps.spell),caps.white)
-            elseif p.model.hit=="spell" then amount=min(amount,caps.spell)
-            elseif p.id=="FURY" then amount=min(amount,caps.melee)+.2*max(0,min(amount,caps.white)-caps.melee)
-            elseif p.id=="UH" then amount=min(amount,caps.melee)+.3*max(0,min(amount,caps.spell)-caps.melee)
-            else amount=min(amount,caps.melee) end
-        elseif stat=="exp" then amount=min(amount,caps.expertise)
-        elseif stat=="arp" then amount=min(amount,caps.arp)
-        elseif stat=="haste" and (p.id=="DISC" or p.id=="RESTODR") then amount=min(amount,caps.haste)+.3*max(0,amount-caps.haste)
-        elseif stat=="str" and p.id=="FURY" then w=w*(1+.04*rank(c,"improvedBerserkerStance")) end
-        if stat~="heal" and stat~="damage" and stat~="sp" then value=value+amount*w end
-    end
-    value=value+max(s.sp or 0,p.role=="HEAL" and (s.heal or 0) or (s.damage or 0))*(p.weights.sp or 0)
-    if p.class=="WARRIOR" or p.class=="DEATHKNIGHT" or p.id=="RET" then primary=s.str or 0
-    elseif p.class=="ROGUE" or p.class=="HUNTER" or p.id=="CAT" then primary=s.agi or 0
-    elseif p.id=="HOLYPAL" then primary=s.int or 0 else primary=s.sp or 0 end
-    return value,primary
+    return self:AdviceStatValue(s,p,c,caps)
 end
+
 local function metaValue(c,p,colors,headGems)
     local head=c.actualItems[1]
     if not head then return 1 end
@@ -332,7 +311,7 @@ end
 local function goalsFor(p,c,caps)
     local goals={}
     local function add(stat,need,unit,label,conditional)
-        if need>0 then goals[#goals+1]={stat=stat,need=need,unit=unit,label=label or statNames[stat],conditional=conditional} end
+        if need>0 then goals[#goals+1]={stat=stat,need=need,unit=unit,label=label or statNames[stat],conditional=conditional,kind=stat=="haste" and "soft" or "minimum"} end
     end
     if p.role=="DPS" then
         local hit=caps.melee
@@ -341,7 +320,7 @@ local function goalsFor(p,c,caps)
         add("hit",hit,20,"Hit rating")
         if expertiseProfiles[p.id] then add("exp",caps.expertise,20) end
     end
-    if hasteProfiles[p.id] and A:Settings().advice.hasteTargets~=false then
+    if A:AdviceUsesHasteTarget(p) and A:Settings().advice.hasteTargets~=false then
         add("haste",caps.haste,20,nil,"talent / raid haste")
     end
     return goals,add
@@ -404,7 +383,7 @@ function A:BuildCapAdvice(original)
         if canTry then
             local candidate=self:NewAdvicePlan(plan);candidate.capCaps=plan.capCaps
             local targets={};for i,g in ipairs(goals) do targets[i]=g end
-            targets[#targets+1]={stat="arp",need=amount,unit=20,label=statNames.arp}
+            targets[#targets+1]={stat="arp",need=amount,unit=20,label=statNames.arp,kind="hard"}
             local state,n=optimize(candidate,p,targets);rounds=rounds+n
             if state.gap<0.000001 and state.crit<=result.crit+0.000001 and state.meta>=result.meta then
                 hard={plan=candidate,goals=targets,result=state}
@@ -412,7 +391,7 @@ function A:BuildCapAdvice(original)
         end
         if hard then plan,goals,result=hard.plan,hard.goals,hard.result;strategy="arp-hard"
         elseif proc>0 and mode~="HARD" then
-            goals[#goals+1]={stat="arp",need=max(0,amount-proc),unit=20,label=statNames.arp,conditional="ArP proc",proc=proc}
+            goals[#goals+1]={stat="arp",need=max(0,amount-proc),unit=20,label=statNames.arp,conditional="ArP proc",proc=proc,kind="proc-soft"}
             result=optimize(plan,p,goals);strategy="arp-proc"
         end
     end
@@ -427,7 +406,7 @@ function A:BuildCapAdvice(original)
     end
     status.partial=original.unknownEffects or original.estimatedEffects or original.unknownProfessions or not plan.glyphsKnown and p.class=="PALADIN"
     status.conditional=status.partial or original.level<80 or strategy=="arp-proc" or plan.capCaps.raidSpellHit>0 or
-        plan.capCaps.presence>0 or (hasteProfiles[p.id] and self:Settings().advice.hasteTargets~=false)
+        plan.capCaps.presence>0 or (self:AdviceUsesHasteTarget(p) and self:Settings().advice.hasteTargets~=false)
     status.scenario={targetLevel=plan.capCaps.targetLevel,raidSpellHit=plan.capCaps.raidSpellHit,
         raidHaste=plan.capCaps.raidHaste,presence=plan.capCaps.presence}
     return plan,status
