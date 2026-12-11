@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.5",
-  "previous_version": "0.18.4-RC9",
+  "version": "0.18.6-RC1",
+  "previous_version": "0.18.5",
   "roots": [
     "ElvUI_GearLens",
     "ElvUI_GearLens_Documentation"
@@ -410,6 +410,12 @@
     ],
     [
       "Development/test_stat_valuation.py"
+    ],
+    [
+      "Development/test_group_ranking_inputs.py"
+    ],
+    [
+      "Development/test_group_ranking_slices.py"
     ]
   ],
   "ci_dependencies": [
@@ -428,7 +434,7 @@
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Reuses immutable ranking content inputs across timestamp-only replies and slices the unchanged member ranking calculation in its own bounded coroutine. GS/GLS formulas, current comparison freshness, native callbacks and error/ownership behavior remain intact. Host callback peaks are lower, with more modeled ticks and increased total wait/cost; native full latency and frame acceptance remain pending. RC release of the previously installed performance candidate PerformanceS43_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
   "previous_local_candidate": "0.18.4-RC9",
   "integration": {
     "required": true,

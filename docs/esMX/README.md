@@ -1,6 +1,6 @@
 # ElvUI_GearLens — Español (Latinoamérica)
 
-> Documentación de la versión `0.18.5` (versión estable).
+> Documentación de la versión `0.18.6-RC1` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Primer paso](start.md)

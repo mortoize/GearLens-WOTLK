@@ -396,6 +396,12 @@
     "docs/zhTW/trouble.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/group_ranking_fixture.py",
+    "Development/test_group_ranking_inputs.py",
+    "Development/tests/group_ranking_before.lua",
+    "Development/tests/group_context_key_before.lua",
+    "Development/test_group_ranking_slices.py",
+    "Development/tests/group_ranking_s42_before.lua"
   ]
 }

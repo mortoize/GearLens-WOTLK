@@ -1,6 +1,6 @@
 # ElvUI_GearLens — English
 
-> Documentation for version `0.18.5` (stable release).
+> Documentation for version `0.18.6-RC1` (RC prerelease).
 
 - [Installation and updates](installation.md)
 - [First steps](start.md)

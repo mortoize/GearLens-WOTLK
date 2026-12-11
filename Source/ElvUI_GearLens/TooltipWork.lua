@@ -254,8 +254,10 @@ local function encode(value)
     local rows={};for _,k in ipairs(keys) do rows[#rows+1]=encode(k)..'='..encode(value[k]) end
     return '{'..table.concat(rows,';')..'}'
 end
-function A:ContextInputKey(c)
-    if not c then return '' end
+-- The ranking consumer compares this same read-only input view structurally;
+-- existing advice/tooltip callers retain their exact encoded key.
+function A:ContextInputData(c)
+    if not c then return end
     local input={}
     for k,v in pairs(c) do
         if type(v)~='table' and type(v)~='function' and k~='revision' and k~='stamp' and
@@ -271,7 +273,11 @@ function A:ContextInputKey(c)
     end
     input.settings=self:Settings().advice
     input.modelSettings=self:Settings().model
-    return encode(input)
+    return input
+end
+function A:ContextInputKey(c)
+    local input=self:ContextInputData(c)
+    return input and encode(input) or ''
 end
 local retained,lastKey
 local refresh=A.RefreshContext

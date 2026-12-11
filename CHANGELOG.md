@@ -1,3 +1,7 @@
+## 0.18.6-RC1 - 2026-12-11
+
+Reuses immutable ranking content inputs across timestamp-only replies and slices the unchanged member ranking calculation in its own bounded coroutine. GS/GLS formulas, current comparison freshness, native callbacks and error/ownership behavior remain intact. Host callback peaks are lower, with more modeled ticks and increased total wait/cost; native full latency and frame acceptance remain pending. RC release of the previously installed performance candidate PerformanceS43_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
+
 ## 0.18.5 - 2026-12-09
 
 Stable release of the latest maintained 0.18.4-RC10 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
