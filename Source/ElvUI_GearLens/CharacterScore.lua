@@ -13,14 +13,14 @@ end
 function A:ClearCharacterScoreCache()
     self.characterScoreCache={};self.characterScoreOrder={}
 end
-local function remember(self,id,key,result)
+local function remember(self,id,key,result,displayOnly)
     if not self.characterScoreCache then self:ClearCharacterScoreCache() end
     local cache,order=self.characterScoreCache,self.characterScoreOrder
     if not cache[id] then
         if #order>=128 then cache[table.remove(order,1)]=nil end
         order[#order+1]=id
     end
-    cache[id]={key=key,result=result,retryAt=result.partial and clock()+2 or nil}
+    cache[id]={key=key,result=result,displayOnly=displayOnly,retryAt=result.partial and clock()+2 or nil}
 end
 
 -- Score actual equipment, never the prepared/optimized item-tooltip values.
@@ -49,6 +49,9 @@ function A:CharacterScore(key)
     if not I then return nil,"M",A.L("betöltés...") end
     local r,state=I:GetCharacter(key)
     if not r then return nil,"M",A.L("betöltés...") end
+    if r.captureVerified==false or (I.captureEvidenceVersion==1 and (type(I.IsCaptureVerified)~="function" or not I:IsCaptureVerified(r))) then
+        return nil,state,A.L("betöltés...")
+    end
     local signature,snapshot=self:CharacterScoreSignature(r)
     local previous=I:GetMetric(key,provider)
     if previous and not previous.partial and previous.version==self.characterFormulaVersion and previous.signature==signature and self.byID[previous.profile] then
@@ -61,7 +64,7 @@ function A:CharacterScore(key)
     if cached and cached.key==input and (not cached.retryAt or clock()<cached.retryAt) then
         local result={};for field,value in pairs(cached.result) do result[field]=value end
         result.signature=signature;result.snapshot=snapshot;result.stamp=r.stamp
-        I:SetMetric(key,provider,result)
+        if not cached.displayOnly then I:SetMetric(key,provider,result) end
         return result,state
     end
     local function missing(why)
@@ -90,7 +93,9 @@ function A:CharacterScore(key)
     if not c.unknownEnhancements and not c.unknownProfessions then
         remember(self,id,input,result);I:SetMetric(key,provider,result)
     else
-        if cached then cached.key=nil end
+        -- Reuse the partial label briefly; it remains ineligible for shared
+        -- metrics and native notes. Input/model/profession changes rekey it.
+        remember(self,id,input,result,true)
         if previous and I.ClearMetric then I:ClearMetric(key,provider) end
     end
     return result,state

@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dGearLens|r - Documentation
-## Version: 0.18.6-RC1
+## Version: 0.18.8-RC3
 ## Dependencies: ElvUI_GearLens
 ## LoadOnDemand: 1
 GuideData.lua

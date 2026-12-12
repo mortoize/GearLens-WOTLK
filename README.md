@@ -14,7 +14,7 @@
 
 **Turn observed equipment, talents and goals into readable gear audits and upgrade comparisons.**
 
-[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.6-RC1/GearLens-WOTLK-0.18.6-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.8-RC3/GearLens-WOTLK-0.18.8-RC3.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -45,9 +45,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [GearLens-WOTLK-0.18.6-RC1.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.6-RC1/GearLens-WOTLK-0.18.6-RC1.zip)
+**Download the installable RC ZIP:** [GearLens-WOTLK-0.18.6-RC1.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.8-RC3/GearLens-WOTLK-0.18.8-RC3.zip)
 
-Current candidate: **0.18.6-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.6-RC1). GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current candidate: **0.18.8-RC3** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.8-RC3). GitHub's automatic **Source code (zip)** archive is the development checkout.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

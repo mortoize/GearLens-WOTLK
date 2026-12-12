@@ -4,6 +4,12 @@ from pathlib import Path
 from group_ranking_fixture import game,socketed
 
 class GroupRankingInputTests(unittest.TestCase):
+    def test_inventory_pending_event_cancels_previously_verified_ranking(self):
+        v=game();v.execute('''
+          Seed(4);local rank=FinishRank();assert(#rank.rows==4)
+          I:Emit('GEAR_PENDING','Member2')
+          assert(A.groupRank==nil,'Pending native equipment retained the published ranking')
+        ''')
     def test_context_input_key_refactor_preserves_exact_original_bytes(self):
         frozen=(Path(__file__).parent/'tests/group_context_key_before.lua').read_text('utf-8-sig')
         for complex_gear in (False,True):

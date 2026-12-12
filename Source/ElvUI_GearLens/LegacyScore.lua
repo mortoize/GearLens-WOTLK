@@ -66,6 +66,7 @@ function A:LegacyCharacterScore(key)
     if not I then return end
     local record=I:GetCharacter(key)
     if not record then return end
+    if record.captureVerified==false or (I.captureEvidenceVersion==1 and (type(I.IsCaptureVerified)~="function" or not I:IsCaptureVerified(record))) then return end
     local previous=I:GetMetric(key,"GearScore")
     if previous and previous.version==1 and previous.signature=="GearScoreLite-3x04" then return previous.value end
     local value=self:LegacyOutfitScore(record)

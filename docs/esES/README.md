@@ -1,6 +1,6 @@
 # ElvUI_GearLens — Español (España)
 
-> Documentación de la versión `0.18.6-RC1` (versión preliminar RC).
+> Documentación de la versión `0.18.8-RC3` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Primer paso](start.md)

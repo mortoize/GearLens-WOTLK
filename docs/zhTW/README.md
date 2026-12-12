@@ -1,6 +1,6 @@
 # ElvUI_GearLens — 繁體中文
 
-> 版本 `0.18.6-RC1` 文件（RC 預先發行版本）。
+> 版本 `0.18.8-RC3` 文件（RC 預先發行版本）。
 
 - [安裝和更新](installation.md)
 - [第一步](start.md)

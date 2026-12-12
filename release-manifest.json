@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.6-RC1",
-  "previous_version": "0.18.5",
+  "version": "0.18.8-RC3",
+  "previous_version": "0.18.6-RC1",
   "roots": [
     "ElvUI_GearLens",
     "ElvUI_GearLens_Documentation"
@@ -416,6 +416,12 @@
     ],
     [
       "Development/test_group_ranking_slices.py"
+    ],
+    [
+      "Development/test_capture_quality.py"
+    ],
+    [
+      "Development/test_partial_score_cache.py"
     ]
   ],
   "ci_dependencies": [
@@ -434,8 +440,8 @@
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Reuses immutable ranking content inputs across timestamp-only replies and slices the unchanged member ranking calculation in its own bounded coroutine. GS/GLS formulas, current comparison freshness, native callbacks and error/ownership behavior remain intact. Host callback peaks are lower, with more modeled ticks and increased total wait/cost; native full latency and frame acceptance remain pending. RC release of the previously installed performance candidate PerformanceS43_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
-  "previous_local_candidate": "0.18.4-RC9",
+  "release_notes": "Requires verified native capture before GS/GLS calculation and compatibility exports, preventing incomplete/transmog inputs from becoming certain low scores. Reuses retained verified outsider scores without another inspect. Reuses uncertain partial GLS labels briefly for display only, without publishing shared metrics or native-note evidence. Input/profession/quality changes and expiry revalidate the result. GS/GLS formulas are unchanged. RC of the installed 2026-12-12 repairs. Portable Lua 5.1 product and actual-installer integration checks are required; native mouseover/server/FPS/raid/combat/taint acceptance remains pending. No new native performance claim.",
+  "previous_local_candidate": "0.18.8-RC2",
   "integration": {
     "required": true,
     "suite": "Development/release_integration.py",

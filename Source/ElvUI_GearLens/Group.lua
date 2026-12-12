@@ -2,7 +2,7 @@ local _,A=...
 local E=ElvUI and ElvUI[1]
 -- Ranking owns its content snapshot. InspectData's revision still describes
 -- every native commit, including timestamp/freshness-only notifications.
-local rankFields={"guid","name","class","level","race","faction","activeGroup","pointsText","ranks","gear","specIndex","gearComplete","talentsComplete"}
+local rankFields={"guid","name","class","level","race","faction","activeGroup","pointsText","ranks","gear","specIndex","gearComplete","talentsComplete","captureVerified","captureGeneration"}
 local function plain(t) return type(t)=="table" and getmetatable(t)==nil end
 local function scalar(v)
     local k=type(v)
@@ -160,6 +160,7 @@ function A:InitializeGroup()
             not (GameTooltip and GameTooltip.gearLensScoreGUID==id) then return end
         if (event=="UPDATE" or event=="PROFESSIONS") and id and not owner.inspect.RegisterMetricProvider then owner:PublishSharedScores(id) end
         owner.group=owner.inspect:GetGroup()
+        if event=="GEAR_PENDING" and owner.group and owner.group.members[id] then owner:ReleaseGroupRanking() end
         local rank=owner.groupRank
         if rank and owner:SameGroupRankingInputs(rank.inputs,nil,true) then
             owner:RefreshGroupRankingState()
@@ -196,6 +197,7 @@ function A:InitializeGroup()
 end
 function A:RankMember(item,r)
     local s=r.data;if not s then return end
+    if s.captureVerified==false or (self.inspect.captureEvidenceVersion==1 and (type(self.inspect.IsCaptureVerified)~="function" or not self.inspect:IsCaptureVerified(s))) then return nil,"data" end
     local c=r.self and self.context or self:ContextFromRecord(s);local p=c and self.byID[c.activeProfile]
     if not p or c.unknownEnhancements then return nil,"data" end
     if not self:Eligible(item,p,c) then return end

@@ -14,8 +14,11 @@ local function getScore(name,unit)
     local key=unit or name or "player"
     if key==UnitName("player") then key="player" end
     local r,state=I:GetCharacter(key)
-    if state~="U" and UnitGUID and UnitGUID(key) and key~="player" then I:Request(key,true) end
+    local retained=r and I.recentForeignVersion==1 and type(I.RecentRecord)=="function" and
+        I:RecentRecord(r.guid)==r and type(I.IsCaptureVerified)=="function" and I:IsCaptureVerified(r)
+    if state~="U" and not retained and UnitGUID and UnitGUID(key) and key~="player" then I:Request(key,true) end
     if not r then return 0,0 end
+    if r.captureVerified==false or (I.captureEvidenceVersion==1 and (type(I.IsCaptureVerified)~="function" or not I:IsCaptureVerified(r))) then return 0,0 end
     local value,level=A:LegacyOutfitScore(r)
     return value or 0,level or 0
 end

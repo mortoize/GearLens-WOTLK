@@ -37,3 +37,15 @@ PerformanceS42 B19: `python -X utf8 -B Development/test_group_ranking_inputs.py`
 S42 refinement: ContextInputData exposes the identical internal semantic input view used by ContextInputKey; the original six-decimal encoded key and nil return are compared byte-for-byte with a frozen owned body. Ranking keeps a bounded private structural copy (group40, flat maps128entries, gem maps32, mathematical input depth16/8192fields); unsupported inputs use original callback/revision fallback. Native revisions are freshness hints after a full content check, never the mathematical key. Every observer callback and final publication forces full validation; finished-result reuse validates current context/candidate. In-flight polling checks current owners, native candidate metadata identity and advice/model settings without repeatedly traversing the entire outfit;1000polls have a Lua-instruction budget and still produce the complete expected rows. Candidate/context changes during pending work remain uncommitted at the full final check. The original unconditional and full-scan-every-poll experiments and their cost evidence remain historical local artifacts.
 
 PerformanceS43 B19: `python -X utf8 -B Development/test_group_ranking_slices.py` selects the exact source/ZIP through the existing GEARLENS_GROUP_TEST_SOURCE/GEARLENS_GROUP_TEST_ARCHIVE interface and compares with the frozen owned S42 Group.lua. The actual entire RankMember, including final Score/Usefulness, runs inside a member-owned coroutine and existing comparison batch only around resume; no active batch escapes a native callback or overwrites a different owner. Public RankMember and unknown-wrapper/missing-clock/capability paths remain synchronous with original args/returns. Native callback pcall, current C/U during suspended final Score, every-slice timestamp progress,33current profiles, context/candidate/record/calculation/query-owner changes, cancellation/GC, error identity/once-only reporting and recovery are exercised. Math/query function identities join the private RAM input snapshot; no native metadata is cached and no SV/protocol/GS/GLS formula changes. Each member commits only after completion, with current native state; whole-rank final input validation and sort remain. One-ms comparison deadline is soft: native reads/one operation/ContextFromRecord/final validation/sort/render are not preemptible, and total work/frames can increase. Host callback/whole-job/heap/tick measurements and native StabilityMonitor CPU/frame/heap/latency/raid/combat/taint acceptance remain separate.
+
+## Raid repair regression (2026-12-12)
+
+`python -X utf8 -B Development/test_capture_quality.py`
+
+
+## Tooltip repair (2026-12-12)
+
+Reuse partial score labels briefly without publishing uncertain metrics; preserve native quality and actual score formulas.
+
+`python -X utf8 -B Development/test_partial_score_cache.py`
+

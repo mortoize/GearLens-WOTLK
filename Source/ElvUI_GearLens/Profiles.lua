@@ -1,5 +1,5 @@
 local _, A = ...
-A.version = "0.18.6-RC1"
+A.version = "0.18.8-RC3"
 A.displayName = "|cff76b8e7Mortoize's|r |cffd7b56dGearLens|r"
 A.profiles, A.byClass, A.byID = {}, {}, {}
 

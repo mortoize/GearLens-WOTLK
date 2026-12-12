@@ -1,3 +1,19 @@
+## 0.18.8-RC3 - 2026-12-12
+
+Requires verified native capture before GS/GLS calculation and compatibility exports, preventing incomplete/transmog inputs from becoming certain low scores. Reuses retained verified outsider scores without another inspect. Reuses uncertain partial GLS labels briefly for display only, without publishing shared metrics or native-note evidence. Input/profession/quality changes and expiry revalidate the result. GS/GLS formulas are unchanged. RC of the installed 2026-12-12 repairs. Portable Lua 5.1 product and actual-installer integration checks are required; native mouseover/server/FPS/raid/combat/taint acceptance remains pending. No new native performance claim.
+
+## 0.18.8-RC2 (2026-12-12, local candidate)
+
+The GearScore compatibility API also reuses verified retained foreign snapshots without issuing another inspect.
+
+## 0.18.8-RC1 (2026-12-12, local candidate)
+
+Reuse partial score labels briefly without publishing uncertain metrics; preserve native quality and actual score formulas.
+
+## 0.18.7-RC1 (2026-12-12, local candidate)
+
+GS/GLS providers, compatibility tuple and group ranking reject unconfirmed native appearance input.
+
 ## 0.18.6-RC1 - 2026-12-11
 
 Reuses immutable ranking content inputs across timestamp-only replies and slices the unchanged member ranking calculation in its own bounded coroutine. GS/GLS formulas, current comparison freshness, native callbacks and error/ownership behavior remain intact. Host callback peaks are lower, with more modeled ticks and increased total wait/cost; native full latency and frame acceptance remain pending. RC release of the previously installed performance candidate PerformanceS43_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.

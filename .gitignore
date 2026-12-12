@@ -431,3 +431,7 @@
 # Portable B19 consumer-owned ranking coroutine.
 !Development/test_group_ranking_slices.py
 !Development/tests/group_ranking_s42_before.lua
+
+!Development/test_capture_quality.py
+
+!Development/test_partial_score_cache.py
