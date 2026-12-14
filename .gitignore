@@ -435,3 +435,7 @@
 !Development/test_capture_quality.py
 
 !Development/test_partial_score_cache.py
+
+# Mandatory shared Lua 5.1/LuaJIT compatibility checks.
+!/Development/lua_compat.py
+!/Development/test_lua_compat.py
