@@ -1,6 +1,6 @@
 # ElvUI_GearLens
 
-> Documentation for version `0.18.8-RC3` (RC prerelease).
+> Documentation for version `0.18.8-RC4` (RC prerelease).
 
 ## Support development
 

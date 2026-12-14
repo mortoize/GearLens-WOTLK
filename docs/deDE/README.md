@@ -1,6 +1,6 @@
 # ElvUI_GearLens — Deutsch
 
-> Dokumentation für Version `0.18.8-RC3` (RC-Vorabversion).
+> Dokumentation für Version `0.18.8-RC4` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Erste Schritte](start.md)

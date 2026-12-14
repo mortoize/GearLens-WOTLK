@@ -1,3 +1,7 @@
+## 0.18.8-RC4 - 2026-12-14
+
+Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.
+
 ## 0.18.8-RC3 - 2026-12-12
 
 Requires verified native capture before GS/GLS calculation and compatibility exports, preventing incomplete/transmog inputs from becoming certain low scores. Reuses retained verified outsider scores without another inspect. Reuses uncertain partial GLS labels briefly for display only, without publishing shared metrics or native-note evidence. Input/profession/quality changes and expiry revalidate the result. GS/GLS formulas are unchanged. RC of the installed 2026-12-12 repairs. Portable Lua 5.1 product and actual-installer integration checks are required; native mouseover/server/FPS/raid/combat/taint acceptance remains pending. No new native performance claim.
