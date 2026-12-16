@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.9-RC2",
-  "previous_version": "0.18.8-RC4",
+  "version": "0.18.10-RC1",
+  "previous_version": "0.18.9-RC2",
   "roots": [
     "ElvUI_GearLens",
     "ElvUI_GearLens_Documentation"
@@ -316,7 +316,8 @@
     "ElvUI_GearLens/docs/zhTW/tooltips.md": "docs/zhTW/tooltips.md",
     "ElvUI_GearLens/docs/zhTW/trouble.md": "docs/zhTW/trouble.md",
     "ElvUI_GearLens_Documentation/ElvUI_GearLens_Documentation.toc": "Source/ElvUI_GearLens_Documentation/ElvUI_GearLens_Documentation.toc",
-    "ElvUI_GearLens_Documentation/GuideData.lua": "Source/ElvUI_GearLens_Documentation/GuideData.lua"
+    "ElvUI_GearLens_Documentation/GuideData.lua": "Source/ElvUI_GearLens_Documentation/GuideData.lua",
+    "ElvUI_GearLens/COMPATIBILITY.md": "COMPATIBILITY.md"
   },
   "tests": [
     [
@@ -434,6 +435,9 @@
     ],
     [
       "Development/test_reference_kernel.py"
+    ],
+    [
+      "Development/elvui7_gate.py"
     ]
   ],
   "ci_dependencies": [
@@ -446,13 +450,18 @@
       "repository": "mortoize/GuildDKP-WOTLK",
       "directory": "ElvUI_GuildDKP",
       "commit": "51f36511299e04d4ce639d985a2d61b373fab189"
+    },
+    {
+      "repository": "mortoize/ElvUI",
+      "commit": "52afcbcd0429596157ebaeb90d04e7b1916e48c0",
+      "directory": "_ElvUI7"
     }
   ],
   "dependency_addons": [
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Caches decoded reference ceilings by immutable content in bounded session memory. Identical scoring on Lua 5.1 and LuaJIT; no GS/GLS formula or settings migration. Installer links and accepted-state documentation refreshed.",
+  "release_notes": "ElvUI7 cohort compatibility: idempotent native options entry and native widget adapters; reviewed owner boundaries retained. See COMPATIBILITY.md. Native acceptance pending.",
   "previous_local_candidate": "0.18.8-RC2",
   "integration": {
     "required": true,
@@ -461,5 +470,11 @@
     "architecture": "Development/integration-architecture.json",
     "selection": "candidate_contracts",
     "schema": 2
+  },
+  "compatibility": {
+    "cohort": "2026.12.16-Mortoize-ElvUI7-RC1",
+    "elvui_api": 1,
+    "elvui_native_version": "7.01",
+    "source_commit": "4f7e28a5a26c5f462e64d339c493cc5fa8229e87"
   }
 }

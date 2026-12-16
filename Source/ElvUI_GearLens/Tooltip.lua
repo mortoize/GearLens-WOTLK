@@ -873,7 +873,7 @@ function M:Initialize()
     if A.InitializeAdvice then A:InitializeAdvice() end
     A:InitializeGroup();A:InitializePanel();A:InitializeCharacterScore()
     A:InitializeTalents()
-    if IsAddOnLoaded and IsAddOnLoaded("ElvUI_OptionsUI") then A:InsertOptions() end
+    if IsAddOnLoaded and IsAddOnLoaded("ElvUI_Options") then A:InsertOptions() end
     if E.UpdateAll then hooksecurefunc(E,"UpdateAll",function() A:ApplySettings() end) end
     local events=CreateFrame("Frame")
     A.events=events
@@ -888,7 +888,7 @@ function M:Initialize()
             A:HookScoreInspect()
             A:HookEnhancedCharacterScore()
             A:InstallGSCompatibility()
-            if unit=="ElvUI_OptionsUI" then A:InsertOptions() end
+            if unit=="ElvUI_Options" then A:InsertOptions() end
             return
         end
         if event=="MODIFIER_STATE_CHANGED" then scheduleInspectRefresh() end

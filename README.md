@@ -16,7 +16,7 @@
 
 **Turn observed equipment, talents and goals into readable gear audits and upgrade comparisons.**
 
-[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.9-RC2/GearLens-WOTLK-0.18.9-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.10-RC1/GearLens-WOTLK-0.18.9-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -98,3 +98,5 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+ElvUI7 feature candidate: see [required versions and upgrade/downgrade instructions](COMPATIBILITY.md). Native acceptance is pending.

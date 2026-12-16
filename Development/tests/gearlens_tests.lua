@@ -181,7 +181,7 @@ check(A.events.events.PLAYER_EQUIPMENT_CHANGED and A.events.events.SKILL_LINES_C
 -- Options are built only when ElvUI's configuration addon is loaded.
 local E=ElvUI[1]
 check(not E.Options.args.gearLens,"options not allocated at login")
-A.events:Fire("OnEvent","ADDON_LOADED","ElvUI_OptionsUI")
+A.events:Fire("OnEvent","ADDON_LOADED","ElvUI_Options")
 local options=E.Options.args.gearLens
 check(options and options.args.classes.args.PRIEST,"ElvUI options integration")
 local originalOptions=options;A:InsertOptions();check(E.Options.args.gearLens==originalOptions,"options reused")

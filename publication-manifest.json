@@ -10,6 +10,7 @@
     ".github/workflows/release.yml",
     ".gitignore",
     "CHANGELOG.md",
+    "COMPATIBILITY.md",
     "CONTRIBUTING.md",
     "Development/Fixtures/advice_reference.json",
     "Development/Fixtures/advice_sim_baselines.json",
@@ -408,6 +409,7 @@
     "docs/zhTW/trouble.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/elvui7_gate.py"
   ]
 }

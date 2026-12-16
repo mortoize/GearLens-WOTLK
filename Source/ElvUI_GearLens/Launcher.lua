@@ -20,7 +20,7 @@ function A:OpenLayoutOptions()
     self:InsertOptions()
     local dialog=E.Libs and E.Libs.AceConfigDialog
     if not dialog or not E.Options or not E.Options.args.gearLens then return end
-    if not dialog.OpenFrames or not dialog.OpenFrames.ElvUI then E:ToggleOptionsUI() end
+    if not dialog.OpenFrames or not dialog.OpenFrames.ElvUI then E:MortoizeOpenOptions() end
     dialog:SelectGroup("ElvUI","gearLens","layout")
 end
 function A:LauncherClick(button)

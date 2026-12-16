@@ -14,10 +14,10 @@ function A:OpenElvUIHelp()
         return false
     end
     local dialog=E.Libs and E.Libs.AceConfigDialog
-    -- ToggleOptionsUI loads ElvUI_OptionsUI on demand. Repeating /glhelp must
+    -- MortoizeOpenOptions loads ElvUI_Options on demand. Repeating /glhelp must
     -- select the page, never toggle an already open options window closed.
     if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then
-        if E.ToggleOptionsUI then E:ToggleOptionsUI() end
+        if E.MortoizeOpenOptions then E:MortoizeOpenOptions() end
     end
     self:InsertOptions()
     dialog=E.Libs and E.Libs.AceConfigDialog

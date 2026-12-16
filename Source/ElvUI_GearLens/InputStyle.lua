@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local _,A=...
 local E=ElvUI[1]
 local inputs=setmetatable({},{__mode="k"})
@@ -98,7 +103,7 @@ function A:InputControl()
     local kind="GearLensInput"
     if not gui:GetWidgetVersion(kind) then
         gui:RegisterWidgetType(kind,function()
-            local w=gui:Create("EditBox");w.type=kind
+            local w=gui:Create(MortoizeNativeWidget(gui,"EditBox"));w.type=kind
             local edit=w.editbox;local acquire,release,disable,parent=w.OnAcquire,w.OnRelease,w.SetDisabled,w.SetParent
             local owner=function() return w.gearLensLease and not w.gearLensDisabled end
             w.OnAcquire=function(self)
