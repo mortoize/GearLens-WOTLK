@@ -1,5 +1,7 @@
 <div align="center">
 
+**Fejlesztési jelölt: 0.18.9-RC1**, játékbeli elfogadásra vár. A referenciaértékek korlátos RAM-cache-ben, egyszer feldolgozva kerülnek használatba. A GS/GLS képlet és a beállítások formátuma azonos marad. A LuaJIT a táblás számutat közvetlenül tudja optimalizálni; FFI nem szükséges ehhez a változáshoz.
+
 # Mortoize's GearLens
 
 [![CI](https://github.com/mortoize/GearLens-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/GearLens-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/GearLens-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/GearLens-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)

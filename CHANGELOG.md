@@ -237,3 +237,8 @@ Moved existing development tests and helpers beside Source, retained compatibili
 ## 0.18.0-beta5 — 2026-11-30
 
 Collection audit repairs and install-only runtime packaging. Data ownership and prior archives preserved; see the collection repair report for exact behavior and verification.
+
+
+## 0.18.9-RC1 (development candidate)
+
+Caches decoded reference ceilings by immutable content in bounded session memory. Identical scoring on Lua 5.1 and LuaJIT; no GS/GLS formula or settings migration. Native client acceptance pending.

@@ -4,9 +4,31 @@ local abs=math.abs
 local rankSlots={[1]=1,[2]=2,[3]=3,[16]=4,[5]=5,[20]=5,[9]=6,[10]=7,[6]=8,[7]=9,[8]=10,
     [11]=11,[12]=12,[13]=13,[17]=13,[21]=13,[14]=14,[22]=14,[23]=14,[15]=15,[25]=15,[26]=15,[28]=15}
 function A:RankSlot(item) return rankSlots[item.meta.inv] end
+-- Immutable packed strings are content keys: replacing the table or a profile
+-- value cannot leave a stale scale. Bounded session cache; never SavedVariables.
+local scaleCache,scaleKeys,scaleNext={},{},1
+local function ceilingFor(packed,wanted)
+    local values=scaleCache[packed]
+    if not values then
+        values={};local index=0
+        for value in packed:gmatch("[^,]+") do
+            index=index+1;values[index]=tonumber(value) or 0
+            if index==15 then break end
+        end
+        local old=scaleKeys[scaleNext];if old then scaleCache[old]=nil end
+        scaleKeys[scaleNext]=packed;scaleCache[packed]=values;scaleNext=scaleNext%64+1
+    end
+    return values[wanted] or 0
+end
 function A:Usefulness(item,p,score)
     local wanted=self:RankSlot(item);local packed=(self.referenceScales or {})[p.id]
     if not packed or not wanted then return 0 end
+    if type(packed)=="string" and #packed<=1024 and type(wanted)=="number"
+        and wanted>=1 and wanted<=15 and wanted%1==0 then
+        local ceiling=ceilingFor(packed,wanted)
+        return ceiling>0 and math.min(1,math.max(0,score)/ceiling) or 0
+    end
+    -- Preserve extension hooks/unsupported shapes through the original parser.
     local index=0
     for value in packed:gmatch("[^,]+") do
         index=index+1

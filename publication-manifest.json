@@ -25,6 +25,7 @@
     "Development/integration_contracts.py",
     "Development/lazy_localization.py",
     "Development/localization.py",
+    "Development/lua_compat.py",
     "Development/native-model-fixtures/Data.lua",
     "Development/native-model-fixtures/ItemStore.lua",
     "Development/publication.py",
@@ -39,8 +40,10 @@
     "Development/test_lazy_documentation.py",
     "Development/test_locale_options.py",
     "Development/test_localization.py",
+    "Development/test_lua_compat.py",
     "Development/test_partial_score_cache.py",
     "Development/test_publication.py",
+    "Development/test_reference_kernel.py",
     "Development/test_release_integration_gate.py",
     "Development/test_role_projection.py",
     "Development/test_stat_valuation.py",
@@ -94,6 +97,7 @@
     "Development/tests/test_gearlens.py",
     "Development/tests/tooltip_lifecycle_setup.lua",
     "Development/tests/tooltip_lifecycle_tests.lua",
+    "Development/tests/usefulness_before.lua",
     "Development/tests/wow335_mock.lua",
     "EXTERNAL_TEST_DATA.json",
     "LICENSE",
@@ -404,8 +408,6 @@
     "docs/zhTW/trouble.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/lua_compat.py",
-    "Development/test_lua_compat.py"
+    "requirements-ci.txt"
   ]
 }
