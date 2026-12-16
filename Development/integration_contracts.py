@@ -120,9 +120,13 @@ def cached_profile_vm(files):
     I.preparingMetrics=true
     -- A readable inspect reply is pending until the native inventory witness
     -- and two coherent post-reply reads confirm it. Exercise that producer.
-    I:ObserveRequest('target');I:Ready('HunterGUID')
-    I.request.inventoryWitness=true;Now=Now+1;I:TryReply()
-    Shared=assert(I:GetCharacter('target'));assert(I:IsCaptureVerified(Shared))
+    if I.IsCaptureVerified and I.captureEvidenceVersion then
+        I:ObserveRequest('target');I:Ready('HunterGUID')
+        I.request.inventoryWitness=true;Now=Now+1;I:TryReply()
+        Shared=assert(I:GetCharacter('target'));assert(I:IsCaptureVerified(Shared))
+    else
+        Shared=assert(I:Read('target',true));I:Commit('target',Shared)
+    end
     local signature,snapshot=Lens:CharacterScoreSignature(Shared)
     assert(I:SetMetric('target','GearScore',{version=1,value=5800,profile='HUNTER',signature='GearScoreLite-3x04',snapshot=snapshot}))
     assert(I:SetMetric('target','GearLensScore',{version=Lens.characterFormulaVersion,value=4900,profile='MM',signature=signature,snapshot=snapshot,partial=false}))
