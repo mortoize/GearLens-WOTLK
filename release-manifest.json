@@ -1,7 +1,7 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.9-RC1",
+  "version": "0.18.9-RC2",
   "previous_version": "0.18.8-RC4",
   "roots": [
     "ElvUI_GearLens",
@@ -452,7 +452,7 @@
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Caches decoded reference ceilings by immutable content in bounded session memory. Identical scoring on Lua 5.1 and LuaJIT; no GS/GLS formula or settings migration.",
+  "release_notes": "Caches decoded reference ceilings by immutable content in bounded session memory. Identical scoring on Lua 5.1 and LuaJIT; no GS/GLS formula or settings migration. Installer links and accepted-state documentation refreshed.",
   "previous_local_candidate": "0.18.8-RC2",
   "integration": {
     "required": true,

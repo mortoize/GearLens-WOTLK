@@ -242,3 +242,8 @@ Collection audit repairs and install-only runtime packaging. Data ownership and 
 ## 0.18.9-RC1 (development candidate)
 
 Caches decoded reference ceilings by immutable content in bounded session memory. Identical scoring on Lua 5.1 and LuaJIT; no GS/GLS formula or settings migration. Native client acceptance pending.
+
+
+## 0.18.9-RC2
+
+Accepted first-pass Lua 5.1/LuaJIT behavior is unchanged. Refresh installer download links and accepted-state release metadata; previous immutable RC package is retained.
