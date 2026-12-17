@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local function __m(value) local L=_G["ElvUI_GearLens_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI[1]
@@ -21,7 +30,7 @@ function A:OpenLayoutOptions()
     local dialog=E.Libs and E.Libs.AceConfigDialog
     if not dialog or not E.Options or not E.Options.args.gearLens then return end
     if not dialog.OpenFrames or not dialog.OpenFrames.ElvUI then E:MortoizeOpenOptions() end
-    dialog:SelectGroup("ElvUI","gearLens","layout")
+    MortoizeSelectGroup(dialog, "ElvUI","gearLens","layout")
 end
 function A:LauncherClick(button)
     local shift=IsShiftKeyDown and IsShiftKeyDown();local ctrl=IsControlKeyDown and IsControlKeyDown();local alt=IsAltKeyDown and IsAltKeyDown()

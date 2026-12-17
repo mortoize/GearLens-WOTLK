@@ -20,6 +20,7 @@
     "Development/IntegrationFixtures/integration_whisper335.lua",
     "Development/IntegrationPatches/CellPullInteger.json",
     "Development/build_advice_reference.py",
+    "Development/elvui7_gate.py",
     "Development/group_ranking_fixture.py",
     "Development/integration-architecture.json",
     "Development/integration-lock.json",
@@ -36,6 +37,7 @@
     "Development/test_capture_quality.py",
     "Development/test_design_identity.py",
     "Development/test_display_labels.py",
+    "Development/test_ec_navigation.py",
     "Development/test_group_ranking_inputs.py",
     "Development/test_group_ranking_slices.py",
     "Development/test_lazy_documentation.py",
@@ -409,7 +411,6 @@
     "docs/zhTW/trouble.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/elvui7_gate.py"
+    "requirements-ci.txt"
   ]
 }

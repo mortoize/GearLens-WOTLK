@@ -1,3 +1,5 @@
+> Current development candidate: `0.18.11-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+
 <div align="center">
 
 **Fejlesztési jelölt: 0.18.9-RC1**, játékbeli elfogadásra vár. A referenciaértékek korlátos RAM-cache-ben, egyszer feldolgozva kerülnek használatba. A GS/GLS képlet és a beállítások formátuma azonos marad. A LuaJIT a táblás számutat közvetlenül tudja optimalizálni; FFI nem szükséges ehhez a változáshoz.

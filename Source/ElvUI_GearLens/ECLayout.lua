@@ -79,6 +79,7 @@ function A:FrameConfiguration(root)
         group={type="execute",order=3,width="double",name=caption("Group gear audit (/glraid)","Csoport felszerelés-ellenőrzése (/glraid)"),func=function()A:OpenPanel();A:PresentAudit()end},
         help={type="execute",order=4,width="double",name=caption("Help (/glhelp)","Súgó (/glhelp)"),func=function()A.OpenHelp("start")end},
     })
+    p.overview.inline=false
     pull(p.character,"sectionPlan","Enhancement plan","Felszerelési terv",{"panel","profile","help","advice"},1)
     pull(p.character,"sectionTargets","Recommendation targets","Ajánlási célok",{"arpMode","hasteTargets"},2)
     pull(p.character,"sectionRaid","Raid assumptions","Raidfeltételezések",{"raidSpellHit","raidHaste","heroicPresence"},3)

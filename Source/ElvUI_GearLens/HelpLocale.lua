@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local _, A = ...
 if not A then return end
 local E = ElvUI[1]
@@ -279,7 +288,7 @@ local function navigate(id)
     helpState.topic=id
     local dialog=E.Libs and E.Libs.AceConfigDialog
     if dialog and dialog.SelectGroup and dialog.OpenFrames and dialog.OpenFrames.ElvUI then
-        dialog:SelectGroup("ElvUI","gearLens","offlineHelp",A.HelpTopic())
+        MortoizeSelectGroup(dialog, "ElvUI","gearLens","offlineHelp",A.HelpTopic())
     end
 end
 function A.OpenHelp(topic)

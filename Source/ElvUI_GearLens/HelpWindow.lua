@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local _,A=...
 local E=ElvUI and ElvUI[1]
 -- GearLens help belongs to its ElvUI options page. Leave another addon's
@@ -22,7 +31,7 @@ function A:OpenElvUIHelp()
     self:InsertOptions()
     dialog=E.Libs and E.Libs.AceConfigDialog
     if dialog and dialog.SelectGroup then
-        dialog:SelectGroup("ElvUI","gearLens","offlineHelp",self.HelpTopic());return true
+        MortoizeSelectGroup(dialog, "ElvUI","gearLens","offlineHelp",self.HelpTopic());return true
     end
     return false
 end
