@@ -1,5 +1,10 @@
 ## 0.18.11-RC1 - 2026-12-17
 
+## 0.18.13-RC1 — 2026-12-26
+
+- Recover only recognized legacy Talent UI saved tables while preserving the original data. Add bounded local allocation diagnostics and context/preview/CVar guards; never retry or reset talents automatically.
+- Actual source/installer transition tests run on Lua 5.1 and LuaJIT. Native gameplay acceptance remains separate.
+
 ## 0.18.12-RC1 — 2026-12-26
 
 - Repair audited Hungarian authoring text; preserve original English game names, technical tokens and user/native data.

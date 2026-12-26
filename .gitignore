@@ -449,3 +449,5 @@
 !/Development/hungarian_review.py
 !/Development/test_hungarian_review.py
 !/docs/hungarian-review.json
+
+!/Development/test_talent_recovery.py

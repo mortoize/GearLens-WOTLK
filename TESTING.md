@@ -58,3 +58,7 @@ Required compiler compatibility: the exact installer payload and inline XML scri
 ## Hungarian localization review — 2026-12-26
 
 Run `python -X utf8 -B -m unittest discover -s Development -p test_hungarian_review.py`. Both Lua 5.1 and LuaJIT backends are mandatory. The tests execute actual locale selection and presentation functions; native rendering/raid acceptance remains separate. Set `HU_LOCALIZATION_ARCHIVE` to the actual installer ZIP to verify its locale code against the reviewed source oracle. The compiler validates `docs/hungarian-review.json` before generating output; stale cache values and excluded data/native-alias bindings fail closed. Update reviewed values only after source, meaning and call-site review, never by copying a failing catalog into the oracle.
+
+## Support and Talent recovery — 2026-12-26
+
+Run `python -X utf8 -B Development/test_talent_recovery.py`. Both Lua 5.1 and LuaJIT are mandatory; the test loads the actual TOC. `GEARLENS_TALENT_TEST_ARCHIVE` selects exact installer bytes. The recognized legacy fixture is synthetic; raw SavedVariables stay private. Recovery, unknown/future-data preservation, distinct request/failure/observed confirmation, preview/context drift, CVar restoration and the copy-only diagnostics dialog are covered. Native UI/font/caret/combat/server acceptance is separate from these isolated host checks.

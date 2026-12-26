@@ -31,6 +31,116 @@
       "huHU": "Nincs találat",
       "audit_id": "same_cause_control",
       "category": "source_pair_recovery"
+    },
+    "TALENT_FIX_20261226_4AB1E429": {
+      "enUS": "Native Talent data could not be read. Details: /glt diagnostics.",
+      "huHU": "A natív Talent-adatok nem olvashatók. Részletek: /glt diagnostics.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": [
+        "/glt diagnostics"
+      ]
+    },
+    "TALENT_FIX_20261226_1A9F63F3": {
+      "enUS": "The template belongs to a different Class or pet tree.",
+      "huHU": "A sablon másik Classhoz vagy petfához tartozik.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_FBFBAD49": {
+      "enUS": "Talent template validation failed. Details: /glt diagnostics.",
+      "huHU": "A Talent-sablon ellenőrzése sikertelen. Részletek: /glt diagnostics.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": [
+        "/glt diagnostics"
+      ]
+    },
+    "TALENT_FIX_20261226_4F438FA9": {
+      "enUS": "There are not enough unspent Talent points.",
+      "huHU": "Nincs elég szabad Talent-pont.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_A6381FC9": {
+      "enUS": "Learn or discard the existing preview first.",
+      "huHU": "Előbb tanuld meg vagy vesd el a meglévő előnézetet.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_656C4463": {
+      "enUS": "The preview changed; review it again.",
+      "huHU": "Az előnézet megváltozott; ellenőrizd újra.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_44BDE788": {
+      "enUS": "The native Talent learning API is unavailable.",
+      "huHU": "A natív Talent-tanulás API-ja nem érhető el.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_AEAF7067": {
+      "enUS": "The character, pet or active Talent group changed. Check the live allocation.",
+      "huHU": "A karakter, a pet vagy az aktív Talent-csoport megváltozott. Ellenőrizd a valós kiosztást.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_A874581B": {
+      "enUS": "The client did not enable Talent preview.",
+      "huHU": "A kliens nem kapcsolta be a Talent-előnézetet.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_6B9B8513": {
+      "enUS": "The client rejected Talent preview. Details: /glt diagnostics.",
+      "huHU": "A kliens nem fogadta el a Talent-előnézetet. Részletek: /glt diagnostics.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": [
+        "/glt diagnostics"
+      ]
+    },
+    "TALENT_FIX_20261226_0D038F0A": {
+      "enUS": "The allocation cannot be staged with these Talent prerequisites.",
+      "huHU": "A Talent-előzmények alapján a kiosztás nem készíthető elő.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_E0459BD9": {
+      "enUS": "The native Talent operation failed. Details: /glt diagnostics.",
+      "huHU": "A natív Talent-művelet hibával leállt. Részletek: /glt diagnostics.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": [
+        "/glt diagnostics"
+      ]
+    },
+    "TALENT_FIX_20261226_4FC0DE7D": {
+      "enUS": "Learning was requested, but the preview setting was not restored. Check the live allocation and preview setting.",
+      "huHU": "A tanulási kérés elküldve, de az előnézet kapcsolója nem állt vissza. Ellenőrizd a valós kiosztást és a kapcsolót.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_9182B2F9": {
+      "enUS": "The Talent allocation matches. Check the preview setting separately.",
+      "huHU": "A Talent-kiosztás megegyezik. Az előnézet kapcsolóját külön ellenőrizd.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_45710984": {
+      "enUS": "The personal Talent template library was recovered. Previous data was preserved.",
+      "huHU": "A saját Talent-sablonok könyvtára helyreállt. A korábbi adatok megmaradtak.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_FC666910": {
+      "enUS": "Talent learning diagnostics",
+      "huHU": "Talent-tanulás diagnosztikája",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
+    },
+    "TALENT_FIX_20261226_A0568AF6": {
+      "enUS": "Ctrl+A / Ctrl+C to copy. Last allocation learning attempt.",
+      "huHU": "Ctrl+A / Ctrl+C: másolás. Legutóbbi tanulási kísérlet.",
+      "category": "talent_recovery_and_diagnostics",
+      "verbatim_tokens": []
     }
   },
   "excluded_source_literals": {

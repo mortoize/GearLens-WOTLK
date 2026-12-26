@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.12-RC1",
-  "previous_version": "0.18.11-RC1",
+  "version": "0.18.13-RC1",
+  "previous_version": "0.18.12-RC1",
   "roots": [
     "ElvUI_GearLens",
     "ElvUI_GearLens_Documentation"
@@ -456,6 +456,9 @@
       "Development",
       "-p",
       "test_hungarian_review.py"
+    ],
+    [
+      "Development/test_talent_recovery.py"
     ]
   ],
   "ci_dependencies": [
@@ -479,7 +482,7 @@
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Hungarian localization repair: reviewed authored labels, original English game names, accurate operations and permissions. Adds regression checks for actual Lua 5.1/LuaJIT locale routes and, where applicable, rejected stale translation/extraction inputs. Native client rendering and live raid/server acceptance remain separate.",
+  "release_notes": "Recover only recognized legacy Talent UI saved tables while preserving the original data. Add bounded local allocation diagnostics and context/preview/CVar guards; never retry or reset talents automatically. Native client/raid/server acceptance remains separate.",
   "previous_local_candidate": "0.18.8-RC2",
   "integration": {
     "required": true,

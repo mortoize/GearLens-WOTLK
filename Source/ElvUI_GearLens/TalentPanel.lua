@@ -139,11 +139,13 @@ function T:Dialog(mode,payload)
             local template,err=T:Decode(d.box:GetText());if not template then T:Message(err);return end
             T:SelectTemplate(template);d:Hide()
         end)
-        text(d,150,352,540,self:Text("Ctrl+A / Ctrl+C: másolás. A teljes kód a leírást és a glypheket is tartalmazza.","Ctrl+A / Ctrl+C to copy. The full code includes the description and glyphs."))
+        d.copyHint=text(d,150,352,540,self:Text("Ctrl+A / Ctrl+C: másolás. A teljes kód a leírást és a glypheket is tartalmazza.","Ctrl+A / Ctrl+C to copy. The full code includes the description and glyphs."))
         A:RegisterEscapeFrame(d)
     end
-    local d=self.dialog;d.title:SetText(mode=="export" and self:Text("Teljes sablonexport","Complete template export") or self:Text("Sablon importálása","Import template"))
-    d.box:SetText(payload or "");setVisible(d.accept,mode~="export");A:FitWindow(d,720,390);d:Show();d.box:SetFocus();d.box:HighlightText()
+    local d=self.dialog
+    d.title:SetText(mode=="diagnostics" and self:Text("Talent-tanulás diagnosztikája","Talent learning diagnostics") or mode=="export" and self:Text("Teljes sablonexport","Complete template export") or self:Text("Sablon importálása","Import template"))
+    d.copyHint:SetText(mode=="diagnostics" and self:Text("Ctrl+A / Ctrl+C: másolás. Legutóbbi tanulási kísérlet.","Ctrl+A / Ctrl+C to copy. Last allocation learning attempt.") or self:Text("Ctrl+A / Ctrl+C: másolás. A teljes kód a leírást és a glypheket is tartalmazza.","Ctrl+A / Ctrl+C to copy. The full code includes the description and glyphs."))
+    d.box:SetText(payload or "");setVisible(d.accept,mode=="import");A:FitWindow(d,720,390);d:Show();d.box:SetFocus();d.box:HighlightText()
 end
 function T:Export()
     local template=self.edit or self:Read(self.pet,self.group)
@@ -387,7 +389,7 @@ function T:Refresh()
     f.description:SetText(displayed and safe(self.edit and self.edit.description or self:Text("A valós talentek határozzák meg a felszerelés értékelését. A sablon és a még meg nem tanult preview külön terv.","Equipment evaluation uses learned talents. Templates and unlearned previews are separate plans.")) or "")
     if comparison then f.description:SetText(self:TemplateStatus(target).." · "..safe(target.description)) end
     if not displayed then f.context:SetText(self:Text("Talentadatok nem érhetők el","Talent data unavailable")) end
-    f.status:SetText(safe(self.message or err or (read and read.learningBlocked) or ""))
+    f.status:SetText(safe(self.message or err or (read and read.learningBlocked) or self.storageNotice or ""))
     local definitions=displayed and self.trees[displayed.key] or {}
     for tab,tree in ipairs(f.trees) do
         local definition=definitions[tab];tree.title:SetText(definition and (definition.name.." · "..A:ColorText("blue",tostring(totals[tab] or 0)..(comparison and totals[tab]~=comparison.targetTotals[tab] and (" -> "..comparison.targetTotals[tab]) or ""))) or "")
@@ -465,7 +467,10 @@ function T:InstallRoutes()
 end
 function A:InitializeTalents()
     if T.initialized then return end;T.initialized=true
-    SLASH_GEARENS_TALENTS1="/gltalents";SLASH_GEARENS_TALENTS2="/glt";SlashCmdList.GEARENS_TALENTS=function() T:Toggle() end
+    SLASH_GEARENS_TALENTS1="/gltalents";SLASH_GEARENS_TALENTS2="/glt"
+    SlashCmdList.GEARENS_TALENTS=function(message)
+        if tostring(message or ""):match("^%s*(.-)%s*$"):lower()=="diagnostics" then T:Dialog("diagnostics",T:LearningDiagnostics()) else T:Toggle() end
+    end
     -- FrameXML owns this global. Reassigning even the same table taints the
     -- lookup used by unrelated native confirmations (including EndRefund).
     local dialogs=StaticPopupDialogs

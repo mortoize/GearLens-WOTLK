@@ -53,6 +53,7 @@
     "Development/test_role_projection.py",
     "Development/test_stat_valuation.py",
     "Development/test_talent_export_bounds.py",
+    "Development/test_talent_recovery.py",
     "Development/test_terminology_layout.py",
     "Development/tests/accessory_native_tests.lua",
     "Development/tests/advice_tooltip_tests.lua",

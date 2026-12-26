@@ -10,3 +10,9 @@ A pontozás a megfigyelt talent/glyph állapotot használja. A sablon és a prev
 
 
 Az aktív textbox tartós kék keretet és natív villogó kurzort kap. Másik mezőre kattintva, tiltáskor, elrejtéskor vagy a dialógus bezárásakor az eredeti keret áll vissza. A név-, leírás-, import/export-mező és minden súgókereső azonos fókuszszabályt használ. A mozgató koordinátamezői csak kijelölt GearLens mozgatónál kapják ezt a stílust.
+
+## Helyreállítás és tanulási diagnosztika
+
+A régi Talent-felületből származó, egyértelműen felismert mentett táblából egyszeri helyreállítással érvényes saját könyvtár készül. A teljes eredeti tábla megmarad a könyvtár helyreállítási rekordjában. Csak az érvényes, egyedileg azonosított saját sablon kerül vissza saját bejegyzésként; a gyorsítótárazott referenciák nem válnak saját sablonná. A már érvényes könyvtár és az ismeretlen/jövőbeli séma változatlan. A helyreállított account-könyvtárat a normál kilépés vagy reload menti; az addonfrissítés nem szerkeszti közvetlenül a WTF-fájljaidat.
+
+A sablont a Megtanulom alkalmazza. Eltérő megtanult kiosztásnál továbbra is a normál Talent-reset szükséges; nincs automatikus reset vagy újrapróbálkozás. A sikertelen művelet GLT-kódot ad. A `/glt diagnostics` a legutóbbi kiosztástanulási kísérlet másolható, helyi jelentését nyitja meg; ha elérhető, benne az első érintett Talent eredeti neve és a várt/megfigyelt rang. Karakter-GUID és saját sablonnév nincs benne, és nem küld el semmit. Az elküldött kérés csak a valóban megtanult rangok egyezése után sikeres. Visszaállítási figyelmeztetésnél az előnézet kapcsolóját is ellenőrizd. A jelentés reloadig marad a memóriában.
