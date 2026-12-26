@@ -1,4 +1,4 @@
-> Development candidate: `0.18.13-RC1` (not yet published). Recover only recognized legacy Talent UI saved tables while preserving the original data. Add bounded local allocation diagnostics and context/preview/CVar guards; never retry or reset talents automatically.
+> Release candidate: `0.18.13-RC1`. Recover only recognized legacy Talent UI saved tables while preserving the original data. Add bounded local allocation diagnostics and context/preview/CVar guards; never retry or reset talents automatically.
 
 <div align="center">
 
