@@ -54,3 +54,7 @@ Required compiler compatibility: the exact installer payload and inline XML scri
 
 
 0.18.9-RC1: `python -B Development/test_reference_kernel.py` compares the actual installer kernel with the frozen previous implementation on real Lua 5.1 and LuaJIT 2.1. Kernel timing is a host microbenchmark, not a raid/FPS claim.
+
+## Hungarian localization review — 2026-12-26
+
+Run `python -X utf8 -B -m unittest discover -s Development -p test_hungarian_review.py`. Both Lua 5.1 and LuaJIT backends are mandatory. The tests execute actual locale selection and presentation functions; native rendering/raid acceptance remains separate. Set `HU_LOCALIZATION_ARCHIVE` to the actual installer ZIP to verify its locale code against the reviewed source oracle. The compiler validates `docs/hungarian-review.json` before generating output; stale cache values and excluded data/native-alias bindings fail closed. Update reviewed values only after source, meaning and call-site review, never by copying a failing catalog into the oracle.

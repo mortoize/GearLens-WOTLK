@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "DEFENSE_SKILL_70EBBB25": {
+      "enUS": "Defense skill",
+      "huHU": "Defense skill",
+      "audit_id": "HU-132",
+      "category": "protected_name_or_term"
+    },
+    "ITEM_24573557": {
+      "enUS": "Item ",
+      "huHU": "Item ",
+      "audit_id": "HU-133",
+      "category": "protected_name_or_term"
+    },
+    "ITEM_77AACB59": {
+      "enUS": "item:",
+      "huHU": "item:",
+      "audit_id": "HU-134",
+      "category": "protected_name_or_term"
+    },
+    "DESCRIPTION_C9046F7A": {
+      "enUS": "Starter/general Fury Raid Build with Rampage and Piercing Howl; check shout and Raid Buff coverage. Rank allocation and major Glyphs come from the earlier guide. Adjust the minor Glyph set to your task.",
+      "huHU": "Kezdő/általános Fury raidkiosztás Rampage-dzsel és Piercing Howllal; a shout és raidbuff lefedettségét ellenőrizd. A rangkiosztás és a major glyphek a korábbi útmutatóból származnak. A megadott minor készlet módosítható a saját feladatod szerint.",
+      "audit_id": "HU-276",
+      "category": "source_pair_corruption"
+    },
+    "NORESULTS_86AC49AA": {
+      "enUS": "No results",
+      "huHU": "Nincs találat",
+      "audit_id": "same_cause_control",
+      "category": "source_pair_recovery"
+    }
+  },
+  "excluded_source_literals": {
+    "description": "data_key",
+    "noResults": "data_key"
+  },
+  "native_aliases": []
+}

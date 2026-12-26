@@ -1,4 +1,4 @@
-> Current development candidate: `0.18.11-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+> Current release candidate: `0.18.12-RC1`. Hungarian localization repaired and checked in Lua 5.1 and LuaJIT. Native rendering and live raid/server acceptance remain separate.
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 **Turn observed equipment, talents and goals into readable gear audits and upgrade comparisons.**
 
-[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.10-RC1/GearLens-WOTLK-0.18.9-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.12-RC1/GearLens-WOTLK-0.18.12-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -49,7 +49,7 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [GearLens-WOTLK-0.18.9-RC2.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.9-RC2/GearLens-WOTLK-0.18.9-RC2.zip)
+**Download the installable RC ZIP:** [GearLens-WOTLK-0.18.9-RC2.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.12-RC1/GearLens-WOTLK-0.18.12-RC1.zip)
 
 Current candidate: **0.18.8-RC4** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.9-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
