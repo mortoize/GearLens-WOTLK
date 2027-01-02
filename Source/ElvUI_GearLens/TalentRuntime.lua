@@ -136,12 +136,25 @@ function T:SetMode(enabled)
     end
     SetCVar("previewTalents",enabled and "1" or "0");return true
 end
+-- Native glyph metadata is independent of spending talent points.
+local function allocation(t)
+    return {key=t.key,kind=t.kind,ranks=t.ranks,glyphs={}}
+end
+local function identity(pet,group)
+    return tostring(UnitGUID(pet and "pet" or "player"))..":"..tostring(group)
+end
+function T:PendingLearning(pet,group)
+    return self.unconfirmed and self.unconfirmed[identity(pet,group)]
+end
 function T:LiveClick(tab,index,delta)
     local read,err=self:Guard(self.pet,self.group or active(self.pet));if not read then return nil,err end
     local preview=self:Mode()
     if read.pending and not preview then return nil,"Pending preview points: Learn or Discard first" end
     if not preview and delta<0 then return nil,self:Text("Megtanult pont csak talentreset után vehető vissza.","Learned points require a talent reset.") end
-    local target=self:Copy(preview and read.preview or read)
+    local target=self:Copy(allocation(preview and read.preview or read))
+    if self:PendingLearning(self.pet,read.group) then
+        return nil,self:Text("Ellenőrizd a megtanult pontokat, majd zárd le a függő kérést.","Review learned ranks and clear the pending request first.")
+    end
     if delta<0 and target.ranks[tab][index]<=read.ranks[tab][index] then return nil,"Learned points require a talent reset" end
     local ok,reason=self:Change(target,tab,index,delta,read.budget);if not ok then return nil,reason end
     ok,reason=self:NativePrereqs(read,tab,index,target.ranks);if not ok then return nil,reason end
@@ -159,7 +172,12 @@ function T:LiveClick(tab,index,delta)
 end
 function T:Discard()
     local read,err=self:Guard(self.pet,self.group or active(self.pet));if not read then return nil,err end
-    ResetGroupPreviewTalentPoints(self.pet,read.group);return true
+    if read.pending then ResetGroupPreviewTalentPoints(self.pet,read.group) end
+    local actual,reason=self:Read(self.pet,read.group)
+    if not actual or actual.pending then return nil,reason or "Preview still pending" end
+    if self.unconfirmed then self.unconfirmed[identity(self.pet,read.group)]=nil end
+    self.message=nil;self.displayedPreview=nil
+    return true
 end
 -- One native preview transaction. Restore the user's CVar on every exit,
 -- including errors, and never claim completion before observed ranks match.
@@ -174,12 +192,20 @@ function T:Commit(template,pet,group,existingPreview)
     end
     local record=self.lastLearning;record.key=read.key;record.budget=read.budget;record.unspent=read.unspent
     if type(template)~="table" or template.key~=read.key then return self:LearningFailure("WRONG_TREE",self:Text("A sablon másik Classhoz vagy petfához tartozik.","The template belongs to a different Class or pet tree.")) end
-    local ok,reason=self:Validate(template)
+    if existingPreview and (template.guid and template.guid~=UnitGUID(pet and "pet" or "player") or template.group and template.group~=group) then
+        return self:LearningFailure("CONTEXT_CHANGED",self:Text("Másik karakter, pet vagy talentcsoport aktív.","Character, pet or talent group changed."))
+    end
+    local outstanding=self:PendingLearning(pet,group)
+    if outstanding then
+        self.lastLearning=outstanding.diagnostic or self.lastLearning
+        return nil,self:Text("A korábbi kérés még nincs visszaigazolva. Ellenőrizd a megtanult pontokat.","Previous request unconfirmed. Review learned ranks."),"UNCONFIRMED"
+    end
+    local ok,reason=self:Validate(allocation(template))
     if not ok then return self:LearningFailure("INVALID_TEMPLATE",self:Text("A Talent-sablon ellenőrzése sikertelen. Részletek: /glt diagnostics.","Talent template validation failed. Details: /glt diagnostics."),{error=reason}) end
     record.targetPoints=self:Total(template.ranks)
     if record.targetPoints>read.budget then return self:LearningFailure("POINTS",self:Text("Nincs elég szabad Talent-pont.","There are not enough unspent Talent points.")) end
     if read.pending and not existingPreview then return self:LearningFailure("PENDING_PREVIEW",self:Text("Előbb tanuld meg vagy vesd el a meglévő előnézetet.","Learn or discard the existing preview first."),self:LearningDifference(read,read,true)) end
-    if existingPreview and not same(template.ranks,read.preview.ranks) then return self:LearningFailure("PREVIEW_CHANGED",self:Text("Az előnézet megváltozott; ellenőrizd újra.","The preview changed; review it again.")) end
+    if existingPreview and (not read.pending or not same(template.ranks,read.preview.ranks)) then return self:LearningFailure("PREVIEW_CHANGED",self:Text("Az előnézet megváltozott; ellenőrizd újra.","The preview changed; review it again.")) end
     local additions=0
     for t,row in ipairs(template.ranks) do for i,n in ipairs(row) do
         if read.ranks[t][i]>n then return self:LearningFailure("RESET_REQUIRED",self:Text("Ez a kiosztás talentresetet igényel.","This allocation requires a talent reset."),self:LearningNode(template,read,t,i)) end
@@ -205,7 +231,7 @@ function T:Commit(template,pet,group,existingPreview)
     local completed,failure=pcall(function()
         if not contextValid() then stop("CONTEXT_CHANGED",self:Text("A karakter, a pet vagy az aktív Talent-csoport megváltozott. Ellenőrizd a valós kiosztást.","The character, pet or active Talent group changed. Check the live allocation.")) end
         record.phase="preview_mode"
-        SetCVar("previewTalents","1")
+        if not self:Mode() then SetCVar("previewTalents","1") end
         if not self:Mode() then stop("MODE_REJECTED",self:Text("A kliens nem kapcsolta be a Talent-előnézetet.","The client did not enable Talent preview.")) end
         if not existingPreview then
             record.phase="staging"
@@ -242,7 +268,7 @@ function T:Commit(template,pet,group,existingPreview)
         LearnPreviewTalents(pet)
     end)
     local restored,restoreError=pcall(function()
-        SetCVar("previewTalents",old)
+        if tostring(GetCVar("previewTalents"))~=tostring(old) then SetCVar("previewTalents",old) end
         if tostring(GetCVar("previewTalents"))~=tostring(old) then error("previewTalents was not restored",0) end
     end)
     record.cvarRestored=restored
@@ -260,9 +286,41 @@ function T:Commit(template,pet,group,existingPreview)
     record.code="REQUESTED";record.phase="awaiting_confirmation"
     return true,self:Text("Tanulás elküldve; kliens-visszaigazolásra várunk.","Learning requested; awaiting client confirmation.")
 end
+function T:WatchLateLearning()
+    for id,waiting in pairs(self.unconfirmed or {}) do
+        if waiting.polls>0 and identity(waiting.pet,waiting.group)==id and active(waiting.pet)==waiting.group then return true end
+    end
+    return false
+end
 function T:CheckTransaction(elapsed)
-    local tx=self.transaction;if not tx then return end
+    local tx=self.transaction
+    if not tx then
+        -- A late update may confirm the original request, never re-send it.
+        if not self.unconfirmed or not next(self.unconfirmed) then return end
+        self.latePoll=(self.latePoll or 0)+(elapsed or 0)
+        if elapsed and elapsed>0 and self.latePoll<.5 then return end
+        self.latePoll=0
+        for id,waiting in pairs(self.unconfirmed) do
+            if identity(waiting.pet,waiting.group)==id and active(waiting.pet)==waiting.group then
+                local actual=self:Read(waiting.pet,waiting.group)
+                if elapsed and elapsed>0 then waiting.polls=math.max(0,(waiting.polls or 0)-1) end
+                if actual and actual.key==waiting.key and same(actual.ranks,waiting.ranks) then
+                    self.unconfirmed[id]=nil
+                    if waiting.diagnostic then
+                        self.lastLearning=waiting.diagnostic
+                        waiting.diagnostic.code="CONFIRMED";waiting.diagnostic.phase="late_confirmation"
+                    end
+                    if self.group==waiting.group and (not not self.pet)==(not not waiting.pet) then
+                        self:Message(self:Text("A kliens utólag visszaigazolta a talentpontokat.","Talent ranks confirmed after a delay."))
+                    end
+                end
+            end
+        end
+        return
+    end
     tx.elapsed=tx.elapsed+(elapsed or 0)
+    if elapsed and elapsed>0 and tx.elapsed<(tx.nextCheck or 0) and tx.elapsed<8 then return end
+    tx.nextCheck=tx.elapsed+.1
     local read=self:Read(tx.pet,tx.group)
     if tx.diagnostic then tx.diagnostic.elapsed=tx.elapsed end
     if read and read.key==tx.key and active(tx.pet)==tx.group and UnitGUID(tx.pet and "pet" or "player")==tx.guid and same(read.ranks,tx.ranks) then
@@ -274,9 +332,14 @@ function T:CheckTransaction(elapsed)
     elseif tx.elapsed>=8 then
         if tx.diagnostic then
             self.lastLearning=tx.diagnostic;tx.diagnostic.code="TIMEOUT";tx.diagnostic.phase="unconfirmed"
-            for key,value in pairs(self:LearningDifference({key=tx.key,ranks=tx.ranks},read,false)) do tx.diagnostic[key]=value end
+            if read and read.key==tx.key and UnitGUID(tx.pet and "pet" or "player")==tx.guid then
+                for key,value in pairs(self:LearningDifference({key=tx.key,ranks=tx.ranks},read,false)) do tx.diagnostic[key]=value end
+            end
         end
-        self.transaction=nil;self:Message(self:Text("Nincs teljes visszaigazolás. Ellenőrizd a valós kiosztást; nincs automatikus újrapróbálkozás.","Learning was not fully confirmed. Check the live allocation; no automatic retry."))
+        self.unconfirmed=self.unconfirmed or {}
+        tx.polls=44
+        self.unconfirmed[tostring(tx.guid)..":"..tx.group]=tx
+        self.transaction=nil;self:Message(self:Text("Nincs teljes visszaigazolás. Ellenőrizd a valós kiosztást. A kérés lezárása elveti a maradék előnézetet.","Learning was not fully confirmed. Review learned ranks. Clearing the request discards remaining preview points."))
     end
 end
 function T:Activate()

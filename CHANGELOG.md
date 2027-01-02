@@ -1,3 +1,7 @@
+## 0.18.14-RC1 — 2027-01-02
+
+- Separate learned ranks from planned points. Check the displayed preview before learning, prevent duplicate submissions and recognize delayed confirmations. Unknown glyphs no longer block manual talent learning.
+
 ## 0.18.11-RC1 - 2026-12-17
 
 ## 0.18.13-RC1 — 2026-12-26

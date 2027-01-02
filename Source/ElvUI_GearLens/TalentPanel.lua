@@ -122,7 +122,8 @@ function T:Learn()
         local ok,reason=self:Commit(self.edit,pet,group,false);self:Message(reason or (ok and self:Text("Tanulás folyamatban…","Learning…") or "Cannot learn"))
     else
         local read,err=self:Read(self.pet,self.group);if not read then self:Message(err);return end
-        local ok,reason=self:Commit(read.preview,self.pet,self.group,true);self:Message(reason or (ok and "Learning…" or "Cannot learn"))
+        local shown=self.displayedPreview or read.preview
+        local ok,reason=self:Commit(shown,self.pet,self.group,true);self:Message(reason or (ok and "Learning…" or "Cannot learn"))
     end
 end
 function T:Dialog(mode,payload)
@@ -304,6 +305,15 @@ function T:CreatePanel()
                     GameTooltip:AddLine(T:Text("Tervezett rang: ","Planned rank: ")..(self.rankValue or 0).."/"..self.node.max,A.uiColors.blue[1],A.uiColors.blue[2],A.uiColors.blue[3])
                     if #self.node.spells<rank then GameTooltip:AddLine(T:Text("A spell leírása az ismert alacsonyabb rangot mutatja.","The spell description shows the known lower rank."),.8,.8,.8,true) end
                 end
+                if read and not self.comparison then
+                    local learned=read.ranks[self.tab][self.index]
+                    local preview=read.preview.ranks[self.tab][self.index]
+                    local waiting=T:PendingLearning(T.pet,read.group)
+                    GameTooltip:AddLine(T:Text("Megtanult: ","Learned: ")..learned.."/"..self.node.max,.4,1,.6)
+                    if waiting and waiting.key==read.key then
+                        GameTooltip:AddLine(T:Text("Kért rang: ","Requested rank: ")..waiting.ranks[self.tab][self.index],1,.5,.5)
+                    elseif preview>learned then GameTooltip:AddLine(T:Text("Előnézet: ","Preview: ")..preview,1,.8,.2) end
+                end
                 if self.comparison then
                     local c=self.comparison
                     GameTooltip:AddLine(T:Text("Megtanult: ","Learned: ")..c.current.."/"..self.node.max,.85,.88,.92)
@@ -361,13 +371,23 @@ function T:Refresh()
     local target=not self.edit and self:ComparisonTarget(read)
     local comparison=target and self:Compare(read,target);self.comparison=comparison
     local displayed=self.edit or (read and (comparison and read or read.preview))
+    local waiting=read and not self.edit and self:PendingLearning(self.pet,read.group)
+    local sending=read and not self.edit and self.transaction and self.transaction.group==read.group
+        and self.transaction.key==read.key and self.transaction.guid==UnitGUID(self.pet and "pet" or "player")
+    self.displayedPreview=nil
+    if read and not self.edit and not comparison then
+        self.displayedPreview={key=read.key,kind=read.kind,group=read.group,guid=UnitGUID(self.pet and "pet" or "player"),
+            ranks=self:Copy(read.preview.ranks),glyphs={}}
+        if waiting then displayed=read end
+    end
     f.mode.label:SetText(self:Mode() and self:Text("Előnézet: BE","Preview: ON") or self:Text("Azonnali tanulás","Learn immediately"))
     self:RefreshGroupTabs()
     enable(f.pet,petKey~=nil)
     enable(f.activate,not self.edit and not self.pet and self.group~=active(false) and not self.transaction)
     enable(f.save,self.edit~=nil);enable(f.copy,self.edit~=nil);enable(f.delete,self.editID~=nil)
-    enable(f.discard,not comparison and read and read.pending and not self.transaction and self.group==active(self.pet))
-    enable(f.learn,not comparison and displayed and not self.transaction and (self.edit~=nil or read.pending) and (self.edit and (self.edit.kind=="pet" or self.group==active(false)) or self.group==active(self.pet)))
+    f.discard.label:SetText(waiting and self:Text("Kérés lezárása","Clear request") or self:Text("Preview elvetése","Discard preview"))
+    enable(f.discard,not self.edit and not comparison and read and (waiting or read.pending) and not self.transaction and self.group==active(self.pet))
+    enable(f.learn,not waiting and not comparison and displayed and not self.transaction and (self.edit~=nil or read.pending) and (self.edit and (self.edit.kind=="pet" or self.group==active(false)) or self.group==active(self.pet)))
     f.class.label:SetText(A:ClassName(self.filter) or self.filter)
     f.research.label:SetText(self:Text("Kutatási minták: ","Research samples: ")..(self.showHistorical and self:Text("BE","ON") or self:Text("KI","OFF")))
     local library=self:Library(self.filter);self.offset=math.max(0,math.min(self.offset or 0,math.max(0,#library-14)))
@@ -382,6 +402,12 @@ function T:Refresh()
     local status=self.edit and (self.edit.status=="guide" and self:Text("Warmane · korábbi guide","Warmane · prior guide") or self.edit.status=="historical" and self:Text("Történeti Warmane · nem igazolt BiS","Historical Warmane · unverified BiS") or self.edit.status=="reference" and self:Text("Referencia · nem igazolt Warmane BiS","Reference · unverified Warmane BiS") or self:Text("Saját / importált terv","Personal / imported plan")) or
         ((self.pet and "Pet" or self:GroupLabel(self.group))..(self.group==active(self.pet) and self:Text(" · aktív"," · active") or self:Text(" · inaktív, csak olvasható"," · inactive, read only")))
     f.context:SetText((self.edit and safe(self.edit.name).." · " or "")..status.." · "..total.."/"..(self.edit and (self.edit.kind=="pet" and 20 or 71) or read and read.budget or 0))
+    if read and not self.edit and not comparison then
+        local learned=self:Total(read.ranks)
+        local planned=self:Total(read.preview.ranks)-learned
+        local counts=self:Text("Megtanult: %d/%d · Előnézet: +%d · Szabad: %d","Learned: %d/%d · Preview: +%d · Free: %d")
+        f.context:SetText(status.." · "..counts:format(learned,read.budget,planned,math.max(0,read.unspent-planned)))
+    end
     setVisible(f.compareClear,comparison~=nil);setVisible(f.comparisonDetails,comparison~=nil)
     f.context:SetWidth(comparison and 618 or 728)
     f.comparisonSummary:SetText(comparison and self:ComparisonSummary(comparison,true) or self:Text("Shift+kattintás egy sablonon: összevetés a megtanult kiosztással","Shift-click a template to compare with learned talents"))
@@ -402,8 +428,19 @@ function T:Refresh()
                 local x=246+(tab-1)*244+(node.col-1)*52;local y=140+(node.row-1)*30
                 b:ClearAllPoints();b:SetPoint("TOPLEFT",f,"TOPLEFT",x,-y)
                 local rank=displayed.ranks[tab][i];b.rankValue=rank;b.rank:SetText(rank.."/"..node.max)
+                if read and not self.edit and not comparison then
+                    local actual=read.ranks[tab][i]
+                    local differenceRank=read.preview.ranks[tab][i]-actual
+                    local missing=waiting and waiting.key==read.key and waiting.ranks[tab][i]~=actual
+                    local color=missing and "|cffff5555" or sending and self.transaction.ranks[tab][i]~=actual and "|cff55bbff"
+                        or differenceRank>0 and "|cffffd54f" or actual>0 and "|cff64ed87" or "|cffaaaaaa"
+                    b.rank:SetText(color..actual.."/"..node.max.."|r")
+                    if missing then b.delta:SetText("|cffff5555!|r")
+                    elseif differenceRank>0 then b.delta:SetText(color.."+"..differenceRank.."|r") end
+                end
                 local _,_,icon=GetSpellInfo(node.spells[1]);b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark")
-                local trial=self:Copy(displayed);local can=self:Change(trial,tab,i,1,self.edit and nil or read and read.budget)
+                local trial={key=displayed.key,kind=displayed.kind,ranks=displayed.ranks,glyphs={}}
+                local can=self:Change(trial,tab,i,1,not self.edit and read and read.budget or nil)
                 b.icon:SetDesaturated(rank==0 and not can);b.icon:SetVertexColor(rank>0 and 1 or can and .8 or .35,rank>0 and 1 or can and .8 or .35,rank>0 and 1 or can and .8 or .35)
                 if node.req then
                     local req=definition.nodes[node.req];local sx=262+(tab-1)*244+(req.col-1)*52;local sy=154+(req.row-1)*30
@@ -428,6 +465,7 @@ function T:Refresh()
 end
 function T:Open()
     if not self.frame then self:CreatePanel() end
+    if not self.transaction then self:CheckTransaction(0) end
     if not self.group then self.group=active(false) end
     if not self.filter then self.filter=select(2,UnitClass("player")) end
     A:FitWindow(self.frame,980,654);self.frame:Show();self:Refresh()
@@ -508,9 +546,9 @@ function A:InitializeTalents()
         T:CheckTransaction(0);T:Refresh()
     end)
     events:SetScript("OnUpdate",function(_,elapsed)
-        if T.transaction then T:CheckTransaction(elapsed) end
+        if T.transaction or T:WatchLateLearning() then T:CheckTransaction(elapsed) end
         if next(T.shareQueue or {}) or next(T.sharePending or {}) then T:ShareTick(elapsed) end
-        if not T.transaction and not next(T.shareQueue or {}) and not next(T.sharePending or {}) then events:Hide() end
+        if not T.transaction and not T:WatchLateLearning() and not next(T.shareQueue or {}) and not next(T.sharePending or {}) then events:Hide() end
     end)
     if not T.transaction and not next(T.shareQueue or {}) and not next(T.sharePending or {}) then events:Hide() end
 end

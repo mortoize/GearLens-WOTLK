@@ -178,4 +178,62 @@ class TalentRecoveryTests(unittest.TestCase):
           T:Dialog('export','GLT1');assert(not T.dialog.accept:IsShown())
           assert(C.learnCalls==0 and not T.transaction)''')
 
+    def test_manual_preview_wait_timeout_repeat_and_late_confirmation(self):
+        self.each('''Reset();C.mode='1';C.delay=true;T:Toggle()
+          T:TalentClick(1,1,'LeftButton')
+          local node=T.frame.trees[1].nodes[1]
+          assert(node.delta:GetText():find('+1',1,true) and node.rank:GetText():find('0/',1,true))
+          T:Learn();assert(C.learnCalls==1 and T.transaction)
+          T:CheckTransaction(8.1)
+          assert(not T.transaction and T.lastLearning.code=='TIMEOUT' and node.rankValue==0)
+          assert(T:Read(false,1).pending and T:PendingLearning(false,1))
+          T:Learn();assert(C.learnCalls==1)
+          DeliverTalentLearning();T:CheckTransaction(0)
+          assert(T.lastLearning.code=='CONFIRMED' and T.lastLearning.phase=='late_confirmation')
+          assert(node.rankValue==1 and not T:PendingLearning(false,1) and C.learnCalls==1)''')
+
+    def test_manual_preview_lost_or_changed_before_click_never_submits(self):
+        self.each('''Reset();C.mode='1';T:Toggle();T:TalentClick(1,1,'LeftButton')
+          ResetGroupPreviewTalentPoints(false,1);T:Learn()
+          assert(T.lastLearning.code=='PREVIEW_CHANGED' and C.learnCalls==0)
+          T:TalentClick(1,1,'LeftButton')
+          C.groups[1].preview[1][1]=2;T:Learn()
+          assert(T.lastLearning.code=='PREVIEW_CHANGED' and C.learnCalls==0)''')
+
+    def test_manual_ranks_ignore_glyph_metadata_without_editing_glyphs(self):
+        self.each('''Reset();C.mode='1';C.glyphs[1]={[1]=999999};T:Toggle()
+          SetCVar=function()error('No CVar writes for an existing preview')end
+          T:TalentClick(1,1,'LeftButton');T:TalentClick(1,1,'LeftButton')
+          T:Learn();T:CheckTransaction(.1)
+          assert(T.lastLearning.code=='CONFIRMED' and C.learnCalls==1)
+          assert(T:Read(false,1).ranks[1][1]==2 and C.glyphs[1][1]==999999)
+          assert(not T:Validate(T:Read(false,1).preview))''')
+
+    def test_manual_partial_confirmation_group_isolation_and_discard(self):
+        self.each('''Reset();C.mode='1';C.delay=true;T:Toggle()
+          T:TalentClick(1,1,'LeftButton');T:TalentClick(1,1,'LeftButton');T:Learn()
+          C.groups[1].ranks[1][1]=1;T:CheckTransaction(8)
+          assert(T.frame.trees[1].nodes[1].rankValue==1 and T:PendingLearning(false,1))
+          C.active=2;T:Live(false,2);assert(not T:PendingLearning(false,2))
+          C.active=1;T:Live(false,1);assert(T:Discard())
+          assert(not T:PendingLearning(false,1) and T:Read(false,1).ranks[1][1]==1 and C.learnCalls==1)''')
+
+    def test_manual_full_build_and_late_poll_without_event(self):
+        self.each('''Reset();C.mode='1';C.delay=true
+          local target
+          for _,plan in ipairs(T.builtins) do
+            if plan.key=='WARRIOR' and T:Total(plan.ranks)==71 then target=plan;break end
+          end
+          assert(target)
+          for tab,tree in ipairs(T.trees.WARRIOR) do
+            for row=1,11 do for index,node in ipairs(tree.nodes) do
+              if node.row==row then for i=1,target.ranks[tab][index] do assert(T:LiveClick(tab,index,1)) end end
+            end end
+          end
+          T:Toggle();T:Learn();T:CheckTransaction(8)
+          assert(T:WatchLateLearning() and C.learnCalls==1)
+          DeliverTalentLearning();T:CheckTransaction(.6)
+          assert(not T:WatchLateLearning() and T.lastLearning.code=='CONFIRMED')
+          assert(T:Total(T:Read(false,1).ranks)==71 and C.learnCalls==1)''')
+
 if __name__=='__main__':unittest.main()

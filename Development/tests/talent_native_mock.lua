@@ -23,7 +23,7 @@ end
 function ResetTalentClient(key,budget,mode)
     if T.trees[key] and #T.trees[key]==1 then C.pet=key;C.petBudget=budget else C.class=key;C.budget=budget end
     C.placed=nil;C.removed=nil;C.popup=nil;C.glyphLocked=nil;C.glyphCursor=nil;C.groups={};C.petGroups={};C.active=1;C.mode=tostring(mode or 1);C.calls={};C.combat=false;C.glyphs={};C.reject=false;C.fail=false;C.delay=false;C.pending=nil
-    T.transaction=nil;T.pet=false;T.group=1;T.edit=nil
+    T.transaction=nil;T.unconfirmed=nil;T.displayedPreview=nil;T.pet=false;T.group=1;T.edit=nil
 end
 function GetTalentTabInfo(tab,inspect,pet) return "Tree",nil,nil,"PetTalent"..(pet and C.pet or C.class) end
 function GetNumTalents(tab,inspect,pet) return #(T.trees[pet and C.pet or C.class][tab].nodes) end

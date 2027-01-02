@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.13-RC1",
-  "previous_version": "0.18.12-RC1",
+  "version": "0.18.14-RC1",
+  "previous_version": "0.18.13-RC1",
   "roots": [
     "ElvUI_GearLens",
     "ElvUI_GearLens_Documentation"
@@ -482,7 +482,7 @@
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Recover only recognized legacy Talent UI saved tables while preserving the original data. Add bounded local allocation diagnostics and context/preview/CVar guards; never retry or reset talents automatically. Native client/raid/server acceptance remains separate.",
+  "release_notes": "Separate learned ranks from planned points. Check the displayed preview before learning, prevent duplicate submissions and recognize delayed confirmations. Unknown glyphs no longer block manual talent learning. Live testing pending.",
   "previous_local_candidate": "0.18.8-RC2",
   "integration": {
     "required": true,
