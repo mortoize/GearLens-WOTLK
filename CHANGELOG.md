@@ -1,3 +1,7 @@
+## 0.18.15-RC2 — 2027-01-02
+
+Read every occupied gear slot on a cold score pass. Retry unresolved target data with bounded, identity-checked work. Keep GearScore and GLS independent.
+
 ## 0.18.15-RC1 — 2027-01-02
 
 - Reuse a successful item level lookup within one tooltip work slice. Preserve item metadata fallback and retry missing levels. Add optional aggregate Lua Lab counters.

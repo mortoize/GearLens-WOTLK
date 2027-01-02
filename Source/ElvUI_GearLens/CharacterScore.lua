@@ -140,7 +140,7 @@ function A:ScoreColor(value)
 end
 function A:CharacterScoreText(key,withSpec)
     local r,state,why=self:CharacterScore(key)
-    local legacy=self:LegacyCharacterScore(key)
+    local legacy,pending=self:LegacyCharacterScore(key)
     local rows={"GS "..(legacy and tostring(legacy) or "—")}
     if r then
         rows[#rows+1]="GLS "..self:ScoreColor(r.value)..(state=="C" and "~" or "")..r.value..(r.partial and " ?" or "").."|r"
@@ -150,10 +150,39 @@ function A:CharacterScoreText(key,withSpec)
         rows[#rows+1]="|cff888888GLS · "..(self.statusText[state] or state or "M").."|r"
         rows[#rows+1]=why or A.L("betöltés...")
     end
-    return table.concat(rows,"\n")
+    return table.concat(rows,"\n"),pending
 end
 
+-- Only the visible player tooltip may retry. A recycled unit token cannot
+-- receive the previous character's score. No extra inspect requests here.
+local retryDelays={.15,.35,.75,1.25}
+local function retryScore(t,id,unit,pending)
+    local f=A.scoreRetryFrame
+    if not pending or not CreateFrame then
+        if f and f.tip==t then f.tip=nil;f:SetScript("OnUpdate",nil) end
+        return
+    end
+    if not f then f=CreateFrame("Frame");A.scoreRetryFrame=f end
+    if f.tip==t and f.id==id and f.unit==unit then return end
+    f.tip,f.id,f.unit,f.elapsed,f.attempt=t,id,unit,0,1
+    f:SetScript("OnUpdate",function(frame,dt)
+        frame.elapsed=frame.elapsed+dt
+        if frame.elapsed<retryDelays[frame.attempt] then return end
+        frame.elapsed=0
+        local _,live=t:GetUnit()
+        if not t:IsShown() or t.gearLensScoreGUID~=id or UnitGUID(unit)~=id or (live and UnitGUID(live)~=id) then
+            frame.tip=nil;frame:SetScript("OnUpdate",nil);return
+        end
+        local rec=A.inspect:GetCharacter(unit)
+        local entry=A.characterScoreCache and A.characterScoreCache[id]
+        if rec and rec.guid==id and entry and entry.displayOnly then entry.retryAt=0 end
+        frame.attempt=frame.attempt+1
+        if frame.attempt>#retryDelays then frame:SetScript("OnUpdate",nil) end
+        A:DrawScoreUnit(t)
+    end)
+end
 function A:EndScoreUnit(t)
+    retryScore(t)
     if not t.gearLensScoreGUID and not (self.inspect and self.inspect.hover and self.inspect.hover.owner==t) then return end
     if self.inspect then self.inspect:WatchUnit(t,nil) end
     t.gearLensScoreGUID=nil;t.gearLensScoreUnit=nil
@@ -182,7 +211,9 @@ function A:DrawScoreUnit(t)
     -- Callbacks re-resolve the actual tooltip unit; an old inspect reply can
     -- never write the score of the previous character into the current tip.
     local rows={"|cffd7b56dGear|r|cff76b8e7LensScore|r"}
-    for line in self:CharacterScoreText(unit,true):gmatch("[^\n]+") do rows[#rows+1]=line end
+    local label,pending=self:CharacterScoreText(unit,true)
+    retryScore(t,id,unit,pending)
+    for line in label:gmatch("[^\n]+") do rows[#rows+1]=line end
     self:SetBlock(t,rows,true)
     if t:IsShown() then t:Show() end
     self.scoreDrawing=false

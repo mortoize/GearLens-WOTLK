@@ -101,3 +101,24 @@ for engine in [lua51,luajit21]:
         A:DrawMain({});A:CancelTooltipWork()
         assert(reads==4)
     ''')
+
+    for part in ['LegacyScore.lua','CharacterScore.lua']:
+        vm.execute((SRC/part).read_text('utf-8-sig'),'ElvUI_GearLens',vm.globals().A)
+    vm.execute('''
+        local ready,seen={},{}
+        local rec={class='HUNTER',equipment={},guid='target'}
+        for i=1,18 do if i~=4 then rec.equipment[i]='item:'..i..':0:0:0:0:0:-19:42:80' end end
+        function GetItemInfo(link)
+            seen[link]=(seen[link] or 0)+1
+            if ready[link] then
+                local slot=tonumber(link:match('item:(%d+)'))
+                return 'x',link,2+slot%3,165,nil,nil,nil,nil,slot==16 and 'INVTYPE_2HWEAPON' or 'INVTYPE_HEAD'
+            end
+        end
+        local gs,il,pending=A:LegacyOutfitScore(rec)
+        assert(not gs and not il and pending)
+        for i,link in pairs(rec.equipment)do assert(seen[link]==1);ready[link]=true end
+        gs,il,pending=A:LegacyOutfitScore(rec)
+        assert(gs>0 and il==165 and not pending)
+        for i,link in pairs(rec.equipment)do assert(seen[link]==2) end
+    ''')

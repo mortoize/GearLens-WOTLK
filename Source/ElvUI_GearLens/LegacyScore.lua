@@ -44,20 +44,29 @@ end
 function A:LegacyOutfitScore(record)
     if not record then return end
     local main,off=record.equipment[16],record.equipment[17]
-    local _,_,mainType=self:LegacyItemScore(main)
-    local _,_,offType=self:LegacyItemScore(off)
+    local mainScore,mainLevel,mainType
+    local offScore,offLevel,offType
+    if main then mainScore,mainLevel,mainType=self:LegacyItemScore(main) end
+    if off then offScore,offLevel,offType=self:LegacyItemScore(off) end
+    local incomplete=false
     local weaponScale=(off and mainType=="INVTYPE_2HWEAPON" or offType=="INVTYPE_2HWEAPON") and .5 or 1
     local total,levels,count=0,0,0
     for slot,link in pairs(record.equipment) do if slot~=4 and slot~=19 then
-        local score,level=self:LegacyItemScore(link)
-        if not score then return end
+        local score,level
+        if slot==16 then score,level=mainScore,mainLevel
+        elseif slot==17 then score,level=offScore,offLevel
+        else score,level=self:LegacyItemScore(link) end
+        -- A cold item must not serialize all subsequent item-cache misses.
+        if not score then incomplete=true
+        else
         if record.class=="HUNTER" then
             if slot==16 or slot==17 then score=score*.3164
             elseif slot==18 then score=score*5.3224 end
         end
         total=total+score*((slot==16 or slot==17) and weaponScale or 1)
         levels=levels+level;count=count+1
-    end end
+    end end end
+    if incomplete then return nil,nil,true end
     return math.floor(total),count>0 and math.floor(levels/count) or 0
 end
 
@@ -69,8 +78,8 @@ function A:LegacyCharacterScore(key)
     if record.captureVerified==false or (I.captureEvidenceVersion==1 and (type(I.IsCaptureVerified)~="function" or not I:IsCaptureVerified(record))) then return end
     local previous=I:GetMetric(key,"GearScore")
     if previous and previous.version==1 and previous.signature=="GearScoreLite-3x04" then return previous.value end
-    local value=self:LegacyOutfitScore(record)
+    local value,_,pending=self:LegacyOutfitScore(record)
     if value then I:SetMetric(key,"GearScore",{value=value,profile=record.class,version=1,
         snapshot=I:Fingerprint(record),signature="GearScoreLite-3x04"}) end
-    return value
+    return value,pending
 end
