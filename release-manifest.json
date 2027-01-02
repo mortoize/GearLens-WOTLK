@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GearLens",
   "repository": "mortoize/GearLens-WOTLK",
-  "version": "0.18.14",
-  "previous_version": "0.18.14-RC1",
+  "version": "0.18.15-RC1",
+  "previous_version": "0.18.14",
   "roots": [
     "ElvUI_GearLens",
     "ElvUI_GearLens_Documentation"
@@ -482,7 +482,7 @@
     "ElvUI_InspectData",
     "ElvUI_GuildDKP"
   ],
-  "release_notes": "Stable release based on 0.18.14-RC1. Includes the tested addon behavior with updated version metadata and installation links.",
+  "release_notes": "Reuse a successful item level lookup within one tooltip work slice. Preserve item metadata fallback and retry missing levels. Add optional aggregate Lua Lab counters. Native testing pending.",
   "previous_local_candidate": "0.18.8-RC2",
   "integration": {
     "required": true,

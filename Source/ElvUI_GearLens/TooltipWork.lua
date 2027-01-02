@@ -1,4 +1,24 @@
 local _,A=...
+-- Lua Lab opt-in only. Never pass a link, note, unit or character key.
+local function gearMeter()
+    local m=rawget(_G,"MortoizeLabMeter")
+    if type(m)=="table" and rawget(m,"version")==1 and rawget(m,"gear")==true
+        and type(rawget(m,"Count"))=="function" then return m end
+end
+local function gearCount(m,key,n)
+    if m then pcall(rawget(m,"Count"),m,"GLS",key,n or 1) end
+end
+
+local function gearStart(m)
+    if m and type(rawget(m,"Start"))=="function" and type(rawget(m,"Finish"))=="function" then
+        local ok,token=pcall(rawget(m,"Start"),m,"GLS","tooltip")
+        if ok then return token end
+    end
+end
+local function gearFinish(m,token)
+    if token then pcall(rawget(m,"Finish"),m,"GLS","tooltip",token) end
+end
+
 -- A visible native tooltip is never held up by a complete outfit search.
 -- UI jobs resume within a small frame budget; published results still use the
 -- same stat/gem/enchant calculation and normal bounded result caches.
@@ -81,15 +101,38 @@ local function discard(index) table.remove(queue,index) end
 local function removeJob(job)
     for i=#queue,1,-1 do if queue[i]==job then discard(i);return end end
 end
+-- Only the resumed worker can consume this one-entry cache. A caller
+-- outside that coroutine (including other jobs) always reads live data.
+function A:TooltipEnchantLevel(link)
+    local job=current
+    if not job or coroutine.running()~=job.thread then return select(4,GetItemInfo(link)) end
+    if job.meter then job.requests=job.requests+1 end
+    if link and job.levelLink==link then return job.level end
+    if job.meter then job.reads=job.reads+1 end
+    local _,_,_,level=GetItemInfo(link)
+    if link and type(level)=="number" then job.levelLink,job.level=link,level end
+    return level
+end
 local function update()
     local start=debugprofilestop();local deadline=start+2
     while #queue>0 do
         local job=queue[1]
         if not valid(job) then A.tooltipWorkStats.canceled=A.tooltipWorkStats.canceled+1;discard(1)
         else
+            local meter=gearMeter()
+            local token=gearStart(meter)
+            job.meter=meter
+            if meter then job.requests,job.reads=0,0 end
             current=job;job.deadline=deadline
             local ok,err=coroutine.resume(job.thread)
             current=nil
+            job.levelLink,job.level,job.meter=nil,nil,nil
+            if meter then
+                gearFinish(meter,token)
+                gearCount(meter,"request",job.requests)
+                gearCount(meter,"read",job.reads)
+                gearCount(meter,"hit",job.requests-job.reads)
+            end
             if not ok then
                 A.drawing=false;A.scoreDrawing=false;A.updatingVisible=false
                 removeJob(job);A.lastTooltipWorkError=err
@@ -164,6 +207,7 @@ local function request(kind,owner,fn,...)
     local urgent=kind=='DrawMain' or kind=='DrawComparison' or kind=='RefreshAlt'
     if urgent and #queue>0 then table.insert(queue,1,job)
     else queue[#queue+1]=job;prioritizeInspect(job) end
+    gearCount(gearMeter(),"queued")
     A.tooltipWorkStats.queued=A.tooltipWorkStats.queued+1
     A.tooltipWorkStats.maxQueue=math.max(A.tooltipWorkStats.maxQueue,#queue)
     frame:SetScript('OnUpdate',update)

@@ -1,3 +1,7 @@
+## 0.18.15-RC1 — 2027-01-02
+
+- Reuse a successful item level lookup within one tooltip work slice. Preserve item metadata fallback and retry missing levels. Add optional aggregate Lua Lab counters.
+
 ## 0.18.14 — 2027-01-02
 
 - Stable release based on 0.18.14-RC1. Includes the tested addon behavior with updated version metadata and installation links.

@@ -451,7 +451,9 @@ function A:EnchantAllowed(rule,item,p,c,ignoreProfession)
     if rule.type~=invType[item.meta.inv] or not self.HasFlag(rule.mask or 4294967295,self.classBits[p.class]) then return false end
     if (rule.level or 0)>(c and c.level or 80) then return false end
     if (rule.itemlevel or 0)>0 then
-        local _,_,_,level=GetItemInfo(item.link)
+        local level
+        if self.TooltipEnchantLevel then level=self:TooltipEnchantLevel(item.link)
+        else level=select(4,GetItemInfo(item.link)) end
         level=level or item.meta.itemLevel or item.meta.level
         if not level or level<rule.itemlevel then return false end
     end

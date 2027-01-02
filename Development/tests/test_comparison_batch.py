@@ -59,3 +59,45 @@ while coroutine.status(nextJob)~="dead"do check(coroutine.resume(nextJob),"recov
 return checks
 ''')
 print(json.dumps({'passed':True,'checks':checks,'lua':'5.1','live_client_tested':False}))
+
+# Run the actual tooltip scheduler on each VM, including a miss and yield.
+from lupa import lua51,luajit21
+for engine in [lua51,luajit21]:
+    vm=engine.LuaRuntime(unpack_returned_tuples=True)
+    vm.execute('''
+      function CreateFrame()return {SetScript=function(self,k,f) self[k]=f end}end
+      function debugprofilestop()return 1 end
+      A={classBits={DK=32},HasFlag=function()return true end}
+      reads=0
+      function GetItemInfo(link)
+          reads=reads+1
+          if reads==1 then return end
+          return link,link,4,link=='item:5:0' and 264 or 200
+      end
+      MortoizeLabMeter={version=1,gear=true,Count=function(self,tag,k,n)
+          assert(tag=='GLS');self[k]=(self[k]or 0)+n end}
+      function A:DrawMain()
+          local r={type=5,itemlevel=250}
+          local p={class="DK"}
+          local i={link='item:5:0',meta={inv=5,level=80}}
+          assert(not self:EnchantAllowed(r,i,p))
+          for x=1,100 do assert(self:EnchantAllowed(r,i,p)) end
+          assert(reads==2)
+          coroutine.yield()
+          assert(self:EnchantAllowed(r,i,p) and reads==3)
+          i.link='item:5:1'
+          assert(not self:EnchantAllowed(r,i,p) and reads==4)
+      end
+    ''')
+    for part in ['Enhancements.lua','TooltipWork.lua']:
+        vm.execute((SRC/part).read_text('utf-8-sig'),'ElvUI_GearLens',vm.globals().A)
+    vm.execute('''
+        A:DrawMain({})
+        for i=1,2 do A.tooltipWorkFrame:OnUpdate() end
+        local m=MortoizeLabMeter
+        assert(not A.lastTooltipWorkError,A.lastTooltipWorkError)
+        assert(A:TooltipWorkPending()==0 and m.hit==99 and m.read==4 and m.request==103 and m.queued==1)
+        m.Count=error
+        A:DrawMain({});A:CancelTooltipWork()
+        assert(reads==4)
+    ''')

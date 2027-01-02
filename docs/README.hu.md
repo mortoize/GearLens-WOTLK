@@ -1,15 +1,15 @@
 # GearLens-WOTLK
 
-> A 0.18.14 stabil verzió dokumentációja.
+> A 0.18.15-RC1 stabil verzió dokumentációja.
 
 A talentpanelen a rang a megtanult pontokat mutatja. A sárga + érték az előnézet, a kék a folyamatban lévő kérés. A piros ! hiányzó visszaigazolást jelez. Ellenőrizd a tényleges kiosztást. A Kérés lezárása elveti a hátralévő előnézetet. A /glt diagnostics megmutatja az utolsó kísérlet állapotát.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.18.14.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.18.15-RC1.
 
 <!-- installer-download:start -->
-**Telepíthető stabil ZIP** [GearLens-WOTLK-0.18.14.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.14/GearLens-WOTLK-0.18.14.zip)
+**Telepíthető stabil ZIP** [GearLens-WOTLK-0.18.15-RC1.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.15-RC1/GearLens-WOTLK-0.18.15-RC1.zip)
 
-[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.14)
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.15-RC1)
 <!-- installer-download:end -->
 
 

@@ -1,8 +1,8 @@
-> Stable release 0.18.14.
+> Release candidate 0.18.15-RC1. Reuse a successful item level lookup within one tooltip work slice. Preserve item metadata fallback and retry missing levels. Add optional aggregate Lua Lab counters.
 
 <div align="center">
 
-**Fejlesztési jelölt: 0.18.14**, játékbeli elfogadásra vár. A referenciaértékek korlátos RAM-cache-ben, egyszer feldolgozva kerülnek használatba. A GS/GLS képlet és a beállítások formátuma azonos marad. A LuaJIT a táblás számutat közvetlenül tudja optimalizálni; FFI nem szükséges ehhez a változáshoz.
+**Fejlesztési jelölt: 0.18.15-RC1**, játékbeli elfogadásra vár. A referenciaértékek korlátos RAM-cache-ben, egyszer feldolgozva kerülnek használatba. A GS/GLS képlet és a beállítások formátuma azonos marad. A LuaJIT a táblás számutat közvetlenül tudja optimalizálni; FFI nem szükséges ehhez a változáshoz.
 
 # Mortoize's GearLens
 
@@ -18,7 +18,7 @@
 
 **Turn observed equipment, talents and goals into readable gear audits and upgrade comparisons.**
 
-[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.14/GearLens-WOTLK-0.18.14.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.15-RC1/GearLens-WOTLK-0.18.15-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GearLens-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -49,9 +49,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Stable installer** [GearLens-WOTLK-0.18.14.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.14/GearLens-WOTLK-0.18.14.zip)
+**RC installer** [GearLens-WOTLK-0.18.15-RC1.zip](https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.15-RC1/GearLens-WOTLK-0.18.15-RC1.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.14)
+[Release notes and SHA256 checksums](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.15-RC1)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
